@@ -247,6 +247,34 @@ button.amk{cursor:pointer}
 .map.gdraw.zoomed{touch-action:none}
 .map.haspin:not(.moved) .ctr,.map.haspin:not(.moved) .ctrdot,.map.haspin:not(.moved) .ctrbtn{display:none}
 
+.rw{display:flex;flex-direction:column;gap:10px}
+.rwbar .input{height:50px;font-size:16px;border-radius:14px}
+.rwchips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chip2{flex:none;background:#fff;border:1px solid #E2DED5;border-radius:999px;padding:8px 13px;font:700 14px Inter,sans-serif;color:#1C2321;white-space:nowrap}
+.rwmapwrap{position:relative}
+.map.full{aspect-ratio:auto!important;height:max(260px,calc(100dvh - 540px));border-radius:18px}
+.map.full .mapin{inset:auto;left:0;top:0;width:100%;height:auto;aspect-ratio:1000/780}
+.map.full .ctrbtn,.map.full .pickbar{display:none!important}
+.map.full + .pickbar{display:none}
+.rwmapwrap .pickbar{display:none}
+.rwseg{position:absolute;left:10px;top:10px;z-index:9;display:flex;background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.18);overflow:hidden}
+.rwseg button{border:0;background:none;padding:9px 12px;font:800 13px Inter,sans-serif;color:#1C2321}
+.rwseg button.on{background:#1C2321;color:#fff}
+.rwsheet{background:#fff;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 -2px 12px rgba(0,0,0,.06);border:1px solid #EEE}
+.rwsheet h2{margin:0}
+.rwsteps{display:flex;gap:6px}
+.rwsteps span{flex:1;height:5px;border-radius:3px;background:#DDD9D0}
+.rwsteps span.on{background:#0F766E}
+.rwbig{min-height:56px;font-size:18px!important;font-weight:800!important;border-radius:16px!important}
+.linkbtn{background:none;border:0;color:#0F766E;font:700 15px Inter,sans-serif;padding:8px}
+.rwtiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rwtile{background:#fff;border:1.5px solid #E2DED5;border-radius:16px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;font:700 14px Inter,sans-serif;color:#1C2321;min-height:104px}
+.rwtile.on{border:2.5px solid #0F766E;background:#F0FDFA}
+.rwtile .ic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.rwhome{display:flex;align-items:center;gap:14px;background:#C2410C;color:#fff;border-radius:20px;padding:22px 18px;text-decoration:none;box-shadow:0 4px 14px rgba(194,65,12,.25)}
+.rwhome b{font-size:21px}
+.rwhome span span{font-size:14px;opacity:.92}
+
 </style>
 </head>
 <body>
@@ -631,13 +659,13 @@ function navFor(u) {
     return { tabs, side };
   }
   if (u.role === 'renter') {
-    const tabs = [['/', 'Home', 'home'], ['/report', 'Report', 'alert'], ['/schedule', 'This week', 'cal'], ['/rules', 'Rules', 'doc'], ['/more', 'More', 'more']];
+    const tabs = [['/', 'Home', 'home'], ['/r/where', 'Report', 'alert'], ['/schedule', 'This week', 'cal'], ['/rules', 'Rules', 'doc'], ['/more', 'More', 'more']];
     const extra = [['/map', 'Community map', 'pin'], ['/issues', 'Reported issues', 'pin'], ['/meetings', 'Meetings', 'mic'], ['/id', 'My HOA ID', 'user']];
     if (DB.settings.renterAmenities) extra.unshift(['/amenities', 'Amenities', 'key']);
     return { tabs, side: [['Resident', tabs.filter((t) => t[0] !== '/more').concat(extra)], ['Account', [['/more', 'More', 'more']]]] };
   }
-  const tabs = [['/', 'Home', 'home'], ['/report', 'Report', 'alert'], ['/pay', 'Pay', 'card'], ['/meetings', 'Meetings', 'mic'], ['/more', 'More', 'more']];
-  const side = [['Resident', [['/', 'Home', 'home'], ['/map', 'Community map', 'pin'], ['/report', 'Report a problem', 'alert'], ['/issues', 'Reported issues', 'pin'], ['/schedule', 'This week', 'cal'], ['/pay', 'Dues & billing', 'card'], ['/meetings', 'Meetings', 'mic'], ['/amenities', 'Amenities', 'key'], ['/guests', 'Guests', 'guest'], ['/arc', 'Approval requests', 'paint'], ['/rules', 'Rules & answers', 'doc'], ['/renter', 'My rental', 'house'], ['/id', 'My HOA ID', 'user']]], ['Account', [['/more', 'More', 'more']]]];
+  const tabs = [['/', 'Home', 'home'], ['/r/where', 'Report', 'alert'], ['/pay', 'Pay', 'card'], ['/meetings', 'Meetings', 'mic'], ['/more', 'More', 'more']];
+  const side = [['Resident', [['/', 'Home', 'home'], ['/map', 'Community map', 'pin'], ['/r/where', 'Report a problem', 'alert'], ['/issues', 'Reported issues', 'pin'], ['/schedule', 'This week', 'cal'], ['/pay', 'Dues & billing', 'card'], ['/meetings', 'Meetings', 'mic'], ['/amenities', 'Amenities', 'key'], ['/guests', 'Guests', 'guest'], ['/arc', 'Approval requests', 'paint'], ['/rules', 'Rules & answers', 'doc'], ['/renter', 'My rental', 'house'], ['/id', 'My HOA ID', 'user']]], ['Account', [['/more', 'More', 'more']]]];
   return { tabs, side };
 }
 
@@ -743,7 +771,7 @@ function allowed(p) {
   if (ME.role === 'vendor') return ['/jobs', '/pool-log', '/vendor-pass', '/more', '/inbox'].some((x) => p === x || p.startsWith(x + '/')) || p.startsWith('/job/');
   if (['/jobs', '/pool-log', '/vendor-pass'].includes(p) || p.startsWith('/job/')) return false;
   if (ME.role === 'renter') {
-    const ok = ['/report', '/schedule', '/rules', '/meetings', '/speak', '/welcome', '/my-reports', '/issues', '/issue', '/quick', '/map', '/covers'];
+    const ok = ['/r/where', '/r/what', '/r/send', '/report', '/schedule', '/rules', '/meetings', '/speak', '/welcome', '/my-reports', '/issues', '/issue', '/quick', '/map', '/covers'];
     if (DB.settings.renterAmenities) ok.push('/amenities');
     return ok.some((x) => p === x || p.startsWith(x + '/'));
   }
@@ -854,7 +882,6 @@ view('/', () => {
   const needAck = !DB.acks[ME.id + ':' + DB.rulesChanged.date];
   const renterNoAck = ME.role === 'renter' && !ME.rulesAck;
   const tiles = [
-    ['/report', 'alert', '#C2410C', 'Report a problem', 'Photo + pin on map'],
     ['/schedule', 'cal', '#0F766E', 'Service schedule', 'Pool, landscape, trash'],
   ];
   if (isOwner(ME)) tiles.push(['/pay', 'card', '#0F766E', 'Pay dues', bal > 0 ? money(bal) + ' due' : 'Paid up']);
@@ -933,7 +960,7 @@ view('/my-reports', () => {
     ${w.to ? `<p class="small">Assigned to ${esc(user(w.to).name)}</p>` : '<p class="small muted">Waiting for the manager to assign it.</p>'}
     ${(w.log || []).map((l) => `<p class="small" style="background:#F6F5F1;border-radius:10px;padding:8px 10px">${esc(l.text)} <span class="tiny muted">· ${fmtWhen(l.at)}</span></p>`).join('')}
   </div>`).join('') : '<div class="card empty">You haven\'t reported anything yet.</div>';
-  return shell('My reports', body + '<a class="btn primary block" href="#/report">Report a problem</a>', { back: '/' });
+  return shell('My reports', body + '<a class="btn primary block" href="#/r/where" data-act="rwnew">Report a problem</a>', { back: '/' });
 });
 
 /* ---------- SCHEDULE ---------- */
@@ -2402,6 +2429,7 @@ const LOTS = [["P1",0,"M266 615l-37 1 0-19 37 0 0 18z"],["P1",0,"M190 640l-18 0 
 /* Streets and condo drives: © OpenStreetMap contributors (ODbL). */
 const ROADS = {"r":"M269 384l-202 2-17 2M354 168l-15 3-18 6-27 20-12 15-9 16-5 18-2 16 3 122 1 120 1 13 5 20 8 15 13 18 18 15 17 8 22 6 8 1M101 449l109-2M210 447l2 78 7 55 1 68M214 549l-112 2M363 647l-259 2M315 485l1-66M463 418l2 65 0 68M640 551l-104-1M536 550l1-135M461 214l2 133M358 215l103-1M313 283l149-1 219-3M315 349l-2-66M681 279l1 68M682 347l-148 0M534 347l-1-135M533 212l103-1M638 279l-2-68 0-108M267 303l-116 3-8-6M140 95l5-6 97-1 36 6 32 2 36-2M849 85l4 10 2 99-1 6M854 200l-9 7-82 2-43 14M867 471l-97 1M864 288l3 93 0 90M764 289l100-1M694 576l25 35 16 16 21 12 23 4 119 1M608 739l-1-123M909 736l-70 2M682 660l3 22 0 56M685 738l78 0M532 739l76 0M533 616l-1 123M607 616l-74 0M360 485l2 115M268 731l0-84M177 731l0-83M1218 811l-12-2-215 2-7 5M984 816l-5 8 4 350-2 239 0 55 1 18 7 21 14 18 66 75M433 1285l47-45 24-30 24-49 15-52 2-33-4-39-7-31-28-79-5-26-1-41-2-92 0-169M143 300l-2-9-2-187 1-9M359 283l-1-68 0-109M607 668l34 0 27-5 14-3 24-12 23-27M763 738l1-86 2-29 0-93M766 530l144-1M839 529l1 115-1 94M910 529l1 88-1 6-12 21 10 15 1 77M732 381l210 0M684 483l-44-1-325 3M537 415l145 0M636 165l-282 3M642 598l15-2 18-6 19-14 10-8 11-15 9-21 6-21 2-23 0-107-2-101 0-27-1-11-9-19-10-16-9-12-12-12-14-8-39-10M362 600l27 0 253-2M942 327l0 84-9 29-1 17 3 294-1 30M465 551l-104 1M211 505l59-1M316 419l147-1M463 347l-148 2M642 598l-2-47 0-69M684 483l-2-68M648 92l27-1 86-10 79-1 9 5M362 81l0 0M626 92l0 0M371 94l255-2M1281 324l-339 3M362 600l2 112 7 23","p":"M498 768l-355 3M578 767l-80 1M934 781l276-2M499 785l358-3M857 782l77-1M418 786l81-1M143 771l-95 1M61 789l357-3M935 764l-357 3M997 763l-62 1","s":"M539 44l0 48M197 124l-57 0M86 162l54-1M90 260l51-1M276 148l0-55M502 145l0-53M85 211l55 0M182 353l0-48M835 41l0 39M197 223l-56 0M86 112l54 0M805 165l49 0M402 147l0-54M734 41l0 43M388 52l0 42M907 103l-54 1M685 43l1 47M804 117l49 0M490 45l0 48M785 41l0 39M189 57l0 31M909 153l-55 0M177 255l1 50M239 55l0 33M229 142l0-54M554 144l0-52M673 142l-1-51M195 174l-55 0M230 357l1-53M438 47l1 46M288 94l1-40M605 144l-1-53M228 255l0 49M771 132l-1-51M590 44l1 48M723 138l-1-53M885 43l0 26-36 16M133 359l0-35 10-24M89 307l30 0 24-7M908 202l-37 1-17-3M140 61l0 17 5 11M339 53l1 20 10 11M453 145l0-52M992 638l-59 1","f":"M62 28l35 0 18 3 21 1 23 3 40-4 13 1 15 0 39-4 27-2 100 2 134-8 32-5 104-2 59-3 40 0 45 4 45 0 105-3 49 4 46 1 44-2 45 1 57 5 62-3 51 1 29 3 31 7 41 6 65 6 44 0 51 3 32 3 64 9 26 4 28 2 25-3 43-1M72 798l0-36M923 12l6 292 13 23M923 28l-103-3-42 2-45-1-43 2-142 2-67 4-32 0-65 4-47 1-56 3-46 0-39 3-47-1-39 1-33 2M120 32l6-5 13-3 21-2 88-2 53-4 33-1 40 2 138-8 236-4 160 0 125 3 93-3 109 6 62 0 57 5 43 9 56 4 60 2 144 14 54 7 19 8M62 802l7 0M68 758l-27 1M69 802l3-4M72 762l-4-4"};
 const ROAD_W = {"p": 18, "r": 12, "s": 8, "f": 2};
+const ROAD_NAMES = [["East Baylor Lane",463,347],["East Betsy Court",158,550],["East Betsy Lane",868,529],["East Cannon Lane",570,616],["East Constitution Court",234,648],["East Constitution Drive",782,643],["East Gail Court",204,447],["East Gail Drive",500,483],["East Garden Circle North",495,166],["East Garden Circle South",502,599],["East Heron Lane",682,347],["East Jasper Drive",771,81],["East Liberty Lane",676,662],["East Orchid Lane",874,381],["East Ray Road",103,771],["East Sheffield Avenue",461,214],["East Sheffield Drive",787,209],["East Spawn Lane",726,738],["East Windsor Court",814,288],["East Windsor Drive",560,281],["South Avocet Street",608,707],["South Garden Circle East",732,379],["South Garden Circle West",269,386],["South Hawk Court",268,689],["South Hawk Lane",316,419],["South Heron Drive",685,699],["South Jacana Lane",765,634],["South Longspur Lane",533,285],["South Owl Drive",867,425],["South Pheasant Drive",465,551],["South Roadrunner Drive",904,634],["South Sabino Court",177,689],["South Sabino Drive",143,298],["South Sanders Drive",498,692],["South Swallow Court",363,668],["South Swallow Lane",358,252],["South Wren Drive",933,553]];
 
 /* ===== The Gardens community map (Porchlight's own drawing) =====
    Drawn from the HOA's Park & Ramada Map. Coordinates are map units (1000 x 780).
@@ -2548,8 +2576,8 @@ function gardensDraw(pins, opts) {
   const vis = (p) => p.x >= 0 && p.x <= 100 && p.y >= 0 && p.y <= 100;
   const shown = o.cluster ? clusterPins(pins.filter(vis), 4.2 / mz.z) : pins.filter(vis).map((p) => Object.assign({ n: 1 }, p));
   const DROP = (p) => `<span class="dpin" style="left:${p.x}%;top:${p.y}%;--pc:${p.color || '#C2410C'}"><svg viewBox="0 0 30 40" width="30" height="40" aria-hidden="true"><path d="M15 39C15 39 2 23.5 2 14.5a13 13 0 0 1 26 0C28 23.5 15 39 15 39z" fill="var(--pc)" stroke="#fff" stroke-width="2.5"/><circle cx="15" cy="14.5" r="5" fill="#fff"/></svg></span>`;
-  const pinHtml = o.pick ? shown.map(DROP).join('') : shown.map((p) => p.n > 1 ? `<span class="pin cl" style="left:${p.x}%;top:${p.y}%;background:${p.urgent ? '#B91C1C' : '#EA580C'}" title="${p.n} reports here">${p.n}</span>` : `<span class="pin" style="left:${p.x}%;top:${p.y}%;background:${p.color || '#C2410C'}">${p.label || ''}</span>`).join('');
-  return `<div class="map gdraw ${o.pick ? 'pick' : ''} ${mz.z > 1 ? 'zoomed' : ''} ${o.pick && pins.length ? 'haspin' : ''} ${UI.mzMoved ? 'moved' : ''}" ${o.pick || o.clickable ? '' : 'aria-hidden="true"'}>
+  const pinHtml = o.pick || o.drop ? shown.map(DROP).join('') : shown.map((p) => p.n > 1 ? `<span class="pin cl" style="left:${p.x}%;top:${p.y}%;background:${p.urgent ? '#B91C1C' : '#EA580C'}" title="${p.n} reports here">${p.n}</span>` : `<span class="pin" style="left:${p.x}%;top:${p.y}%;background:${p.color || '#C2410C'}">${p.label || ''}</span>`).join('');
+  return `<div class="map gdraw ${o.pick ? 'pick' : ''} ${mz.z > 1 ? 'zoomed' : ''} ${o.pick && pins.length ? 'haspin' : ''} ${UI.mzMoved ? 'moved' : ''} ${o.full ? 'full' : ''}" ${o.pick || o.clickable ? '' : 'aria-hidden="true"'}>
    <div class="mapin" style="--z:${mz.z};--inv:${1 / mz.z};transform:translate(${mz.x}px,${mz.y}px) scale(${mz.z})" ${o.pick ? `data-act="${o.pickAct || 'mappick'}" role="button" aria-label="Tap the map to drop a pin"` : ''}>
     <svg viewBox="0 0 1000 780" width="100%" height="100%" style="position:absolute;inset:0" aria-hidden="true"><rect width="1000" height="780" fill="#D6D3CD"/>${lotsSvg(o.parcels)}<g transform="matrix(${FR.sx} 0 0 ${FR.sy} ${FR.tx} ${FR.ty})">${o.labels ? GM.labels : ''}</g></svg>
     ${o.focus === 'master' ? dimOver(['P5']) : o.focus === 'p5' ? dimOver(['P6', 'P4', 'P7', 'P3', 'P2', 'P1', 'G']) : ''}
@@ -2559,7 +2587,7 @@ function gardensDraw(pins, opts) {
     ${pinHtml}${amen}
    </div>
    ${o.pick && o.target !== false ? `<span class="ctr" aria-hidden="true"><svg viewBox="0 0 30 40" width="30" height="40"><path d="M15 39C15 39 2 23.5 2 14.5a13 13 0 0 1 26 0C28 23.5 15 39 15 39z" fill="#1C2321" fill-opacity=".85" stroke="#fff" stroke-width="2.5"/><circle cx="15" cy="14.5" r="5" fill="#FCD34D"/></svg></span><span class="ctrdot"></span><button class="btn primary sm ctrbtn" data-act="${o.pickAct || 'mappick'}" data-center="1">Use this spot</button>` : ''}
-   <div class="mzb"><button data-act="mz" data-v="in" aria-label="Zoom in">+</button><button data-act="mz" data-v="out" aria-label="Zoom out" ${mz.z <= 1 ? 'disabled' : ''}>−</button></div>
+   <div class="mzb"><button data-act="mz" data-v="in" aria-label="Zoom in">+</button><button data-act="mz" data-v="out" aria-label="Zoom out" ${mz.z <= 1 && !o.full ? 'disabled' : ''}>−</button></div>
    ${o.note ? `<span class="mapnote">${o.note}</span>` : ''}
   </div>${o.pick ? pickBar(pins, o) : ''}`;
 }
@@ -2579,15 +2607,20 @@ function pickXY(el, e) {
 }
 function zoomTo(el, xp, yp) {
   const mapEl = el.closest('.map'); if (!mapEl) return; const b = mapEl.getBoundingClientRect(); const m = mzState();
-  if (m.z < 2.6) m.z = 2.6; m.x = b.width / 2 - xp / 100 * b.width * m.z; m.y = b.height / 2 - yp / 100 * b.height * m.z; mzClamp(m, b.width, b.height);
+  const [bw, bh] = mzBase(mapEl); if (m.z < 2.6) m.z = 2.6; m.x = b.width / 2 - xp / 100 * bw * m.z; m.y = b.height / 2 - yp / 100 * bh * m.z; mzClamp(m, b.width, b.height, bw, bh);
 }
 act('pinclear', () => { UI.pin = null; UI.mzMoved = false; if (typeof saveReportDraft === 'function' && document.getElementById('rep-title')) saveReportDraft(); render(); });
 act('tipclear', () => { UI.tipPin = null; render(); });
-function mzClamp(m, w, h) { m.x = Math.min(0, Math.max(w - w * m.z, m.x)); m.y = Math.min(0, Math.max(h - h * m.z, m.y)); }
+function mzClamp(m, w, h, bw, bh) {
+  bw = bw || w; bh = bh || h; const zmin = Math.max(1, h / bh, w / bw); if (m.z < zmin) m.z = zmin;
+  m.x = bw * m.z >= w ? Math.min(0, Math.max(w - bw * m.z, m.x)) : (w - bw * m.z) / 2;
+  m.y = bh * m.z >= h ? Math.min(0, Math.max(h - bh * m.z, m.y)) : (h - bh * m.z) / 2;
+}
+function mzBase(mapEl) { const i = mapEl.querySelector('.mapin'); return [i.offsetWidth, i.offsetHeight]; }
 act('mz', (el) => {
   const m = mzState(); const box = el.closest('.map').getBoundingClientRect(); const z0 = m.z;
   m.z = el.dataset.v === 'in' ? Math.min(4, m.z * 1.6) : Math.max(1, m.z / 1.6); if (m.z < 1.05) m.z = 1;
-  const cx = box.width / 2, cy = box.height / 2; m.x = cx - (cx - m.x) * m.z / z0; m.y = cy - (cy - m.y) * m.z / z0; mzClamp(m, box.width, box.height); render();
+  const cx = box.width / 2, cy = box.height / 2; m.x = cx - (cx - m.x) * m.z / z0; m.y = cy - (cy - m.y) * m.z / z0; mzClamp(m, box.width, box.height, ...mzBase(el.closest('.map'))); render();
 });
 (function () {
   let drag = null; const pts = new Map();
@@ -2603,9 +2636,9 @@ act('mz', (el) => {
     if (!drag || !pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); const m = UI.mz;
     if (drag.pinch && pts.size >= 2) { const [a, b] = [...pts.values()]; const p = drag.pinch; m.z = Math.min(4, Math.max(1, p.z * Math.hypot(a.x - b.x, a.y - b.y) / p.d)); m.x = p.cx - (p.cx - p.ox) * m.z / p.z; m.y = p.cy - (p.cy - p.oy) * m.z / p.z; }
     else { const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy; if (Math.abs(dx) + Math.abs(dy) > 6) drag.moved = true; if (!drag.moved || m.z === 1) return; m.x = drag.ox + dx; m.y = drag.oy + dy; }
-    mzClamp(m, drag.box.width, drag.box.height); apply(drag.inner); e.preventDefault();
+    mzClamp(m, drag.box.width, drag.box.height, drag.inner.offsetWidth, drag.inner.offsetHeight); apply(drag.inner); e.preventDefault();
   }, { passive: false });
-  const end = (e) => { pts.delete(e.pointerId); if (drag && pts.size === 0) { if (drag.moved) { UI.mzMoved = true; const m0 = drag.inner.closest('.map'); if (m0) m0.classList.add('moved'); const stop = (ev) => { ev.stopPropagation(); ev.preventDefault(); }; document.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => document.removeEventListener('click', stop, { capture: true }), 50); if (drag.pinch) render(); } drag = null; } };
+  const end = (e) => { pts.delete(e.pointerId); if (drag && pts.size === 0) { if (drag.moved) { UI.mzMoved = true; if (window.onMapMoved) window.onMapMoved(); const m0 = drag.inner.closest('.map'); if (m0) m0.classList.add('moved'); const stop = (ev) => { ev.stopPropagation(); ev.preventDefault(); }; document.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => document.removeEventListener('click', stop, { capture: true }), 50); if (drag.pinch) render(); } drag = null; } };
   document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
 })();
 
@@ -2650,7 +2683,7 @@ act('amen', (el) => {
     <a class="btn block" href="https://www.google.com/maps/dir/?api=1&destination=${ll.lat},${ll.lng}" target="_blank" rel="noopener">Navigate here</a>
     <button class="btn" data-act="close">Close</button>`);
 });
-act('amenreport', (el) => { const a = AMEN.find((x) => x.id === el.dataset.v); closeModal(); const x = a.x / 10, y = a.y / 7.8; UI.rep = { cat: a.type === 'pool' ? 'Pool / gate' : 'Damage', photos: [], 'rep-title': '' }; UI.pin = Object.assign({ x, y, gps: false }, toLatLng(x, y)); go('/report/common'); });
+act('amenreport', (el) => { const a = AMEN.find((x) => x.id === el.dataset.v); closeModal(); const x = a.x / 10, y = a.y / 7.8; UI.rep = { cat: a.type === 'pool' ? 'Pool / gate' : 'Damage', photos: [], 'rep-title': '' }; UI.pin = Object.assign({ x, y, gps: false }, toLatLng(x, y)); go('/r/what'); });
 
 /* ---------- What each HOA covers ---------- */
 view('/covers', () => {
@@ -2758,6 +2791,149 @@ act('amenadd', () => {
   const id = 'X' + Date.now().toString(36); DB.amenExtra = DB.amenExtra || []; DB.amenExtra.push({ id, type: t, name: n, x: 500, y: 390, p: 'P6' }); save(); UI.amSel = id; toast('Added. Now tap where it is.'); render(); const m = document.querySelector('.map'); if (m) m.scrollIntoView({ block: 'center', behavior: 'smooth' });
 });
 act('amendel', () => { DB.amenExtra = (DB.amenExtra || []).filter((e) => e.id !== UI.amSel); UI.amSel = null; save(); render(); });
+
+/* ---------- Easy "Report a problem": Where → What → Send ---------- */
+CCATS.push('Trash / mess');
+const RW_TILES = [
+  ['Irrigation leak', 'Water or sprinkler', '💧', '#DBEAFE'], ['Pool / gate', 'Pool or gate', '🏊', '#E0F2FE'],
+  ['Lighting', 'Light out', '💡', '#FEF3C7'], ['Landscaping', 'Trees or plants', '🌳', '#DCFCE7'],
+  ['Trash / mess', 'Trash or mess', '🗑️', '#FEE2E2'], ['Damage', 'Broken or damaged', '🔧', '#FFEDD5'],
+  ['Pet waste', 'Pet waste', '🐕', '#F3E8FF'], ['Other', 'Something else', '✏️', '#F3F4F6']
+];
+const rwLabel = (cat) => { const t = RW_TILES.find((x) => x[0] === cat); return t ? t[1] : cat; };
+function rwWhere(x, y) {
+  const a = amenityNear(x, y, 45); if (a) return 'Near ' + a.name.split(' · ')[0];
+  let best = null, bd = 60; (typeof ROAD_NAMES !== 'undefined' ? ROAD_NAMES : []).forEach(([n, rx, ry]) => { const d = Math.hypot(rx - x, ry - y); if (d < bd) { bd = d; best = n; } });
+  const par = parcelAt(x, y); const pl = par ? (par === 'G' ? 'Sanders Greenbelt' : parcelLabel(par)) : '';
+  return (best ? 'By ' + best.replace(/^East /, 'E ').replace(/^South /, 'S ').replace(/^North /, 'N ').replace(/^West /, 'W ').replace(/ Lane$/, ' Ln').replace(/ Drive$/, ' Dr').replace(/ Court$/, ' Ct').replace(/ Street$/, ' St').replace(/ Avenue$/, ' Ave') : 'Here') + (pl ? ' · ' + pl : '');
+}
+function rwCenter() {
+  const m = document.querySelector('.map.full'); if (!m) return null; const inner = m.querySelector('.mapin');
+  const b = m.getBoundingClientRect(), r = inner.getBoundingClientRect();
+  return { x: (b.left + b.width / 2 - r.left) / r.width * 100, y: (b.top + b.height / 2 - r.top) / r.height * 100 };
+}
+function rwNear() { const el = document.getElementById('rw-near'); const c = rwCenter(); if (el && c) el.textContent = '📍 ' + rwWhere(c.x * 10, c.y * 7.8); }
+function rwFocus(xu, yu, z) {
+  const mapEl = document.querySelector('.map.full') || document.querySelector('.map'); if (!mapEl) return;
+  const m = mzState(); const b = mapEl.getBoundingClientRect(); const [bw, bh] = mzBase(mapEl);
+  m.z = z || Math.max(m.z, 2.6); m.x = b.width / 2 - xu / 1000 * bw * m.z; m.y = b.height / 2 - yu / 780 * bh * m.z; mzClamp(m, b.width, b.height, bw, bh); m.init = true;
+}
+function rwStart() { if (UI.pin) return [UI.pin.x * 10, UI.pin.y * 7.8]; if (ME.hx != null) return [ME.hx, ME.hy]; return [500, 390]; }
+
+view('/r/where', () => {
+  const d = UI.rep || (UI.rep = { cat: null, photos: [] });
+  const sat = UI.rwSat && DB.settings.googleKey;
+  const places = AMEN.map((a) => a.name.split(' · ')[0]).concat((typeof ROAD_NAMES !== 'undefined' ? ROAD_NAMES : []).map((r) => r[0]));
+  const chips = [['QA', 'Pool A'], ['QB', 'Pool B'], ['QC', 'Pool C'], ['GB', 'Greenbelt'], ['NWP', 'NW Park']];
+  const map = sat ? mapHtml(UI.pin ? [{ x: UI.pin.x, y: UI.pin.y }] : [], { pick: true }) : gardensDraw([], { full: true, pick: true, pickAct: 'rwtap', target: true, amen: true, badges: {}, parcels: true, labels: false, clickable: false });
+  window.onMapMoved = rwNear;
+  UI.afterRender = () => {
+    const m = mzState(); if (!m.init && !sat) { const [x, y] = rwStart(); rwFocus(x, y, 2.4); render(); return; }
+    rwNear();
+  };
+  const body = `<div class="rw">
+    <div class="rwbar"><input id="rw-q" class="input" list="rw-places" placeholder="🔍 Search: Pool B, Swallow Ln…" data-change="rwsearch" autocomplete="off"><datalist id="rw-places">${places.map((p) => `<option value="${esc(p)}">`).join('')}</datalist></div>
+    <div class="rwchips">${ME.hx != null ? '<button class="chip2" data-act="rwjump" data-v="home">🏠 My street</button>' : ''}${chips.map(([id, l]) => `<button class="chip2" data-act="rwjump" data-v="${id}">${id[0] === 'Q' ? '🏊' : '🌳'} ${l}</button>`).join('')}</div>
+    <div class="rwmapwrap">${map}
+      <div class="rwseg"><button class="${sat ? '' : 'on'}" data-act="rwsat" data-v="0">Map</button><button class="${sat ? 'on' : ''}" data-act="rwsat" data-v="1">Satellite</button></div></div>
+    <div class="rwsheet">
+      <div class="rwsteps"><span class="on"></span><span></span><span></span></div>
+      <h2>Where is the problem?</h2>
+      <p class="small muted">${sat ? 'Tap the map to drop the pin on it.' : 'Slide the map to put the pin on it. You don\'t need to be there.'}</p>
+      ${sat ? '' : '<b class="small" id="rw-near" style="color:#0F766E">📍</b>'}
+      <button class="btn primary block rwbig" data-act="rwset">${sat ? 'Next' : 'Set pin here'}</button>
+      <button class="linkbtn" data-act="rwgps">◎ I'm standing at it, use my GPS</button>
+    </div></div>`;
+  return shell('Report a problem', body, { back: '/' });
+});
+act('rwjump', (el) => {
+  const v = el.dataset.v; let x, y;
+  if (v === 'home') { x = ME.hx; y = ME.hy; } else { const a = AMEN.find((q) => q.id === v); if (!a) return; x = a.x; y = a.y; }
+  rwFocus(x, y, 3); render();
+});
+act('rwsearch', (el) => {
+  const q = (el.value || '').trim().toLowerCase(); if (!q) return;
+  const a = AMEN.find((x) => x.name.toLowerCase().includes(q)); if (a) { rwFocus(a.x, a.y, 3); render(); return; }
+  const norm = (s) => s.toLowerCase().replace(/^(e|east)\s+/, '').replace(/\b(ln|lane|dr|drive|ct|court|st|street|ave|avenue|cir|circle)\b\.?/g, '').trim();
+  const r = (typeof ROAD_NAMES !== 'undefined' ? ROAD_NAMES : []).find((x) => norm(x[0]).startsWith(norm(q)) || norm(x[0]).includes(norm(q)));
+  if (r) { rwFocus(r[1], r[2], 3); render(); } else toast('No match. Try a street name or "Pool B".');
+});
+act('rwsat', (el) => {
+  if (el.dataset.v === '1' && !DB.settings.googleKey) { toast(isBoard(ME) ? 'Satellite needs a Google Maps key. Add it in Settings → Map.' : 'Satellite view isn\'t turned on yet. Ask the board to add it.'); return; }
+  UI.rwSat = el.dataset.v === '1'; render();
+});
+function rwSetPin(x, y, gps, acc) { UI.pin = Object.assign({ x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, gps: !!gps, acc: acc || null }, toLatLng(x, y)); go('/r/what'); }
+act('rwset', () => {
+  if (UI.rwSat && DB.settings.googleKey) { if (!UI.pin) { toast('Tap the map to drop the pin first'); return; } go('/r/what'); return; }
+  const c = rwCenter(); if (!c) return; rwSetPin(c.x, c.y);
+});
+act('rwtap', (el, e) => { const q = pickXY(el, e); rwFocus(q.x * 10, q.y * 7.8); render(); });
+act('rwgps', () => getGps((p) => { const xy = toXY(p.lat, p.lng); if (xy.x < 0 || xy.x > 100 || xy.y < 0 || xy.y > 100) { toast("You're not inside The Gardens. Slide the map to the spot instead."); return; } rwSetPin(xy.x, xy.y, true, p.acc); }, () => toast("Couldn't get your location. Slide the map to the spot instead.")));
+
+view('/r/what', () => {
+  if (!UI.pin) { go('/r/where'); return ''; }
+  const d = UI.rep || (UI.rep = { cat: null, photos: [] });
+  const where = rwWhere(UI.pin.x * 10, UI.pin.y * 7.8);
+  const body = `<div class="rwsteps"><span class="on"></span><span class="on"></span><span></span></div>
+    <div class="card row" style="padding:10px 14px"><span class="small" style="flex:1">📍 <b>${esc(where)}</b></span><a class="small bold" href="#/r/where" style="color:#0F766E">Change</a></div>
+    <h2>What's wrong?</h2>
+    <div class="rwtiles">${RW_TILES.map(([c, l, i, bg]) => `<button class="rwtile ${d.cat === c ? 'on' : ''}" data-act="rwcat" data-v="${c}"><span class="ic" style="background:${bg}">${i}</span>${l}</button>`).join('')}</div>
+    ${d.cat === 'Pet waste' ? petWasteFields(d) : ''}
+    <div class="row wrap" style="gap:8px">${(d.photos || []).map((p) => `<img src="${p}" alt="Photo" style="width:72px;height:64px;object-fit:cover;border-radius:12px">`).join('')}
+      <label class="btn block" style="border-style:dashed;flex:1;min-height:56px">📷 ${(d.photos || []).length ? 'Add another photo' : 'Add a photo (optional)'}<input type="file" accept="image/*" capture="environment" class="hidden" data-change="repphoto"></label></div>
+    <textarea id="rep-desc" class="input" placeholder="Anything else? (optional)">${esc(d['rep-desc'] || '')}</textarea>
+    <label class="check"><input type="checkbox" id="rep-urgent" ${d.urgent ? 'checked' : ''}> It's urgent (water gushing, gate won't lock, unsafe)</label>
+    <div class="card small" style="background:#F6F5F1"><b>Not a common-area problem?</b><br><a href="#/report/tip">A rule issue at a neighbor's home</a> · <a href="#/report">Parking, noise, dogs, streets (town or police)</a></div>
+    <div class="sticky-cta"><div class="inner"><button class="btn primary block rwbig" data-act="rwnext">Next</button></div></div>`;
+  return shell("What's wrong?", body, { back: '/r/where' });
+});
+act('rwcat', (el) => { saveReportDraft(); UI.rep.cat = el.dataset.v; render(); });
+act('rwnext', () => { saveReportDraft(); if (!UI.rep.cat) { toast('Pick what kind of problem it is'); return; } go('/r/send'); });
+
+view('/r/send', () => {
+  if (!UI.pin) { go('/r/where'); return ''; }
+  const d = UI.rep || {}; if (!d.cat) { go('/r/what'); return ''; }
+  const xy = toXY(UI.pin.lat, UI.pin.lng); const xu = xy.x * 10, yu = xy.y * 7.8;
+  const where = rwWhere(xu, yu); const condo = !d.p5ok && condoSpot(xy);
+  const near = nearbyOpen(d.cat, UI.pin);
+  UI.afterRender = () => { const m = mzState(); if (!m.init) { rwFocus(xu, yu, 3); render(); } };
+  const t = RW_TILES.find((x) => x[0] === d.cat) || ['', d.cat, '•'];
+  const body = `<div class="rwsteps"><span class="on"></span><span class="on"></span><span class="on"></span></div>
+    <div class="card col" style="gap:8px"><b style="font-size:18px">${t[2]} ${esc(t[1])}</b><span class="small muted">📍 ${esc(where)}</span>
+      ${gardensDraw([{ x: xy.x, y: xy.y }], { drop: true, amen: true, badges: {}, parcels: true }) + '<a class="small bold" href="#/r/where" style="color:#0F766E">Move the pin</a>'}
+      ${(d.photos || []).length ? `<div class="row wrap" style="gap:6px">${d.photos.map((p) => `<img src="${p}" alt="" style="width:56px;height:48px;object-fit:cover;border-radius:8px">`).join('')}</div>` : ''}
+      ${d['rep-desc'] ? `<p class="small">${esc(d['rep-desc'])}</p>` : ''}${d.urgent ? '<span class="chip c-red" style="align-self:flex-start">Urgent</span>' : ''}</div>
+    ${near ? `<div class="card warn small"><b>Already reported nearby:</b> ${esc(near.title)}. <a href="#/issue/${near.id}">See it</a> and tap "Me too" instead, or send yours anyway.</div>` : ''}
+    ${condo ? `<div class="card info small"><b>Goes to: Parcel 5 condo HOA.</b> This spot is a condo building or condo drive. ${condoContact()}</div>`
+      : `<div class="card ok small"><b>Goes to:</b> ${esc(DB.settings.mgmtName)} (Master HOA). You'll get updates here${d.email !== false ? ' and by email' : ''}.</div>`}
+    <label class="check"><input type="checkbox" id="rep-email" ${d.email !== false ? 'checked' : ''}> Email me a copy</label>
+    <label class="check"><input type="checkbox" id="rw-name" ${d.anon === false ? 'checked' : ''}> Show my name to neighbors (otherwise "a neighbor")</label>
+    <div class="sticky-cta"><div class="inner col" style="gap:6px">${condo ? `<a class="btn primary block rwbig" href="#/" data-act="rwdone">OK, I'll contact Parcel 5</a><button class="btn block" data-act="rwp5ok">It's at a pool, park, court or ramada. Send to the Master HOA</button>` : `<button class="btn block rwbig" style="background:#C2410C;border-color:#C2410C;color:#fff" data-act="rwsend">Send report</button>`}
+      <span class="tiny muted center">Urgent? Call ${esc(DB.settings.mgmtName)}: <a href="${telHref(DB.settings.emergency)}">${esc(DB.settings.emergency)}</a></span></div></div>`;
+  return shell('Check and send', body, { back: '/r/what' });
+});
+act('noop', () => {});
+act('rwp5ok', () => { saveReportDraft(); UI.rep.p5ok = true; render(); });
+act('rwdone', () => { UI.rep = null; UI.pin = null; go('/'); });
+act('rwsend', () => {
+  saveReportDraft(); const d = UI.rep; d.anon = !checked('rw-name');
+  const xy = toXY(UI.pin.lat, UI.pin.lng); const where = rwWhere(xy.x * 10, xy.y * 7.8);
+  d['rep-title'] = rwLabel(d.cat) + ' · ' + where.replace(/^Near /, 'near ').replace(/^By /, 'by ');
+  ACT.repsubmit();
+});
+
+/* routes into the new flow */
+(function () {
+  const f = ACT.route; act('route', (el, e) => { const r = routes()[+el.dataset.v]; if (r && r.k === 'common') { UI.rep = { cat: r.cat, photos: [] }; UI.pin = null; UI.route = null; go('/r/where'); return; } f(el, e); });
+  const h = VIEWS['/'];
+  view('/', () => {
+    const out = h(); if (ME.role === 'vendor' || ME.role === 'developer') return out;
+    const big = `<a class="rwhome" href="#/r/where" data-act="rwnew"><span style="font-size:30px">📍</span><span><b>Report a problem</b><br><span>Broken, leaking, messy or unsafe</span></span></a>`;
+    let o2 = out.replace(/<a class="card link" href="#\/quick"[\s\S]*?<\/a>/, '').replace(/<a class="tile" href="#\/report"[\s\S]*?<\/a>/, '').replace(/<a class="card link" href="#\/report"[\s\S]*?<\/a>/, '');
+    const i = o2.indexOf('<div class="grid2">'); return i < 0 ? o2 : o2.slice(0, i) + big + o2.slice(i);
+  });
+})();
+act('rwnew', () => { UI.rep = { cat: null, photos: [] }; UI.pin = null; UI.mz = null; go('/r/where'); });
 
 /* ===== Porchlight: English / Español =====
    Resident and renter screens switch to Spanish. HOA rules, CC&Rs and
