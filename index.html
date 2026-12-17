@@ -2439,7 +2439,7 @@ act('tippick', (el, e) => { const r = el.getBoundingClientRect(); UI.tipPin = { 
 /* ---------- drawing the Gardens map ---------- */
 let HOUSES_SVG = null;
 function housesSvg() { if (!HOUSES_SVG) { const roofs = ['#D9C9B4', '#CDBBA4', '#E2D5C3', '#C9B79F']; HOUSES_SVG = GM.houses.map(([x, y, w, h, c]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.2" fill="${roofs[c]}" stroke="#B8A58C" stroke-width=".5"/>`).join(''); } return HOUSES_SVG; }
-const HOT_ZONES = [{ id: 'wall', name: 'Garden Circle wall (north)', r: [300, 186, 400, 30], lx: 500, ly: 165 }, { id: 'wren', name: 'Wren Dr edge', r: [925, 215, 40, 525], lx: 900, ly: 440 }];
+const HOT_ZONES = [{ id: 'wall', name: 'Garden Circle wall (north)', r: [300, 186, 400, 30], lx: 500, ly: 201 }, { id: 'wren', name: 'Wren Dr edge', r: [925, 215, 40, 525], lx: 905, ly: 470 }];
 function hotStats() {
   const now = Date.now(), m = 30 * DAY;
   return HOT_ZONES.map((z) => {
@@ -2453,7 +2453,7 @@ function gardensDraw(pins, opts) {
   const dimOver = (keys) => `<svg viewBox="0 0 1000 780" width="100%" height="100%" style="position:absolute;inset:0;pointer-events:none">${keys.map((k) => `<path d="M${PARCEL_POLY[k].map((p) => p.join(',')).join(' L')} Z" fill="#F6F5F1" fill-opacity=".78"/>`).join('')}</svg>`;
   const amen = o.amen ? AMEN.filter((a) => !o.types || o.types.includes(a.type)).map((a) => { const [c, l] = AMEN_STYLE[a.type]; const lab = a.type === 'ramada' ? a.id.slice(1) : a.type === 'pool' ? a.id.slice(1) : a.type === 'court' && a.id === 'CNW' ? 'Full' : ''; const tag = o.clickable ? 'button' : 'span';
     return `<${tag} ${o.clickable ? `data-act="amen" data-v="${a.id}"` : ''} class="amk" title="${esc(a.name)}" aria-label="${esc(a.name)}" style="left:${a.x / 10}%;top:${a.y / 7.8}%;background:${c};${o.focus === 'p5' ? 'opacity:.35;' : ''}">${lab || l[0]}</${tag}>`; }).join('') : '';
-  const hot = o.hot ? hotStats().filter((z) => z.count >= 3).map((z) => `<span class="hotz" style="left:${z.r[0] / 10}%;top:${z.r[1] / 7.8}%;width:${z.r[2] / 10}%;height:${z.r[3] / 7.8}%"></span><span class="hotl" style="left:${z.lx / 10}%;top:${z.ly / 7.8}%">Pet waste · ${esc(z.name)} · ${z.count} this month${z.count > z.prev ? ' ↑' : ''}</span>`).join('') : '';
+  const hot = o.hot ? hotStats().filter((z) => z.count >= 3).map((z) => `<span class="hotz" style="left:${z.r[0] / 10}%;top:${z.r[1] / 7.8}%;width:${z.r[2] / 10}%;height:${z.r[3] / 7.8}%"></span><span class="hotl" style="left:${z.lx / 10}%;top:${z.ly / 7.8}%" title="Pet waste · ${esc(z.name)}">Pet waste · ${z.count}${z.count > z.prev ? ' ↑' : ''}</span>`).join('') : '';
   const you = o.you ? toXY(o.you.lat, o.you.lng) : null;
   const vis = (p) => p.x >= 0 && p.x <= 100 && p.y >= 0 && p.y <= 100;
   return `<div class="map gdraw ${o.pick ? 'pick' : ''}" ${o.pick ? `data-act="${o.pickAct || 'mappick'}" role="button" aria-label="Tap the map to drop a pin"` : (o.clickable ? '' : 'aria-hidden="true"')}>
@@ -2476,12 +2476,13 @@ view('/map', () => {
   const chip = (k, l) => `<button class="pill ${st[k] ? 'on' : ''}" style="min-height:34px" data-act="mpt" data-v="${k}">${l}</button>`;
   const tchip = (t, l) => `<button class="pill ${types && types.includes(t) ? 'on' : ''}" style="min-height:34px" data-act="mptype" data-v="${t}">${l}</button>`;
   const openPins = DB.workOrders.filter((w) => w.public && w.status !== 'done' && w.cat !== 'Pet waste' && w.x != null).map((w) => ({ x: w.x, y: w.y, color: '#EA580C', label: '!' }));
-  const groups = {}; AMEN.forEach((a) => { const g = TYPE_ORDER.find((t) => t[0] === a.type)[1]; (groups[g] = groups[g] || []).push(a); });
+  const groups = {}; TYPE_ORDER.forEach(([t, g]) => AMEN.filter((a) => a.type === t).forEach((a) => (groups[g] = groups[g] || []).push(a)));
   const finder = Object.keys(groups).map((g) => `<p class="label mt8">${g}</p>` + groups[g].map((a) => ({ a, m: walkMin(a) })).sort((p, q) => (p.m || 0) - (q.m || 0)).map(({ a, m }) => `<button class="card link row" style="text-align:left;padding:10px 14px" data-act="amen" data-v="${a.id}"><span style="width:10px;height:10px;border-radius:5px;background:${AMEN_STYLE[a.type][0]};flex:none"></span><span style="flex:1;min-width:0"><b class="small">${esc(a.name)}</b><br><span class="tiny muted">${esc(a.addr || (a.p === 'P5' ? 'In Parcel 5, run by the Master HOA' : 'Run by the Master HOA'))}</span></span>${m ? `<span class="tiny bold" style="color:#0F766E;white-space:nowrap">≈ ${m} min walk</span>` : ''}</button>`).join('')).join('');
   const focusMsg = st.focus === 'master' ? 'Master HOA covers Parcels 1, 2, 3, 4, 6 and 7, plus every park, ramada, pool, playground and court, including the ones inside Parcel 5.' : st.focus === 'p5' ? `The ${esc(DB.settings.condoName)} covers Parcel 5's condo homes, buildings, roofs, condo streets, parking and landscaping. The faded pools, courts and ramadas inside it belong to the Master HOA.` : '';
   const body = `
     <div class="seg"><button class="${st.focus === 'all' ? 'on' : ''}" data-act="mpfocus" data-v="all">Everything</button><button class="${st.focus === 'master' ? 'on' : ''}" data-act="mpfocus" data-v="master">Master HOA</button><button class="${st.focus === 'p5' ? 'on' : ''}" data-act="mpfocus" data-v="p5">Parcel 5 Condo HOA</button></div>
     ${gardensDraw(st.amen ? openPins : [], { parcels: st.parcels, amen: st.amen, hot: st.hot, labels: st.labels, focus: st.focus, clickable: true, types: types, home: ME.hx != null ? { x: ME.hx, y: ME.hy } : null })}
+    ${st.hot ? hotStats().filter((z) => z.count >= 3).map((z) => `<p class="tiny" style="margin:-4px 0 0"><span style="color:#DC2626;font-weight:800">● Pet waste hot spot:</span> ${esc(z.name)}, ${z.count} reports this month${z.count > z.prev ? ' (up)' : ''}${z.note ? ' · HOA: ' + esc(z.note.text) : ''}</p>`).join('') : ''}
     ${focusMsg ? `<div class="card info small">${focusMsg} <a href="#/covers">What each HOA covers</a></div>` : ''}
     <div class="row wrap" style="gap:6px">${chip('parcels', 'Parcels')}${chip('amen', 'Amenities')}${chip('hot', 'Hot spots')}${chip('labels', 'Street names')}</div>
     <div class="row wrap" style="gap:6px">${tchip('court', 'Basketball')}${tchip('vball', 'Volleyball')}${tchip('pool', 'Pools')}${tchip('play', 'Playgrounds')}${tchip('ramada', 'Ramadas')}</div>
