@@ -1,0 +1,1624 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Porchlight · HOA app</title>
+<meta name="description" content="Porchlight: one app for your HOA. Report problems, pay dues, book amenities, and run fair meetings.">
+<meta name="theme-color" content="#1C2321">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Porchlight">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEH0lEQVR4Xu3dQW4TURCE4TFin0icgINxhWSXnIElZ8jBOAESR2Ax0mBhj3GN3/R0d/3fFnuUea+ofo6xOT29vUzANZ9YFqwhHCAc0NEcoDmgozlAc0BHc4DmgI7mAM0BHc0BmgM6mgM0B3Q0B2gO6GgO0BzQ0RygOaCjOUBzQEdzgOaAjuYAzQEdzQGaAzqaAzQHdDQHaA7oaA7QHNDRHKA5oKM5QHNAR3OA5oDus/6Utn5//zHf2/P7a9ubVJz4eutp+huLc0SEM8f1ZKwlxop1cyxz5DbbCvFtjjuT4VwhpuG4Pxkz9fE9OIZj205ve1ZpXmeOIRvscwQxao4hybAaMS7hGJUMqyNI/7EixeL5/VV9fOlTxW3Nm2PDTktHCun65XQOh7Rz55kgH7O24dicjBn5mKaOZ44HY/GPsVerpVtzDN9L5wppFY7hyTAfMU1eyu4UC/MR06E5YpJheEotH46wZBiOmNrhCE6GWz6qnjkOiYXbEaRkc2RIhsMRpF44kiTDYcRUGiupYuEwYso0R+ZkdB0xNcKRPBldR0yBcJRIRst8pD5zFIpFyyNI3uaom4w2R5Ck4SidjDYjJt1YaRCLNiMmV3P0S0bpEZMoHC2TUXrEZAlH42TUzcfxZ472sah7BDm4OdySUesIcmQ4DJNRa8QcM1ZsY1FrxBzQHCRjkfxDMdHNISXjnLSO+ZVYh9Dm2LwiWESuYdA3GEfeUnvzYgZUaURzkIw9BKxqRDgCMm4oYFUjwnGPgFstJMlqBIXj9t0mWYtUMqxYUDhuHKBIxpq1lQlbsbhwXM1H2H0Wdbk+kSsW9FL2UuRNljYvVMBrk0uhzbGUB8lQzSsWvG7R4Yi/wzaCkzFNx42VVH59+3n583z5+Jrqh4x32Jkjg6uZWCx/apuSA8ZKEreTce7+Rzbj2BwbNnt+iluF2DXHhmRcDhoTXuF4JBmzx69QiFc4IDEKx6i/9KOuk59LOMbu6NirpeUSDmxAOLDKIhx7TIE9rpmNRTiwDeGA91jBNjQHaA7oaA54N8ceb7Xvcc1saA54Nwe2cWmOsVNg7NXScgnHwH/kZ5KMaXIKB1RGzTGkPHxqw7E5HtndR55bkeNHE+Y9lt5zd4vFzGusnLt/v+9/ZDOOzbFYdp3Pyl5lHY7LlOCc71jBfxEOrCIcIBzQ0RygOaCjOUBzQEdzgOaAjuYAzQFdmTfeDvlmeHOMFTBWoKM5QHNAR3OgQnPE/2czOeVZB5oDq05Pby/Zlsf2Vxp5OmOWsTmyrVGMhHedsTmQRMbmQBKEAxVeyiIbmgM0B3Q0B2gO6GgO0BzQ0RygOaCjOUBzQEdzgOaAjuYAzQEdzQGaAzqaAzQHdDQHaA7oaA7QHNDRHKA5oKM5QHNAR3OA5oCO5gDNAd0f/RZYKbXY5JoAAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEH0lEQVR4Xu3dQW4TURCE4TFin0icgINxhWSXnIElZ8jBOAESR2Ax0mBhj3GN3/R0d/3fFnuUea+ofo6xOT29vUzANZ9YFqwhHCAc0NEcoDmgozlAc0BHc4DmgI7mAM0BHc0BmgM6mgM0B3Q0B2gO6GgO0BzQ0RygOaCjOUBzQEdzgOaAjuYAzQEdzQGaAzqaAzQHdDQHaA7oaA7QHNDRHKA5oKM5QHNAR3OA5oDus/6Utn5//zHf2/P7a9ubVJz4eutp+huLc0SEM8f1ZKwlxop1cyxz5DbbCvFtjjuT4VwhpuG4Pxkz9fE9OIZj205ve1ZpXmeOIRvscwQxao4hybAaMS7hGJUMqyNI/7EixeL5/VV9fOlTxW3Nm2PDTktHCun65XQOh7Rz55kgH7O24dicjBn5mKaOZ44HY/GPsVerpVtzDN9L5wppFY7hyTAfMU1eyu4UC/MR06E5YpJheEotH46wZBiOmNrhCE6GWz6qnjkOiYXbEaRkc2RIhsMRpF44kiTDYcRUGiupYuEwYso0R+ZkdB0xNcKRPBldR0yBcJRIRst8pD5zFIpFyyNI3uaom4w2R5Ck4SidjDYjJt1YaRCLNiMmV3P0S0bpEZMoHC2TUXrEZAlH42TUzcfxZ472sah7BDm4OdySUesIcmQ4DJNRa8QcM1ZsY1FrxBzQHCRjkfxDMdHNISXjnLSO+ZVYh9Dm2LwiWESuYdA3GEfeUnvzYgZUaURzkIw9BKxqRDgCMm4oYFUjwnGPgFstJMlqBIXj9t0mWYtUMqxYUDhuHKBIxpq1lQlbsbhwXM1H2H0Wdbk+kSsW9FL2UuRNljYvVMBrk0uhzbGUB8lQzSsWvG7R4Yi/wzaCkzFNx42VVH59+3n583z5+Jrqh4x32Jkjg6uZWCx/apuSA8ZKEreTce7+Rzbj2BwbNnt+iluF2DXHhmRcDhoTXuF4JBmzx69QiFc4IDEKx6i/9KOuk59LOMbu6NirpeUSDmxAOLDKIhx7TIE9rpmNRTiwDeGA91jBNjQHaA7oaA54N8ceb7Xvcc1saA54Nwe2cWmOsVNg7NXScgnHwH/kZ5KMaXIKB1RGzTGkPHxqw7E5HtndR55bkeNHE+Y9lt5zd4vFzGusnLt/v+9/ZDOOzbFYdp3Pyl5lHY7LlOCc71jBfxEOrCIcIBzQ0RygOaCjOUBzQEdzgOaAjuYAzQFdmTfeDvlmeHOMFTBWoKM5QHNAR3OgQnPE/2czOeVZB5oDq05Pby/Zlsf2Vxp5OmOWsTmyrVGMhHedsTmQRMbmQBKEAxVeyiIbmgM0B3Q0B2gO6GgO0BzQ0RygOaCjOUBzQEdzgOaAjuYAzQEdzQGaAzqaAzQHdDQHaA7oaA7QHNDRHKA5oKM5QHNAR3OA5oCO5gDNAd0f/RZYKbXY5JoAAAAASUVORK5CYII=">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F5F1;--card:#FFFFFF;--ink:#1C2321;--muted:#5B6461;--line:#E6E3DC;--line2:#EFECE6;
+  --teal:#0F766E;--teal-d:#115E59;--teal-l:#CCFBF1;--teal-xl:#F0FDFA;
+  --orange:#C2410C;--orange-l:#FFEDD5;--orange-d:#9A3412;
+  --red:#B91C1C;--red-l:#FEE2E2;--red-d:#991B1B;
+  --indigo:#3730A3;--indigo-l:#E0E7FF;
+  --amber-l:#FEF3C7;--amber-d:#92400E;
+  --dark:#1C2321;--dark2:#2C3532;
+  --radius:16px;
+  --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.disp{font-family:"Space Grotesk",Inter,system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+h1{font-size:24px}h2{font-size:18px}h3{font-size:15px}
+p{margin:0}
+a{color:var(--teal);text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+img{max-width:100%}
+.muted{color:var(--muted)}.small{font-size:13px}.tiny{font-size:12px}.bold{font-weight:700}
+.row{display:flex;gap:10px;align-items:center}.row.wrap{flex-wrap:wrap}.between{justify-content:space-between}
+.col{display:flex;flex-direction:column;gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gridauto{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.card.dark{background:var(--dark);color:#fff;border-color:var(--dark)}
+.card.teal{background:var(--teal);color:#fff;border-color:var(--teal)}
+.card.warn{background:#FFF7ED;border-color:#FDBA74}
+.card.bad{background:#FEF2F2;border-color:#FCA5A5;color:#7F1D1D}
+.card.info{background:#EEF2FF;border-color:#C7D2FE;color:#312E81}
+.card.ok{background:#ECFDF5;border-color:#A7F3D0}
+.card.link:not(.row){display:block}
+a.card,button.card{color:var(--ink);font:inherit}
+.label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.c-teal{background:var(--teal-l);color:var(--teal-d)}.c-orange{background:var(--orange-l);color:var(--orange-d)}
+.c-red{background:var(--red-l);color:var(--red-d)}.c-indigo{background:var(--indigo-l);color:var(--indigo)}
+.c-amber{background:var(--amber-l);color:var(--amber-d)}.c-gray{background:#F1EFEA;color:#4B5452}.c-dark{background:var(--dark);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600;color:var(--ink);text-align:center}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.dark{background:var(--dark);border-color:var(--dark);color:#fff}
+.btn.danger{background:#fff;border-color:#FCA5A5;color:var(--red)}
+.btn.danger.solid{background:var(--red);border-color:var(--red);color:#fff}
+.btn.block{width:100%;min-height:50px;font-size:16px;font-weight:700}
+.btn.sm{min-height:36px;padding:0 12px;font-size:13px;border-radius:9px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #DDDAD2;background:#fff;font-weight:600;font-size:14px}
+.pill.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#E9E6DF;border-radius:12px;padding:4px;gap:4px}
+.seg button{min-height:38px;border:0;border-radius:9px;background:transparent;font-weight:600;font-size:13px}
+.seg button.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}
+.input,select.input,textarea.input{width:100%;min-height:46px;border-radius:12px;border:1px solid #DDDAD2;background:#fff;padding:10px 12px;font-size:16px;color:var(--ink);font-weight:400}
+textarea.input{min-height:88px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink);font-weight:400}
+.check input{width:20px;height:20px;accent-color:var(--teal);flex-shrink:0;margin:1px 0 0}
+.list .item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line2)}
+.list .item:last-child{border-bottom:0}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+.stat{font-family:"Space Grotesk",sans-serif;font-size:28px;font-weight:700;line-height:1.1}
+.big{font-family:"Space Grotesk",sans-serif;font-size:38px;font-weight:700;line-height:1}
+.ico{width:22px;height:22px;flex-shrink:0}
+.tile{display:flex;flex-direction:column;gap:6px;color:var(--ink)}
+.tile .t{font-weight:700;font-size:15px}
+.badge{min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+
+/* tables */
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1px solid var(--line);background:#fff}
+table.t{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+table.t th,table.t td{padding:11px 12px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:middle}
+table.t thead th{font-size:12px;color:var(--muted);font-weight:600;background:#FAF9F6}
+table.t tbody tr:last-child td,table.t tbody tr:last-child th{border-bottom:0}
+table.t tbody th{font-weight:600}
+
+/* layout */
+#app{min-height:100%}
+.shell{display:flex;min-height:100vh;min-height:100dvh}
+.side{display:none}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:20;background:rgba(246,245,241,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:calc(12px + var(--safe-t)) 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid transparent}
+.top .hoa{font-size:12px;color:var(--muted)}
+.top h1{font-size:22px}
+.iconbtn{width:44px;height:44px;border-radius:22px;border:1px solid #DDDAD2;background:#fff;display:inline-flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
+.iconbtn .badge{position:absolute;top:-2px;right:-2px}
+.content:has(.sticky-cta){padding-bottom:calc(170px + var(--safe-b))}
+.content{padding:8px 18px calc(96px + var(--safe-b));display:flex;flex-direction:column;gap:14px;width:100%;max-width:760px;margin:0 auto}
+.content.wide{max-width:1180px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding-bottom:var(--safe-b)}
+.tabs a{min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--muted)}
+.tabs a.on{color:var(--teal)}
+.side a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;color:#C9CFCC;font-size:14px}
+.side a.on{background:var(--dark2);color:#fff;font-weight:600}
+.side .brand{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px;color:#fff;padding:4px 10px}
+.side .sec{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#8A948F;padding:14px 12px 4px}
+.sticky-cta{position:fixed;left:0;right:0;bottom:calc(62px + var(--safe-b));z-index:25;padding:12px 18px;background:var(--bg);border-top:1px solid var(--line)}
+.sticky-cta .inner{max-width:760px;margin:0 auto}
+
+@media (min-width:900px){
+  .side{display:flex;flex-direction:column;gap:2px;width:250px;flex-shrink:0;background:var(--dark);padding:20px 14px;position:sticky;top:0;height:100vh;height:100dvh;overflow:auto}
+  .tabs{display:none}
+  .content{padding:12px 32px 48px}
+  .top{padding:20px 32px 12px}
+  .top h1{font-size:28px}
+  .sticky-cta{position:static;padding:0;background:none;border:0}
+  .content:has(.sticky-cta){padding-bottom:48px}
+  .sticky-cta .inner{max-width:none}
+}
+@media (min-width:600px) and (max-width:899px){
+  .content{padding-left:28px;padding-right:28px}
+}
+
+/* login */
+.login{min-height:100vh;min-height:100dvh;display:flex;align-items:flex-start;justify-content:center;padding:calc(28px + var(--safe-t)) 18px 40px}
+.login .box{width:100%;max-width:520px;display:flex;flex-direction:column;gap:14px}
+.rolebtn{width:100%;text-align:left;border-radius:14px;border:2px solid var(--line);background:#fff;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.rolebtn.on{border-color:var(--teal);background:var(--teal-xl)}
+.av{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:"Space Grotesk",sans-serif;font-weight:700;flex-shrink:0}
+
+/* splash */
+.splash{position:fixed;inset:0;z-index:100;background:var(--dark);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .4s}
+.splash.hide{opacity:0;pointer-events:none}
+.splash .credit{position:absolute;bottom:calc(28px + var(--safe-b));font-size:12px;color:#A3ADA9}
+.logo{width:72px;height:72px;border-radius:20px;background:var(--teal);display:flex;align-items:center;justify-content:center}
+
+/* toast */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + var(--safe-b));z-index:120;background:var(--dark);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:600;max-width:90vw;box-shadow:0 6px 24px rgba(0,0,0,.2)}
+@media (min-width:900px){.toast{bottom:28px}}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:110;background:rgba(20,24,23,.5);display:flex;align-items:flex-end;justify-content:center}
+.modal .sheet{background:var(--bg);width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + var(--safe-b));display:flex;flex-direction:column;gap:12px}
+@media (min-width:600px){.modal{align-items:center}.modal .sheet{border-radius:20px}}
+
+/* map */
+.map{position:relative;height:210px;border-radius:16px;background:#E4EDE6;border:1px solid #D5DED7;overflow:hidden}
+.map .road{position:absolute;background:#fff}
+.map .zone{position:absolute;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
+.map .pin{position:absolute;width:30px;height:30px;border-radius:15px;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;border:3px solid #fff;transform:translate(-50%,-50%);box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.map.pick{cursor:crosshair}
+
+/* timeline bar */
+.tbar{display:flex;height:56px;border-radius:12px;overflow:hidden;background:#F1EFEA}
+.tbar > div{border-right:2px solid #fff;padding:0 6px;display:flex;flex-direction:column;justify-content:center;overflow:hidden;color:#fff;min-width:0}
+.tbar span{white-space:nowrap;font-size:11px}
+.tbar b{white-space:nowrap;font-size:12px}
+
+/* display (room screen) */
+.display{min-height:100vh;min-height:100dvh;background:#111716;color:#fff;padding:4vh 4vw;display:flex;flex-direction:column;gap:3vh}
+.display .dgrid{flex:1;display:grid;grid-template-columns:3fr 2fr;gap:3vw;min-height:0}
+.display .now{background:#1B2422;border-radius:28px;padding:4vh 3vw;display:flex;flex-direction:column;justify-content:space-between}
+.display .q{background:#1B2422;border-radius:20px;padding:2vh 1.6vw;display:flex;gap:1.2vw;align-items:center}
+@media (max-width:800px){.display .dgrid{grid-template-columns:1fr}}
+
+.kcard{border-radius:20px;padding:18px;color:#fff;display:flex;justify-content:space-between;gap:12px}
+.qr{background:#fff;border-radius:8px;padding:6px;flex-shrink:0}
+.hidden{display:none!important}
+.mt4{margin-top:4px}.mt8{margin-top:8px}
+.right{text-align:right}
+.center{text-align:center}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ===== Porchlight: data & storage ===== */
+const KEY = 'porchlight.v1';
+const SKEY = 'porchlight.session';
+const DAY = 86400000;
+
+function isoDay(offset) {
+  const d = new Date(Date.now() + (offset || 0) * DAY);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function ts(offsetMin) { return Date.now() + (offsetMin || 0) * 60000; }
+
+const RULES = [
+  { doc: 'Rules & Regulations', sec: '6.1', title: 'Parking: garages and driveways', text: 'Park in your garage or driveway first. Vehicles may not block sidewalks or mailboxes.', tags: 'parking car garage driveway' },
+  { doc: 'Rules & Regulations', sec: '6.2', title: 'Parking: street parking', text: 'No overnight street parking between 2 AM and 6 AM. Guest spots by the park may be used for up to 24 hours.', tags: 'parking street overnight guest' },
+  { doc: 'Rules & Regulations', sec: '6.3', title: 'Parking: RVs, boats and trailers', text: 'RVs, boats and trailers may park in a driveway for up to 48 hours to load and unload. Longer stays need written approval from the board.', tags: 'parking rv trailer boat camper' },
+  { doc: 'Rules & Regulations', sec: '7.1', title: 'Trash and recycling cans', text: 'Cans must be stored out of sight from the street except on pickup day. Put them out no earlier than 6 PM the night before.', tags: 'trash garbage recycling cans bins' },
+  { doc: 'Rules & Regulations', sec: '8.1', title: 'Pets', text: 'Pets must be leashed in common areas. Owners must pick up after their pets. No more than 3 pets per household.', tags: 'pets dogs cats leash' },
+  { doc: 'Rules & Regulations', sec: '9.1', title: 'Quiet hours', text: 'Quiet hours are 10 PM to 7 AM every day. Construction noise is allowed 7 AM to 6 PM on weekdays and 8 AM to 5 PM on Saturdays.', tags: 'noise quiet hours music construction' },
+  { doc: 'Pool & Amenity Rules', sec: '2.1', title: 'Pool hours', text: 'The pool is open 6 AM to 10 PM. No lifeguard on duty. Children under 14 must be with an adult.', tags: 'pool hours swim kids' },
+  { doc: 'Pool & Amenity Rules', sec: '2.4', title: 'Guests at the pool', text: 'Each household may bring up to 4 guests at a time. Guests must be with a resident.', tags: 'pool guests visitors' },
+  { doc: 'Pool & Amenity Rules', sec: '3.1', title: 'Tennis courts', text: 'Courts may be reserved in 1-hour slots, up to 2 slots per household per day.', tags: 'tennis pickleball court booking' },
+  { doc: 'Design Guidelines', sec: '4.1', title: 'Exterior paint', text: 'Exterior paint must use one of the approved color schemes. Submit an approval request before painting.', tags: 'paint color house exterior scheme' },
+  { doc: 'Design Guidelines', sec: '5.2', title: 'Landscaping', text: 'Front yard changes need approval. Use plants from the approved low-water list. No trees within 5 feet of a shared wall.', tags: 'landscaping yard plants trees turf' },
+  { doc: 'Design Guidelines', sec: '6.1', title: 'Fences, walls and solar', text: 'Fences and walls must match the community color. Solar panels need an approval request with a layout drawing.', tags: 'fence wall solar panels' },
+  { doc: 'CC&Rs', sec: '10.3', title: 'Leasing your home', text: 'Owners who lease must give the association the names and contact info of adult occupants, lease dates, and tenant vehicle descriptions and plates. Owners remain responsible for tenants following the rules.', tags: 'rent renter lease tenant landlord' },
+  { doc: 'Bylaws', sec: '3.2', title: 'Voting', text: 'Each lot has one vote, cast by the owner of record. Tenants do not vote.', tags: 'vote voting election owner' },
+  { doc: 'Bylaws', sec: '4.5', title: 'Open meetings and executive session', text: 'Board meetings are open to members. The board may meet in closed executive session for legal advice, pending litigation, and individual member matters such as delinquencies and violations.', tags: 'meeting executive session open closed' }
+];
+
+const SCHEMES = [
+  { id: 'A', body: '#D9C8A9', trim: '#F2EDE3', door: '#6B4E31', bn: 'Desert Sand', tn: 'Adobe White', dn: 'Mesquite Brown' },
+  { id: 'B', body: '#C9A98A', trim: '#E9E1D3', door: '#3F5E5A', bn: 'Canyon Clay', tn: 'Linen', dn: 'Sage Green' },
+  { id: 'C', body: '#A9AFA3', trim: '#ECECE6', door: '#7A2E1F', bn: 'Agave Gray', tn: 'Bone', dn: 'Rust Red' },
+  { id: 'D', body: '#E5DCCB', trim: '#8C7A64', door: '#2E3A46', bn: 'Cream Stucco', tn: 'Taupe', dn: 'Night Slate' }
+];
+
+function seed() {
+  const users = [
+    { id: 'O-4701-01', name: 'Dana Brooks', role: 'owner', board: 'President', lot: 101, address: '4701 E Saguaro Ridge Dr', phone: '(480) 555-0110', status: 'active' },
+    { id: 'O-4709-01', name: 'Marcus Hill', role: 'owner', board: 'Treasurer', lot: 105, address: '4709 E Saguaro Ridge Dr', phone: '(480) 555-0111', status: 'active' },
+    { id: 'O-4821-01', name: 'Sam Parker', role: 'owner', lot: 142, address: '4821 E Saguaro Ridge Dr', phone: '(480) 555-0142', status: 'active' },
+    { id: 'O-4821-02', name: 'Jordan Parker', role: 'coowner', lot: 142, address: '4821 E Saguaro Ridge Dr', phone: '(480) 555-0143', status: 'active' },
+    { id: 'O-4802-01', name: 'Linda Moreno', role: 'owner', lot: 138, address: '4802 E Palo Verde Ct', phone: '(480) 555-0138', status: 'active' },
+    { id: 'O-4733-01', name: 'Tom Reed', role: 'owner', lot: 118, address: '4733 E Agave Way', phone: '(480) 555-0118', status: 'active' },
+    { id: 'O-4790-01', name: 'Grace Lin', role: 'owner', lot: 133, address: '4790 E Ocotillo Ln', phone: '(602) 555-0133', status: 'active', offsite: true },
+    { id: 'R-4790-01', name: 'Chris Diaz', role: 'renter', lot: 133, address: '4790 E Ocotillo Ln', phone: '(480) 555-0187', status: 'active', landlord: 'O-4790-01', rulesAck: isoDay(-20) },
+    { id: 'O-4815-01', name: 'Maria Gomez', role: 'owner', lot: 140, address: '4815 E Saguaro Ridge Dr', phone: '(480) 555-0140', status: 'active' },
+    { id: 'V-GL-01', name: 'GreenLine Landscape', role: 'vendor', service: 'Landscaping & irrigation', contact: 'Ray Ortiz', status: 'active', insuranceExp: isoDay(240) },
+    { id: 'V-BW-01', name: 'BlueWave Pools', role: 'vendor', service: 'Pool cleaning & chemicals', contact: 'Kim Tran', status: 'active', insuranceExp: isoDay(120) },
+    { id: 'V-DF-01', name: 'Desert Fix Maintenance', role: 'vendor', service: 'Repairs, lighting, gates', contact: 'Al Brooks', status: 'active', insuranceExp: isoDay(30) },
+    { id: 'P-1', name: 'Kevin Price', role: 'owner', lot: 120, address: '4741 E Agave Way', phone: '(480) 555-0120', status: 'pending', proof: 'Deed.pdf', rosterMatch: true, requested: isoDay(-1) },
+    { id: 'P-2', name: 'Alex Kim', role: 'renter', lot: 127, address: '4708 E Ocotillo Ln', phone: '(480) 555-0127', status: 'pending', proof: 'Lease page 1.jpg', rosterMatch: null, requested: isoDay(-2) },
+    { id: 'P-3', name: 'Pat Nolan', role: 'coowner', lot: 138, address: '4802 E Palo Verde Ct', phone: '(480) 555-0139', status: 'pending', proof: 'Tax bill.pdf', rosterMatch: false, requested: isoDay(-3) }
+  ];
+  const lots = [101, 105, 118, 120, 127, 133, 138, 140, 142, 150, 157, 203].map((n) => ({ lot: n }));
+  const ledger = {
+    142: [{ d: isoDay(-76), desc: 'Q4 HOA assessment', amt: 285 }, { d: isoDay(-45), desc: 'Late fee', amt: 15 }, { d: isoDay(-16), desc: 'Water · Nov (4,120 gal)', amt: 43.4 }],
+    118: [{ d: isoDay(-170), desc: 'Q3 HOA assessment', amt: 285 }, { d: isoDay(-76), desc: 'Q4 HOA assessment', amt: 285 }, { d: isoDay(-45), desc: 'Late fee', amt: 15 }, { d: isoDay(-16), desc: 'Water · Nov', amt: 38.2 }],
+    203: [{ d: isoDay(-76), desc: 'Q4 HOA assessment', amt: 285 }],
+    157: [{ d: isoDay(-76), desc: 'Q4 HOA assessment', amt: 285 }, { d: isoDay(-40), desc: 'Disputed fine', amt: 15, disputed: true }],
+    101: [{ d: isoDay(-76), desc: 'Q4 HOA assessment', amt: 285 }, { d: isoDay(-70), desc: 'Payment · ACH', amt: -285 }],
+    140: [{ d: isoDay(-76), desc: 'Q4 HOA assessment', amt: 285 }, { d: isoDay(-60), desc: 'Payment · card', amt: -285 }]
+  };
+  const water = { 142: [5200, 5480, 4950, 3910, 3020, 2600], 118: [6100, 6400, 5900, 4300, 3500, 2950] };
+  const fc = [2.2, 2.5, 1.9, 2.8, 3.1, 2.4, 2.0, 2.6, 3.4, 4.1, 5.8, 6.9, 7.5, 6.2, 4.4, 3.0, 2.6, 2.2, 2.9, 2.4, 2.1, 2.7, 3.2, 2.5, 2.3, 2.0];
+  const poolLogs = fc.map((v, i) => {
+    const daysAgo = (fc.length - i) * 3;
+    const cu = i === 11 ? 0.3 : i === 12 ? 0.6 : i === 13 ? 0.5 : 0.1;
+    const ph = i === 12 ? 7.0 : 7.4;
+    const chems = i >= 11 && i <= 13 ? [{ what: 'Liquid chlorine', amt: '3 gal' }, { what: 'Copper algaecide', amt: '32 oz' }] : [{ what: 'Liquid chlorine', amt: '1 gal' }];
+    return { id: 'PL' + i, at: ts(-daysAgo * 1440 + 490), vendor: 'V-BW-01', fc: v, ph, cu, temp: 72, chems, note: '' };
+  });
+  const workOrders = [
+    { id: 'WO-2231', title: 'Broken sprinkler by mailboxes', cat: 'Landscaping', where: 'Ocotillo Ln & Saguaro Ridge', x: 58, y: 48, desc: 'Head is snapped off, water runs onto the sidewalk every morning around 5.', urgent: true, by: 'O-4733-01', to: 'V-GL-01', status: 'assigned', at: ts(-2 * 1440), log: [] },
+    { id: 'WO-2229', title: 'Dead shrubs at front entry', cat: 'Landscaping', where: 'Front entry beds', x: 22, y: 22, desc: 'Board walk-through: 6 shrubs to replace.', urgent: false, by: 'O-4701-01', to: 'V-GL-01', status: 'progress', at: ts(-6 * 1440), log: [] },
+    { id: 'WO-2233', title: 'Pool gate latch not closing', cat: 'Pool', where: 'Pool entrance', x: 70, y: 20, desc: "Gate latch won't close all the way, kids can get in after hours.", urgent: true, by: 'O-4821-01', to: null, status: 'new', at: ts(-180), log: [] },
+    { id: 'WO-2230', title: 'Streetlight out on Ocotillo Ln', cat: 'Lighting', where: 'Ocotillo Ln near lot 131', x: 88, y: 60, desc: 'Light has been out for a week.', urgent: false, by: 'R-4790-01', to: 'V-DF-01', status: 'assigned', at: ts(-4 * 1440), log: [] },
+    { id: 'WO-2220', title: 'Pool filter pressure high', cat: 'Pool', where: 'Pool equipment room', x: 74, y: 26, desc: '', urgent: false, by: 'V-BW-01', to: 'V-BW-01', status: 'done', at: ts(-12 * 1440), done: ts(-11 * 1440), log: [{ at: ts(-11 * 1440), text: 'Cleaned cartridges, pressure normal.' }] }
+  ];
+  const arc = [
+    { id: 'ARC-0412', lot: 142, by: 'O-4821-01', type: 'Exterior paint', scheme: 'B', contractor: 'Sun Valley Painting', start: isoDay(47), status: 'review', at: ts(-1440), votes: { 'O-4701-01': 'approve', 'O-4709-01': 'approve' }, notes: '' },
+    { id: 'ARC-0415', lot: 133, by: 'O-4790-01', type: 'Solar', scheme: null, contractor: 'BrightRoof Solar', start: isoDay(60), status: 'review', at: ts(-2 * 1440), votes: {}, notes: '12 panels on the back roof.' },
+    { id: 'ARC-0388', lot: 142, by: 'O-4821-01', type: 'Landscaping', scheme: null, contractor: '', start: isoDay(-30), status: 'conditions', at: ts(-40 * 1440), votes: {}, decided: ts(-26 * 1440), notes: 'Backyard plants.', conditions: 'Use plants from the approved low-water list. No trees within 5 ft of the shared wall.' }
+  ];
+  const meetings = [
+    {
+      id: 'M1', title: 'Board meeting', date: isoDay(23), time: '18:00', place: 'Clubhouse + Zoom', zoom: 'https://zoom.us/j/0000000000',
+      agenda: [
+        { title: 'Approve 2027 budget', minutes: 24, forum: false },
+        { title: 'Pool resurfacing bids', minutes: 24, forum: false },
+        { title: 'Landscape contract renewal', minutes: 16, forum: false },
+        { title: 'Open forum', minutes: 40, forum: true }
+      ],
+      exec: 'Executive session afterward (board only): legal advice, violation appeals, delinquent accounts.'
+    }
+  ];
+  const past = [
+    { title: 'Board meeting', date: isoDay(-33), notes: 'Minutes · Recording' },
+    { title: 'Annual meeting', date: isoDay(-75), notes: 'Minutes · Election results' }
+  ];
+  const schedule = [
+    { day: 0, what: 'Pool cleaning', who: 'V-BW-01', time: 'Morning', kind: 'pool' },
+    { day: 1, what: 'Landscaping', who: 'V-GL-01', time: '7 AM–12 PM', kind: 'land', note: 'Front entry, park, common areas. Leaf blowers in use.' },
+    { day: 2, what: 'Pool cleaning', who: 'V-BW-01', time: 'Morning', kind: 'pool' },
+    { day: 2, what: 'Bulk trash pickup', who: null, time: 'By 6 AM', kind: 'trash', note: 'No paint or tires.' },
+    { day: 5, what: 'Pool cleaning', who: 'V-BW-01', time: 'Morning', kind: 'pool' },
+    { day: 8, what: 'Landscaping', who: 'V-GL-01', time: '7 AM–12 PM', kind: 'land' }
+  ];
+  return {
+    v: 1,
+    settings: {
+      hoaName: 'Mesa Vista HOA', waterBilling: true, zoom: true, keyCards: true, courts: true, autopay: true,
+      renterAmenities: false, meetingAccess: 'renters-forum', pastDue: 'board', pastDueAck: false,
+      graceDays: 30, lateFee: 15, pauseAmenities: false,
+      pool: { fcMin: 1, fcMax: 5, phMin: 7.2, phMax: 7.8, cuMax: 0.3 },
+      speakMin: 3, respondMin: 5, guestLimit: 4
+    },
+    users, lots, ledger, water, poolLogs, workOrders, arc, meetings, past, schedule,
+    bookings: [{ court: 1, date: isoDay(0), slot: '7 AM', lot: 118 }, { court: 1, date: isoDay(0), slot: '9 AM', lot: 140 }, { court: 1, date: isoDay(0), slot: '5 PM', lot: 101 }],
+    guests: [], rentals: [{ lot: 133, owner: 'O-4790-01', tenants: [{ name: 'Chris Diaz', phone: '(480) 555-0187' }], start: isoDay(-200), end: isoDay(165), vehicles: [{ desc: 'Gray Toyota Tacoma', plate: 'AZ · CDT4821' }] }],
+    notes: [
+      { id: 'N1', to: 'board', text: 'URGENT: New report from Lot 142: Pool gate latch not closing', link: '/b/orders', at: ts(-180), read: false },
+      { id: 'N2', to: 'board', text: 'Access request from Kevin Price (Owner)', link: '/b/members', at: ts(-1300), read: false },
+      { id: 'N3', to: 'board', text: 'New approval request ARC-0412 from Lot 142: Exterior paint', link: '/b/arc', at: ts(-1440), read: true },
+      { id: 'N4', to: 'O-4821-01', text: 'Your approval request ARC-0412 is with the committee (2 votes in).', link: '/arc', at: ts(-600), read: false },
+      { id: 'N5', to: 'R-4790-01', text: 'Update on "Streetlight out on Ocotillo Ln": assigned to Desert Fix Maintenance.', link: '/my-reports', at: ts(-4000), read: false }
+    ], comments: [], announcements: [{ at: ts(-2 * 1440), text: 'Board meeting on ' + fmtDate(isoDay(23)) + ' at 6 PM in the clubhouse and on Zoom. Agenda is under Meetings.' }],
+    rulesChanged: { doc: 'Pool & Amenity Rules', date: isoDay(-15) }, acks: {},
+    keyOff: {}, live: null
+  };
+}
+
+let DB;
+function load() {
+  try { DB = JSON.parse(localStorage.getItem(KEY)); } catch (e) { DB = null; }
+  if (!DB || DB.v !== 1) { DB = seed(); save(); }
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { console.warn('save failed', e); }
+}
+function resetDemo() { DB = seed(); save(); }
+
+function session() { try { return localStorage.getItem(SKEY); } catch (e) { return null; } }
+function setSession(id) { try { id ? localStorage.setItem(SKEY, id) : localStorage.removeItem(SKEY); } catch (e) {} }
+
+/* ---------- helpers ---------- */
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function money(n) { const neg = n < 0; n = Math.abs(n); return (neg ? '-' : '') + '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function fmtDate(iso) { const d = new Date(iso + 'T12:00:00'); return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); }
+function fmtShort(iso) { const d = new Date(iso + 'T12:00:00'); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
+function fmtTime(t) { return new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
+function fmtWhen(t) { return new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' · ' + fmtTime(t); }
+function ago(t) { const m = Math.round((Date.now() - t) / 60000); if (m < 60) return m + ' min ago'; const h = Math.round(m / 60); if (h < 24) return h + ' hr ago'; return Math.round(h / 24) + ' days ago'; }
+function mmss(sec) { sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
+function uid(p) { return p + Math.random().toString(36).slice(2, 8).toUpperCase(); }
+function user(id) { return DB.users.find((u) => u.id === id); }
+function shortName(u) { if (!u) return ''; if (u.role === 'vendor') return u.name; const p = u.name.split(' '); return p[0] + (p[1] ? ' ' + p[1][0] + '.' : ''); }
+function roleLabel(u) { return { owner: 'Owner', coowner: 'Co-owner', renter: 'Renter', vendor: 'Vendor' }[u.role] || u.role; }
+function isOwner(u) { return u && (u.role === 'owner' || u.role === 'coowner'); }
+function isBoard(u) { return u && !!u.board; }
+function fullAccess(u) { return isOwner(u); }
+function lotBalance(lot) { return (DB.ledger[lot] || []).reduce((a, x) => a + x.amt, 0); }
+function lotOwner(lot) { return DB.users.find((u) => u.lot === lot && u.role === 'owner' && u.status === 'active'); }
+function oldestUnpaidDays(lot) {
+  const items = DB.ledger[lot] || []; let bal = lotBalance(lot); if (bal <= 0) return 0;
+  const charges = items.filter((x) => x.amt > 0).sort((a, b) => a.d < b.d ? -1 : 1);
+  return charges.length ? Math.round((Date.now() - new Date(charges[0].d).getTime()) / DAY) : 0;
+}
+function poolStatus() {
+  const last = DB.poolLogs[DB.poolLogs.length - 1];
+  if (!last) return { open: true, last: null, flags: [] };
+  const flags = poolFlags(last);
+  return { open: flags.length === 0, last, flags };
+}
+function poolFlags(l) {
+  const r = DB.settings.pool, f = [];
+  if (l.fc < r.fcMin) f.push('Chlorine low'); if (l.fc > r.fcMax) f.push('Chlorine high');
+  if (l.ph < r.phMin) f.push('pH low'); if (l.ph > r.phMax) f.push('pH high');
+  if (l.cu > r.cuMax) f.push('Copper high');
+  return f;
+}
+function notify(to, text, link) { DB.notes.unshift({ id: uid('N'), to, text, link: link || '', at: Date.now(), read: false }); }
+
+/* ===== Porchlight: shell, router, shared UI ===== */
+const ICONS = {
+  home: '<path d="M3 11 12 3l9 8v10H3z"/>',
+  alert: '<path d="M12 3 2 20h20Z"/><path d="M12 10v4M12 17h.01"/>',
+  cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  card: '<rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20"/>',
+  doc: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2 21c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .8 3.4 2.8 4 6"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+  video: '<rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/>',
+  wrench: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-2.4z"/>',
+  drop: '<path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/>',
+  wave: '<path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M8 12V5a2 2 0 0 1 4 0M16 12V5a2 2 0 0 0-4 0"/>',
+  leaf: '<path d="M12 22V12M12 12C12 7 8 4 3 4c0 5 4 8 9 8zM12 12c0-4 3-7 8-7 0 4-3 7-8 7z"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',
+  bell: '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21h4"/>',
+  more: '<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
+  back: '<path d="M15 5l-7 7 7 7"/>',
+  chev: '<path d="m9 6 6 6-6 6"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  paint: '<path d="M4 4h12v5H4z"/><path d="M16 6h3v6h-8v3"/><path d="M10 15h2v6h-2z"/>',
+  shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  pin: '<path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+  check: '<path d="m5 12 5 5 9-10"/>',
+  guest: '<circle cx="9" cy="8" r="3.5"/><path d="M2 21c.8-3.8 3.6-6 7-6 1.5 0 2.8.4 4 1.1"/><path d="M18 14v6M15 17h6"/>',
+  house: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+  tv: '<rect x="2" y="5" width="20" height="13" rx="2"/><path d="M8 21h8"/>',
+  logout: '<path d="M9 21H5V3h4M16 17l5-5-5-5M21 12H9"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  scan: '<path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M7 12h10"/>'
+};
+function ico(name, color, size) {
+  return `<svg class="ico" ${size ? `style="width:${size}px;height:${size}px"` : ''} viewBox="0 0 24 24" fill="none" stroke="${color || 'currentColor'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
+}
+function qrSvg(seedStr, size) {
+  // decorative code made from the ID (not a scannable QR)
+  let h = 0; for (const c of seedStr) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const n = 11; let cells = '';
+  const finder = (x, y) => `<path d="M${x} ${y}h3v3h-3z" fill="#1C2321"/><path d="M${x + 1} ${y + 1}h1v1h-1z" fill="#fff"/>`;
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    if ((x < 4 && y < 4) || (x > 6 && y < 4) || (x < 4 && y > 6)) continue;
+    h = (h * 1103515245 + 12345) >>> 0;
+    if ((h >> 16) & 1) cells += `M${x} ${y}h1v1h-1z`;
+  }
+  return `<svg class="qr" width="${size}" height="${size}" viewBox="-0.5 -0.5 ${n + 1} ${n + 1}" shape-rendering="crispEdges" role="img" aria-label="Member code"><rect x="-0.5" y="-0.5" width="${n + 1}" height="${n + 1}" fill="#fff"/>${finder(0, 0)}${finder(8, 0)}${finder(0, 8)}<path d="${cells}" fill="#1C2321"/></svg>`;
+}
+
+/* ---------- state ---------- */
+let ME = null;           // current user
+let MODE = 'resident';   // 'resident' | 'board' for board members
+const UI = {};           // per-view transient state
+
+function route() { return (location.hash || '#/').slice(1) || '/'; }
+function go(path) { if (location.hash === '#' + path) render(); else location.hash = path; }
+
+/* ---------- toast & modal ---------- */
+let toastTimer;
+function toast(msg) {
+  let t = document.getElementById('toast');
+  if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  t.textContent = msg; t.classList.remove('hidden');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+}
+function modal(html) {
+  closeModal();
+  const m = document.createElement('div'); m.className = 'modal'; m.id = 'modal';
+  m.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">${html}</div>`;
+  m.addEventListener('click', (e) => { if (e.target === m) closeModal(); });
+  document.body.appendChild(m);
+  const f = m.querySelector('input,select,textarea,button'); if (f) setTimeout(() => f.focus(), 30);
+}
+function closeModal() { const m = document.getElementById('modal'); if (m) m.remove(); }
+
+/* ---------- navigation per role ---------- */
+function navFor(u) {
+  if (!u) return { tabs: [], side: [] };
+  if (u.role === 'vendor') {
+    const items = [['/jobs', 'Jobs', 'wrench']];
+    if (u.id === 'V-BW-01') items.push(['/pool-log', 'Pool log', 'wave']);
+    items.push(['/vendor-pass', 'Gate pass', 'key'], ['/more', 'More', 'more']);
+    return { tabs: items, side: [['Vendor', items.filter((i) => i[0] !== '/more')], ['Account', [['/more', 'Account', 'user']]]] };
+  }
+  if (isBoard(u) && MODE === 'board') {
+    const tabs = [['/b', 'Dashboard', 'chart'], ['/b/orders', 'Orders', 'wrench'], ['/b/meeting', 'Meeting', 'mic'], ['/b/more', 'More', 'more']];
+    const side = [['Board', [['/b', 'Dashboard', 'chart'], ['/b/orders', 'Work orders', 'wrench'], ['/b/members', 'Members & access', 'users'], ['/b/arc', 'Approval requests', 'paint'], ['/b/billing', 'Billing & past due', 'card'], ['/b/pool', 'Pool chemistry', 'wave'], ['/b/meeting', 'Meetings', 'mic'], ['/b/checkin', 'Door check-in', 'scan'], ['/b/settings', 'Settings', 'gear']]]];
+    return { tabs, side };
+  }
+  if (u.role === 'renter') {
+    const tabs = [['/', 'Home', 'home'], ['/report', 'Report', 'alert'], ['/schedule', 'Schedule', 'cal'], ['/rules', 'Rules', 'doc'], ['/more', 'More', 'more']];
+    const extra = [['/meetings', 'Meetings', 'mic'], ['/id', 'My HOA ID', 'user']];
+    if (DB.settings.renterAmenities) extra.unshift(['/amenities', 'Amenities', 'key']);
+    return { tabs, side: [['Resident', tabs.filter((t) => t[0] !== '/more').concat(extra)], ['Account', [['/more', 'More', 'more']]]] };
+  }
+  const tabs = [['/', 'Home', 'home'], ['/report', 'Report', 'alert'], ['/pay', 'Pay', 'card'], ['/meetings', 'Meetings', 'mic'], ['/more', 'More', 'more']];
+  const side = [['Resident', [['/', 'Home', 'home'], ['/report', 'Report a problem', 'alert'], ['/schedule', 'Service schedule', 'cal'], ['/pay', 'Dues & billing', 'card'], ['/meetings', 'Meetings', 'mic'], ['/amenities', 'Amenities', 'key'], ['/guests', 'Guests', 'guest'], ['/arc', 'Approval requests', 'paint'], ['/rules', 'Rules & documents', 'doc'], ['/renter', 'My rental', 'house'], ['/id', 'My HOA ID', 'user']]], ['Account', [['/more', 'More', 'more']]]];
+  return { tabs, side };
+}
+
+function unread() { return DB.notes.filter((n) => !n.read && (n.to === ME.id || (n.to === 'board' && isBoard(ME)) || (n.to === 'lot' + ME.lot))).length; }
+function myNotes() { return DB.notes.filter((n) => n.to === ME.id || (n.to === 'board' && isBoard(ME)) || (n.to === 'lot' + ME.lot)); }
+
+function shell(title, body, opts) {
+  opts = opts || {};
+  const nav = navFor(ME); const r = route();
+  const isOn = (p) => p === r || (p !== '/' && p !== '/b' && r.startsWith(p + '/')) ;
+  const side = `<nav class="side" aria-label="Main">
+    <div class="row" style="padding:2px 6px 12px">${logoMark(34)}<span class="brand">Porchlight</span></div>
+    ${isBoard(ME) ? `<div class="seg" style="background:#2C3532;margin:0 4px 6px"><button data-act="mode" data-v="resident" class="${MODE === 'resident' ? 'on' : ''}" style="color:${MODE === 'resident' ? '#1C2321' : '#C9CFCC'}">Resident</button><button data-act="mode" data-v="board" class="${MODE === 'board' ? 'on' : ''}" style="color:${MODE === 'board' ? '#1C2321' : '#C9CFCC'}">Board</button></div>` : ''}
+    ${nav.side.map(([sec, items]) => `<div class="sec">${sec}</div>` + items.map(([p, l, i]) => `<a href="#${p}" class="${isOn(p) ? 'on' : ''}">${ico(i)}${l}</a>`).join('')).join('')}
+    <div style="flex:1"></div>
+    <div class="tiny" style="color:#8A948F;padding:10px 12px">${esc(DB.settings.hoaName)}<br>Signed in as ${esc(shortName(ME))} · ${esc(ME.id)}</div>
+  </nav>`;
+  const tabs = `<nav class="tabs" aria-label="Tabs">${nav.tabs.map(([p, l, i]) => `<a href="#${p}" class="${isOn(p) ? 'on' : ''}">${ico(i)}${l}</a>`).join('')}</nav>`;
+  const n = unread();
+  const top = `<header class="top">
+    <div class="row" style="min-width:0">
+      ${opts.back ? `<a class="iconbtn" href="#${opts.back}" aria-label="Back">${ico('back')}</a>` : ''}
+      <div style="min-width:0"><div class="hoa">${esc(opts.sub || DB.settings.hoaName)}</div><h1>${title}</h1></div>
+    </div>
+    <div class="row">${opts.right || ''}<a class="iconbtn" href="#/inbox" aria-label="Notifications${n ? ', ' + n + ' new' : ''}">${ico('bell')}${n ? `<span class="badge">${n}</span>` : ''}</a></div>
+  </header>`;
+  return `<div class="shell">${side}<div class="main">${top}<main class="content ${opts.wide ? 'wide' : ''}">${body}</main></div>${tabs}</div>`;
+}
+function logoMark(s) {
+  return `<span class="logo" style="width:${s}px;height:${s}px;border-radius:${s * .28}px"><svg width="${s * .6}" height="${s * .6}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><circle cx="12" cy="14" r="2.2" fill="#FCD34D" stroke="#FCD34D"/></svg></span>`;
+}
+
+/* ---------- login ---------- */
+const DEMO_ROLES = [
+  { key: 'owner', id: 'O-4821-01', label: 'Owner', sub: 'Sam Parker · Lot 142', letter: 'O', bg: '#CCFBF1', fg: '#115E59' },
+  { key: 'coowner', id: 'O-4821-02', label: 'Co-owner', sub: 'Jordan Parker · Lot 142', letter: 'C', bg: '#CCFBF1', fg: '#115E59' },
+  { key: 'renter', id: 'R-4790-01', label: 'Renter', sub: 'Chris Diaz · Lot 133', letter: 'R', bg: '#E0E7FF', fg: '#3730A3' },
+  { key: 'landlord', id: 'O-4790-01', label: 'Owner who rents out', sub: 'Grace Lin · owns Lot 133', letter: 'L', bg: '#CCFBF1', fg: '#115E59' },
+  { key: 'vendor-pool', id: 'V-BW-01', label: 'Vendor · pool', sub: 'BlueWave Pools', letter: 'V', bg: '#FFEDD5', fg: '#9A3412' },
+  { key: 'vendor-land', id: 'V-GL-01', label: 'Vendor · landscaping', sub: 'GreenLine Landscape', letter: 'V', bg: '#FFEDD5', fg: '#9A3412' },
+  { key: 'board', id: 'O-4701-01', label: 'Board or manager', sub: 'Dana Brooks · President', letter: 'B', bg: '#1C2321', fg: '#FFFFFF' }
+];
+function viewLogin() {
+  const sel = UI.loginRole || 'owner';
+  return `<div class="login"><div class="box">
+    <div class="row">${logoMark(48)}<div><h1>Porchlight</h1><p class="muted small">${esc(DB.settings.hoaName)}</p></div></div>
+    <div><h2 style="font-size:22px">Who are you?</h2><p class="muted small mt4">This decides what you can see. In this demo, pick a sample account to try each role.</p></div>
+    ${DEMO_ROLES.map((r) => `<button class="rolebtn ${sel === r.key ? 'on' : ''}" data-act="pickrole" data-v="${r.key}">
+      <span class="av" style="background:${r.bg};color:${r.fg}">${r.letter}</span>
+      <span><b>${r.label}</b><br><span class="small muted">${r.sub}</span></span></button>`).join('')}
+    <button class="btn primary block" data-act="login">Continue as ${esc(DEMO_ROLES.find((r) => r.key === sel).label.toLowerCase())}</button>
+    <a class="btn" href="#/signup">New here? Request access</a>
+    <div class="row between tiny muted"><span>Demo data is saved on this device.</span><button class="btn sm" data-act="reset">Reset demo</button></div>
+    <p class="tiny muted center">Created by Jason Chaplinski</p>
+  </div></div>`;
+}
+
+/* ---------- render loop ---------- */
+const VIEWS = {};      // path -> fn(params)
+function view(path, fn) { VIEWS[path] = fn; }
+let RENDERING = false, PENDING = false;
+function render() {
+  if (RENDERING) { PENDING = true; return; }
+  RENDERING = true;
+  try { renderNow(); } finally { RENDERING = false; }
+  if (PENDING) { PENDING = false; setTimeout(render, 0); }
+}
+function renderNow() {
+  const app = document.getElementById('app');
+  const r = route();
+  if (r.startsWith('/display')) { app.innerHTML = viewDisplay(); return; }
+  if (!ME) {
+    if (r === '/signup') { app.innerHTML = viewSignup(); return; }
+    app.innerHTML = viewLogin(); return;
+  }
+  const parts = r.split('/').filter(Boolean);
+  let fn = null, param = null;
+  const full = '/' + parts.join('/');
+  if (VIEWS[full]) fn = VIEWS[full];
+  else if (parts.length >= 2) { const base = '/' + parts.slice(0, -1).join('/') + '/:id'; if (VIEWS[base]) { fn = VIEWS[base]; param = decodeURIComponent(parts[parts.length - 1]); } }
+  if (!fn) fn = defaultView();
+  if (!allowed(full)) fn = defaultView();
+  const y = window.scrollY; const same = UI._last === full;
+  app.innerHTML = fn(param);
+  if (same) window.scrollTo(0, y); else window.scrollTo(0, 0);
+  UI._last = full;
+  if (UI.afterRender) { const f = UI.afterRender; UI.afterRender = null; f(); }
+}
+function defaultView() {
+  if (ME.role === 'vendor') return VIEWS['/jobs'];
+  if (isBoard(ME) && MODE === 'board') return VIEWS['/b'];
+  return VIEWS['/'];
+}
+function allowed(p) {
+  if (p === '/' || p === '/more' || p === '/inbox' || p === '/id') return ME.role !== 'vendor' || p !== '/';
+  if (p.startsWith('/b')) return isBoard(ME);
+  if (ME.role === 'vendor') return ['/jobs', '/pool-log', '/vendor-pass', '/more', '/inbox'].some((x) => p === x || p.startsWith(x + '/')) || p.startsWith('/job/');
+  if (['/jobs', '/pool-log', '/vendor-pass'].includes(p) || p.startsWith('/job/')) return false;
+  if (ME.role === 'renter') {
+    const ok = ['/report', '/schedule', '/rules', '/meetings', '/speak', '/welcome', '/my-reports'];
+    if (DB.settings.renterAmenities) ok.push('/amenities');
+    return ok.some((x) => p === x || p.startsWith(x + '/'));
+  }
+  return true;
+}
+
+/* ---------- actions (event delegation) ---------- */
+const ACT = {};
+function act(name, fn) { ACT[name] = fn; }
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const fn = ACT[el.dataset.act];
+  if (fn) { e.preventDefault(); fn(el, e); }
+});
+document.addEventListener('input', (e) => {
+  const el = e.target.closest('[data-input]');
+  if (el && ACT[el.dataset.input]) ACT[el.dataset.input](el, e);
+});
+document.addEventListener('change', (e) => {
+  const el = e.target.closest('[data-change]');
+  if (el && ACT[el.dataset.change]) ACT[el.dataset.change](el, e);
+});
+function val(id) { const el = document.getElementById(id); return el ? el.value.trim() : ''; }
+function checked(id) { const el = document.getElementById(id); return !!(el && el.checked); }
+
+act('pickrole', (el) => { UI.loginRole = el.dataset.v; render(); });
+act('login', () => {
+  const r = DEMO_ROLES.find((x) => x.key === (UI.loginRole || 'owner'));
+  ME = user(r.id); setSession(ME.id); MODE = isBoard(ME) ? 'board' : 'resident';
+  try { localStorage.setItem('porchlight.mode', MODE); } catch (e) {}
+  location.hash = '/'; render();
+  toast('Signed in as ' + ME.name);
+});
+act('logout', () => { ME = null; setSession(null); location.hash = '/'; render(); });
+act('reset', () => { if (confirm('Reset all demo data on this device?')) { resetDemo(); if (ME) ME = user(ME.id); render(); toast('Demo data reset'); } });
+act('mode', (el) => { MODE = el.dataset.v; try { localStorage.setItem('porchlight.mode', MODE); } catch (e) {} go(MODE === 'board' ? '/b' : '/'); });
+act('close', () => closeModal());
+act('go', (el) => go(el.dataset.v));
+
+window.addEventListener('hashchange', render);
+window.addEventListener('storage', (e) => {
+  if (e.key === KEY) { load(); if (ME) ME = user(ME.id) || ME; if (!document.getElementById('modal') && !document.activeElement.matches('input,textarea,select')) render(); }
+});
+
+/* ===== Porchlight: resident & renter screens ===== */
+function mapHtml(pins, opts) {
+  opts = opts || {};
+  return `<div class="map ${opts.pick ? 'pick' : ''}" ${opts.pick ? 'data-act="mappick" role="button" aria-label="Tap the map to drop a pin"' : 'aria-hidden="true"'}>
+    <div class="road" style="left:0;right:0;top:44%;height:18px"></div>
+    <div class="road" style="top:0;bottom:0;left:45%;width:18px"></div>
+    <div class="road" style="top:0;bottom:0;left:80%;width:14px"></div>
+    <div class="zone" style="left:4%;top:7%;width:34%;height:28%;background:#E7E2D6;color:#5B4A33">Front entry</div>
+    <div class="zone" style="left:53%;top:7%;width:24%;height:30%;background:#BFE3F2;color:#155E75">Pool</div>
+    <div class="zone" style="left:4%;top:60%;width:34%;height:32%;background:#C9DDBF;color:#3F6212">Park</div>
+    <div class="zone" style="left:53%;top:62%;width:24%;height:30%;background:#E9E0F5;color:#5B21B6">Courts</div>
+    ${pins.map((p) => `<span class="pin" style="left:${p.x}%;top:${p.y}%;background:${p.color || '#C2410C'}">${p.label || ''}</span>`).join('')}
+  </div>`;
+}
+act('mappick', (el, e) => {
+  const r = el.getBoundingClientRect();
+  UI.pin = { x: Math.round((e.clientX - r.left) / r.width * 100), y: Math.round((e.clientY - r.top) / r.height * 100) };
+  saveReportDraft(); render();
+});
+
+function statusChip(s) {
+  return { new: '<span class="chip c-indigo">New</span>', assigned: '<span class="chip c-amber">Assigned</span>', progress: '<span class="chip c-orange">In progress</span>', done: '<span class="chip c-teal">Done</span>', part: '<span class="chip c-amber">Waiting on part</span>' }[s] || s;
+}
+
+/* ---------- HOME ---------- */
+view('/', () => {
+  const ps = poolStatus(); const s = DB.settings;
+  const mine = DB.workOrders.filter((w) => w.by === ME.id).slice(0, 3);
+  const bal = isOwner(ME) ? lotBalance(ME.lot) : 0;
+  const ann = DB.announcements[0];
+  const needAck = !DB.acks[ME.id + ':' + DB.rulesChanged.date];
+  const renterNoAck = ME.role === 'renter' && !ME.rulesAck;
+  const tiles = [
+    ['/report', 'alert', '#C2410C', 'Report a problem', 'Photo + pin on map'],
+    ['/schedule', 'cal', '#0F766E', 'Service schedule', 'Pool, landscape, trash'],
+  ];
+  if (isOwner(ME)) tiles.push(['/pay', 'card', '#0F766E', 'Pay dues', bal > 0 ? money(bal) + ' due' : 'Paid up']);
+  if (isOwner(ME) || s.renterAmenities) tiles.push(['/amenities', 'key', '#0F766E', 'Amenities', 'Key card, courts']);
+  tiles.push(['/rules', 'doc', '#0F766E', 'Rules & documents', 'Search the rules']);
+  if (isOwner(ME)) tiles.push(['/arc', 'paint', '#0F766E', 'Approval requests', 'Paint, landscape, more']);
+  else tiles.push(['/id', 'user', '#0F766E', 'My HOA ID', ME.id]);
+  const body = `
+    ${renterNoAck ? `<a class="card bad link" href="#/welcome"><b>Please read the community rules</b><p class="small mt4">Your landlord registered you. Read the key rules to finish setting up.</p></a>` : ''}
+    <div class="card ${ps.open ? 'teal' : 'bad'}">
+      <div class="row between"><h2 style="color:inherit">Community pool</h2><span class="chip" style="background:rgba(255,255,255,.2);color:inherit">${ps.open ? 'Open · 6 AM–10 PM' : 'Closed for water balance'}</span></div>
+      <p class="small mt8">${ps.last ? (ps.open ? 'Cleaned ' + fmtWhen(ps.last.at) + ' by ' + esc(user(ps.last.vendor).name) + '. Chlorine and pH in range.' : 'Last test ' + fmtWhen(ps.last.at) + ': ' + ps.flags.join(', ') + '. Reopens after a passing retest.') : 'No service logged yet.'}</p>
+    </div>
+    <div class="grid2">${tiles.map(([h, i, c, t, s2]) => `<a class="card tile" href="#${h}">${ico(i, c)}<span class="t">${t}</span><span class="tiny muted">${esc(s2)}</span></a>`).join('')}</div>
+    ${isOwner(ME) && bal > 0 && oldestUnpaidDays(ME.lot) > DB.settings.graceDays ? `<a class="card warn link" href="#/pay"><b style="color:#9A3412">Late notice: ${money(bal)} past due</b><p class="small mt4" style="color:#7C2D12">Pay now to avoid another late fee.</p></a>` : ''}
+    ${needAck && isOwner(ME) ? `<div class="card dark"><p class="small">The ${esc(DB.rulesChanged.doc)} changed ${fmtShort(DB.rulesChanged.date)}. Please read and confirm.</p><div class="row mt8"><a class="btn sm" href="#/rules">Read</a><button class="btn sm" data-act="ackrules">I've read them</button></div></div>` : ''}
+    <div class="col"><div class="row between"><h3>My reports</h3><a class="small" href="#/my-reports">See all</a></div>
+      ${mine.length ? mine.map((w) => `<div class="card row between"><div style="min-width:0"><b class="small">${esc(w.title)}</b><p class="tiny muted">${w.to ? 'Assigned to ' + esc(user(w.to).name) : 'Waiting for manager'} · ${ago(w.at)}</p></div>${statusChip(w.status)}</div>`).join('') : '<div class="card empty small">No reports yet.</div>'}
+    </div>
+    ${ann ? `<div class="card"><p class="label" style="color:#C2410C">Announcement</p><p class="mt4">${esc(ann.text)}</p></div>` : ''}`;
+  return shell('Hi, ' + esc(ME.name.split(' ')[0]), body, { sub: DB.settings.hoaName + ' · Lot ' + ME.lot });
+});
+act('ackrules', () => { DB.acks[ME.id + ':' + DB.rulesChanged.date] = Date.now(); save(); toast('Thanks, saved with today\'s date'); render(); });
+
+/* ---------- REPORT ---------- */
+const CATS = ['Pool', 'Landscaping', 'Irrigation leak', 'Lighting', 'Gate / access', 'Parking', 'Neighbor / rules', 'Other'];
+function saveReportDraft() {
+  const d = UI.rep || (UI.rep = {});
+  ['rep-title', 'rep-desc'].forEach((id) => { const el = document.getElementById(id); if (el) d[id] = el.value; });
+  const u = document.getElementById('rep-urgent'); if (u) d.urgent = u.checked;
+}
+view('/report', () => {
+  const d = UI.rep || (UI.rep = { cat: 'Pool', photos: [] });
+  const pins = UI.pin ? [{ x: UI.pin.x, y: UI.pin.y, color: '#C2410C' }] : [];
+  const body = `
+    <div class="col"><p class="label">What kind of issue?</p>
+      <div class="pills">${CATS.map((c) => `<button class="pill ${d.cat === c ? 'on' : ''}" data-act="repcat" data-v="${c}">${c}</button>`).join('')}</div></div>
+    <label class="f">Short title<input id="rep-title" class="input" placeholder="e.g. Sprinkler spraying the sidewalk" value="${esc(d['rep-title'] || '')}"></label>
+    <div class="col"><p class="label">Where is it? Tap the map</p>${mapHtml(pins, { pick: true })}
+      <p class="tiny muted">${UI.pin ? 'Pin dropped. Tap again to move it.' : 'No pin yet.'}</p></div>
+    <div class="col"><p class="label">Photos</p>
+      <div class="row wrap">${(d.photos || []).map((p, i) => `<img src="${p}" alt="Photo ${i + 1}" style="width:84px;height:84px;object-fit:cover;border-radius:12px">`).join('')}
+        <label class="btn" style="width:84px;height:84px;border-style:dashed" aria-label="Add photo">${ico('plus')}<input type="file" accept="image/*" capture="environment" class="hidden" data-change="repphoto"></label></div></div>
+    <label class="f">Describe it<textarea id="rep-desc" class="input" placeholder="What's wrong, and when did you notice it?">${esc(d['rep-desc'] || '')}</textarea></label>
+    <label class="check"><input type="checkbox" id="rep-urgent" ${d.urgent ? 'checked' : ''}> Urgent: safety issue or water running</label>
+    <div class="sticky-cta"><div class="inner"><button class="btn primary block" data-act="repsubmit">Submit to manager</button></div></div>`;
+  return shell('Report a problem', body, { back: '/' });
+});
+act('repcat', (el) => { saveReportDraft(); UI.rep.cat = el.dataset.v; render(); });
+act('repphoto', (el) => {
+  const f = el.files && el.files[0]; if (!f) return; saveReportDraft();
+  shrinkImage(f, 640, (url) => { UI.rep.photos = (UI.rep.photos || []).concat(url).slice(-3); render(); });
+});
+function shrinkImage(file, max, cb) {
+  const r = new FileReader();
+  r.onload = () => { const img = new Image(); img.onload = () => {
+    const k = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement('canvas');
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    cb(c.toDataURL('image/jpeg', 0.6)); }; img.src = r.result; };
+  r.readAsDataURL(file);
+}
+act('repsubmit', () => {
+  saveReportDraft(); const d = UI.rep;
+  if (!d['rep-title']) { toast('Add a short title'); return; }
+  if (!UI.pin) { toast('Tap the map to show where it is'); return; }
+  const id = 'WO-' + (2234 + DB.workOrders.length);
+  DB.workOrders.unshift({ id, title: d['rep-title'], cat: d.cat, where: 'Pin on community map', x: UI.pin.x, y: UI.pin.y, desc: d['rep-desc'] || '', urgent: !!d.urgent, by: ME.id, to: null, status: 'new', at: Date.now(), photos: d.photos || [], log: [] });
+  notify('board', (d.urgent ? 'URGENT: ' : '') + 'New report from Lot ' + ME.lot + ': ' + d['rep-title'], '/b/orders');
+  save(); UI.rep = null; UI.pin = null; toast('Sent. You\'ll get updates as it\'s fixed.'); go('/my-reports');
+});
+view('/my-reports', () => {
+  const mine = DB.workOrders.filter((w) => w.by === ME.id);
+  const body = mine.length ? mine.map((w) => `<div class="card col" style="gap:8px">
+    <div class="row between"><b>${esc(w.title)}</b>${statusChip(w.status)}</div>
+    <p class="tiny muted">${esc(w.cat)} · ${w.id} · reported ${ago(w.at)}</p>
+    ${w.to ? `<p class="small">Assigned to ${esc(user(w.to).name)}</p>` : '<p class="small muted">Waiting for the manager to assign it.</p>'}
+    ${(w.log || []).map((l) => `<p class="small" style="background:#F6F5F1;border-radius:10px;padding:8px 10px">${esc(l.text)} <span class="tiny muted">· ${fmtWhen(l.at)}</span></p>`).join('')}
+  </div>`).join('') : '<div class="card empty">You haven\'t reported anything yet.</div>';
+  return shell('My reports', body + '<a class="btn primary block" href="#/report">Report a problem</a>', { back: '/' });
+});
+
+/* ---------- SCHEDULE ---------- */
+view('/schedule', () => {
+  const kinds = { pool: ['wave', '#CFFAFE', '#155E75'], land: ['leaf', '#DCFCE7', '#3F6212'], trash: ['trash', '#FFEDD5', '#9A3412'] };
+  const ps = poolStatus();
+  const items = DB.schedule.slice().sort((a, b) => a.day - b.day);
+  let lastDay = null;
+  const rows = items.map((s) => {
+    const k = kinds[s.kind]; const iso = isoDay(s.day);
+    const head = s.day !== lastDay ? `<p class="label mt8">${s.day === 0 ? 'Today · ' : ''}${fmtDate(iso)}</p>` : ''; lastDay = s.day;
+    let extra = '';
+    if (s.kind === 'pool' && s.day === 0 && ps.last) extra = `<div class="row wrap mt8"><span class="chip c-gray">Cl ${ps.last.fc} ppm</span><span class="chip c-gray">pH ${ps.last.ph}</span><span class="chip ${ps.open ? 'c-teal' : 'c-red'}">${ps.open ? 'Done ' + fmtTime(ps.last.at) : ps.flags.join(', ')}</span></div>`;
+    return head + `<div class="card row" style="align-items:flex-start"><span class="av" style="background:${k[1]}">${ico(k[0], k[2])}</span><div style="flex:1;min-width:0"><div class="row between"><b>${esc(s.what)}</b><span class="tiny bold" style="color:#9A3412">${esc(s.time)}</span></div><p class="small muted">${s.who ? esc(user(s.who).name) : 'City service'}${s.note ? ' · ' + esc(s.note) : ''}</p>${extra}</div></div>`;
+  }).join('');
+  return shell('Service schedule', rows + `<div class="card dark row between"><p class="small">Get a heads-up the night before landscaping.</p><button class="btn sm" data-act="toast" data-v="Reminders turned on">Turn on</button></div>`, { back: '/' });
+});
+act('toast', (el) => toast(el.dataset.v));
+
+/* ---------- PAY ---------- */
+view('/pay', () => {
+  const items = DB.ledger[ME.lot] || []; const bal = lotBalance(ME.lot);
+  const late = bal > 0 && oldestUnpaidDays(ME.lot) > DB.settings.graceDays;
+  const w = DB.water[ME.lot];
+  const months = ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'];
+  const max = w ? Math.max(...w) : 1;
+  const body = `
+    ${late ? `<div class="card warn"><b style="color:#9A3412">Late notice: payment past due</b><p class="small mt4" style="color:#7C2D12">Your oldest charge is ${oldestUnpaidDays(ME.lot)} days old. A ${money(DB.settings.lateFee)} late fee is added after ${DB.settings.graceDays} days. Pay now or set up a payment plan.</p></div>` : ''}
+    <div class="card dark"><p class="small" style="color:#C9CFCC">Balance due</p><p class="big mt4">${money(Math.max(0, bal))}</p><p class="small" style="color:#C9CFCC">${esc(ME.address)}</p></div>
+    <div class="card list">${items.length ? items.map((x) => `<div class="item"><span class="small">${esc(x.desc)}<br><span class="tiny muted">${fmtShort(x.d)}${x.disputed ? ' · disputed' : ''}</span></span><b class="small" style="color:${x.amt < 0 ? '#115E59' : /late/i.test(x.desc) ? '#9A3412' : 'inherit'}">${money(x.amt)}</b></div>`).join('') : '<p class="empty small">No charges.</p>'}</div>
+    ${DB.settings.waterBilling && w ? `<div class="card col"><div class="row between"><h3>Water usage</h3><span class="tiny muted">gallons / month</span></div>
+      <div class="row" style="align-items:flex-end;height:110px;gap:8px">${w.map((g, i) => `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span class="tiny muted">${(g / 1000).toFixed(1)}k</span><div style="width:100%;height:${Math.round(g / max * 70)}px;background:${i === w.length - 1 ? '#0E7490' : '#BFE3F2'};border-radius:6px 6px 0 0"></div><span class="tiny ${i === w.length - 1 ? 'bold' : 'muted'}">${months[i]}</span></div>`).join('')}</div></div>` : ''}
+    ${DB.settings.autopay ? `<label class="card check" style="justify-content:space-between"><span><b>Autopay</b><br><span class="tiny muted">Bank account (ACH) · no card fee</span></span><input type="checkbox" ${UI.autopay ? 'checked' : ''} data-change="autopay"></label>` : ''}
+    <div class="col"><button class="btn primary block" data-act="pay" ${bal <= 0 ? 'disabled' : ''}>${bal > 0 ? 'Pay ' + money(bal) : 'You\'re paid up'}</button>
+      ${bal > 0 ? '<button class="btn" data-act="payplan">Ask for a payment plan</button>' : ''}
+      <p class="tiny muted center">Demo only: no real money moves.</p></div>`;
+  return shell('Dues & billing', body, { back: '/' });
+});
+act('autopay', (el) => { UI.autopay = el.checked; toast(el.checked ? 'Autopay on (demo)' : 'Autopay off'); });
+act('pay', () => {
+  const bal = lotBalance(ME.lot); if (bal <= 0) return;
+  modal(`<h2>Pay ${money(bal)}</h2><p class="small muted">Demo payment. In the real app this goes through a secure payment service.</p>
+    <div class="seg"><button class="on">Bank (ACH)</button><button>Card</button></div>
+    <button class="btn primary block" data-act="payconfirm">Confirm payment</button><button class="btn" data-act="close">Cancel</button>`);
+});
+act('payconfirm', () => {
+  const bal = lotBalance(ME.lot);
+  (DB.ledger[ME.lot] = DB.ledger[ME.lot] || []).push({ d: isoDay(0), desc: 'Payment · ACH (demo)', amt: -bal });
+  notify('board', 'Lot ' + ME.lot + ' paid ' + money(bal), '/b/billing'); save(); closeModal(); toast('Payment received. Thank you!'); render();
+});
+act('payplan', () => { notify('board', 'Lot ' + ME.lot + ' asked for a payment plan', '/b/billing'); save(); toast('Request sent to the board'); });
+
+/* ---------- AMENITIES ---------- */
+view('/amenities', () => {
+  const s = DB.settings; const off = DB.keyOff[ME.lot];
+  const paused = s.pauseAmenities && isOwner(ME) && lotBalance(ME.lot) > 0 && oldestUnpaidDays(ME.lot) > s.graceDays;
+  const active = !off && !paused;
+  const day = UI.bkDay == null ? 0 : UI.bkDay; const court = UI.court || 1; const iso = isoDay(day);
+  const slots = ['7 AM', '8 AM', '9 AM', '10 AM', '4 PM', '5 PM', '6 PM', '7 PM', '8 PM'];
+  const taken = (sl) => DB.bookings.find((b) => b.court === court && b.date === iso && b.slot === sl);
+  const mineToday = DB.bookings.filter((b) => b.lot === ME.lot && b.date === iso).length;
+  const body = `
+    ${s.keyCards ? `<div class="kcard" style="background:${active ? '#0F766E' : '#475569'}">
+      <div class="col" style="gap:6px"><span class="label" style="color:#CCFBF1">Digital key card</span><b class="disp" style="font-size:20px">Lot ${ME.lot} · Household</b>
+        <p class="small">${active ? 'Hold your phone near the reader at the gate or door.' : paused ? 'Paused: account past due.' : 'Turned off (lost phone or card).'}</p>
+        <div class="row wrap">${['Pool', 'Gym', 'Tennis', 'Clubhouse'].map((a) => `<span class="chip" style="background:rgba(255,255,255,.18);color:#fff">${a} ${active ? '✓' : '—'}</span>`).join('')}</div>
+        <button class="btn sm mt4" style="align-self:flex-start" data-act="keytoggle">${off ? 'Turn key back on' : 'Lost it? Turn off'}</button></div>
+      ${qrSvg(ME.id, 76)}</div>` : ''}
+    ${s.courts ? `<div class="col"><h2>Book a tennis court</h2>
+      <div class="seg"><button class="${court === 1 ? 'on' : ''}" data-act="court" data-v="1">Court 1</button><button class="${court === 2 ? 'on' : ''}" data-act="court" data-v="2">Court 2</button></div>
+      <div class="row" style="gap:6px">${[0, 1, 2, 3, 4].map((i) => { const d = new Date(Date.now() + i * DAY); return `<button class="pill ${day === i ? 'on' : ''}" style="flex:1;padding:0;min-height:56px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center" data-act="bkday" data-v="${i}"><span class="tiny">${d.toLocaleDateString('en-US', { weekday: 'short' })}</span><b>${d.getDate()}</b></button>`; }).join('')}</div>
+      <div class="grid3">${slots.map((sl) => { const t = taken(sl); const mine = t && t.lot === ME.lot; return `<button class="pill ${mine ? 'on' : ''}" style="border-radius:10px;${t && !mine ? 'text-decoration:line-through;background:#EFECE6;color:#6B7270' : ''}" data-act="bkslot" data-v="${sl}" ${t && !mine ? 'disabled' : ''}>${sl}</button>`; }).join('')}</div>
+      <p class="tiny muted">1-hour slots · up to 2 per day per household · you have ${mineToday} on this day. Tap your slot again to cancel.</p></div>` : ''}
+    <a class="card link row between" href="#/guests"><span><b>Guest passes</b><br><span class="small muted">Bring guests to the pool, gym or courts</span></span>${ico('chev')}</a>`;
+  return shell('Amenities', body, { back: '/' });
+});
+act('keytoggle', () => { DB.keyOff[ME.lot] = !DB.keyOff[ME.lot]; save(); toast(DB.keyOff[ME.lot] ? 'Key turned off for your household' : 'Key is back on'); render(); });
+act('court', (el) => { UI.court = +el.dataset.v; render(); });
+act('bkday', (el) => { UI.bkDay = +el.dataset.v; render(); });
+act('bkslot', (el) => {
+  const court = UI.court || 1, iso = isoDay(UI.bkDay || 0), sl = el.dataset.v;
+  const i = DB.bookings.findIndex((b) => b.court === court && b.date === iso && b.slot === sl);
+  if (i >= 0) { if (DB.bookings[i].lot === ME.lot) { DB.bookings.splice(i, 1); save(); toast('Booking canceled'); render(); } return; }
+  if (DB.bookings.filter((b) => b.lot === ME.lot && b.date === iso).length >= 2) { toast('Limit is 2 slots per day'); return; }
+  DB.bookings.push({ court, date: iso, slot: sl, lot: ME.lot }); save(); toast('Court ' + court + ' booked: ' + fmtDate(iso) + ', ' + sl); render();
+});
+
+/* ---------- GUESTS ---------- */
+view('/guests', () => {
+  const g = UI.guest || (UI.guest = { count: 2, areas: ['Pool'] }); const lim = DB.settings.guestLimit;
+  const mine = DB.guests.filter((x) => x.lot === ME.lot && x.date >= isoDay(0));
+  const body = `<div class="card col">
+      <h2>New guest pass</h2>
+      <label class="f">Guest name<input id="g-name" class="input" placeholder="Guest's full name" value="${esc(g.name || '')}"></label>
+      <div class="grid2"><label class="f">Date<input id="g-date" type="date" class="input" value="${g.date || isoDay(0)}" min="${isoDay(0)}"></label>
+        <div class="f"><span>People</span><div class="row" style="border:1px solid #DDDAD2;border-radius:12px;background:#fff;justify-content:space-between;padding:4px"><button class="btn sm" data-act="gcount" data-v="-1" aria-label="Fewer">−</button><b>${g.count}</b><button class="btn sm" data-act="gcount" data-v="1" aria-label="More">+</button></div></div></div>
+      <div class="col" style="gap:6px"><span class="f">Can use</span><div class="pills">${['Pool', 'Gym', 'Tennis', 'Front gate'].map((a) => `<button class="pill ${g.areas.includes(a) ? 'on' : ''}" data-act="garea" data-v="${a}">${a}</button>`).join('')}</div></div>
+      <p class="tiny" style="color:${g.count > lim ? '#B91C1C' : '#5B6461'}">${g.count > lim ? `Your HOA allows ${lim} guests per household at once. Ask the manager about a party reservation.` : `Guests must be with a resident. Limit: ${lim} per household.`}</p>
+      <button class="btn primary block" data-act="gsave" ${g.count > lim ? 'disabled' : ''}>Text the pass to my guest</button></div>
+    <h3>Active passes</h3>
+    ${mine.length ? mine.map((x) => `<div class="card row">${qrSvg(x.id, 56)}<div style="flex:1"><b>${esc(x.name)}${x.count > 1 ? ' +' + (x.count - 1) : ''}</b><p class="tiny muted">${fmtDate(x.date)} until 10 PM · ${x.areas.join(', ')}</p></div><button class="btn sm" data-act="gcancel" data-v="${x.id}">Cancel</button></div>`).join('') : '<div class="card empty small">No active passes.</div>'}`;
+  return shell('Guests', body, { back: '/amenities' });
+});
+function saveGuestDraft() { UI.guest.name = val('g-name'); UI.guest.date = val('g-date'); }
+act('gcount', (el) => { saveGuestDraft(); UI.guest.count = Math.max(1, Math.min(DB.settings.guestLimit + 2, UI.guest.count + (+el.dataset.v))); render(); });
+act('garea', (el) => { saveGuestDraft(); const a = UI.guest.areas; const v = el.dataset.v; UI.guest.areas = a.includes(v) ? a.filter((x) => x !== v) : a.concat(v); render(); });
+act('gsave', () => {
+  saveGuestDraft(); const g = UI.guest; if (!g.name) { toast('Add the guest\'s name'); return; }
+  if (!g.areas.length) { toast('Pick at least one area'); return; }
+  DB.guests.push({ id: uid('G'), name: g.name, date: g.date || isoDay(0), count: g.count, areas: g.areas.slice(), lot: ME.lot });
+  save(); UI.guest = null; toast('Pass created (demo: no text sent)'); render();
+});
+act('gcancel', (el) => { DB.guests = DB.guests.filter((x) => x.id !== el.dataset.v); save(); render(); });
+
+/* ---------- APPROVAL REQUESTS (ARC) ---------- */
+function arcChip(s) { return { review: '<span class="chip c-indigo">Committee reviewing</span>', approved: '<span class="chip c-teal">Approved</span>', conditions: '<span class="chip c-amber">Approved with conditions</span>', info: '<span class="chip c-orange">More info needed</span>', denied: '<span class="chip c-red">Denied</span>' }[s]; }
+function schemeBar(id, w) { const s = SCHEMES.find((x) => x.id === id); if (!s) return ''; return `<span style="display:inline-flex;height:26px;width:${w || 54}px;border-radius:6px;overflow:hidden;flex-shrink:0"><span style="flex:3;background:${s.body}"></span><span style="flex:1;background:${s.trim}"></span><span style="flex:1;background:${s.door}"></span></span>`; }
+view('/arc', () => {
+  const mine = DB.arc.filter((a) => a.lot === ME.lot);
+  const boardN = DB.users.filter((u) => u.board).length;
+  const body = (mine.length ? mine.map((a) => `<div class="card col" style="gap:8px">
+      <div class="row between"><div><b>${esc(a.type)}${a.scheme ? ' · Scheme ' + a.scheme : ''}</b><p class="tiny muted">${a.id} · submitted ${fmtWhen(a.at)}</p></div>${a.scheme ? schemeBar(a.scheme) : ''}</div>
+      <div>${arcChip(a.status)}</div>
+      ${a.status === 'review' ? `<p class="small muted">${Object.keys(a.votes).length} of ${boardN} committee members have voted.</p>` : ''}
+      ${a.conditions ? `<p class="small" style="background:#FFFBEB;border-radius:10px;padding:10px">${esc(a.conditions)}</p>` : ''}
+      ${a.reason ? `<p class="small" style="background:#FEF2F2;border-radius:10px;padding:10px">${esc(a.reason)}</p>` : ''}
+    </div>`).join('') : '<div class="card empty">No requests yet.</div>')
+    + '<a class="btn primary block" href="#/arc/new">New request</a>';
+  return shell('Approval requests', body, { back: '/' });
+});
+view('/arc/new', () => {
+  const d = UI.arc || (UI.arc = { type: 'Exterior paint', scheme: 'B' });
+  const s = SCHEMES.find((x) => x.id === d.scheme);
+  const body = `
+    <div class="col"><p class="label">What are you changing?</p><div class="pills">${['Exterior paint', 'Landscaping', 'Fence / wall', 'Solar', 'Patio / pergola', 'Other'].map((t) => `<button class="pill ${d.type === t ? 'on' : ''}" data-act="arctype" data-v="${t}">${t}</button>`).join('')}</div></div>
+    ${d.type === 'Exterior paint' ? `<div class="col"><p class="label">Pick an approved color scheme</p>
+      <div class="grid2" style="grid-template-columns:repeat(4,minmax(0,1fr))">${SCHEMES.map((x) => `<button class="card" style="padding:6px;border:2px solid ${x.id === d.scheme ? '#0F766E' : '#E6E3DC'}" data-act="arcscheme" data-v="${x.id}" aria-label="Scheme ${x.id}">${schemeBar(x.id, '100%').replace('width:100%px', 'width:100%')}<b class="small" style="display:block;margin-top:4px">${x.id}</b></button>`).join('')}</div>
+      <div class="card row"><svg width="120" height="92" viewBox="0 0 120 92" role="img" aria-label="House preview"><rect x="0" y="84" width="120" height="8" fill="#D6CDBF"/><path d="M10 44 60 8l50 36" fill="none" stroke="${s.trim}" stroke-width="6" stroke-linejoin="round"/><rect x="18" y="42" width="84" height="42" fill="${s.body}"/><rect x="52" y="56" width="16" height="28" fill="${s.door}"/><rect x="26" y="52" width="18" height="14" fill="#DCEBF2" stroke="${s.trim}" stroke-width="3"/><rect x="76" y="52" width="18" height="14" fill="#DCEBF2" stroke="${s.trim}" stroke-width="3"/></svg>
+        <div class="small"><b>Scheme ${s.id}</b><br>Body · ${s.bn}<br>Trim · ${s.tn}<br>Door · ${s.dn}</div></div></div>` : ''}
+    <label class="f">Describe the change<textarea id="arc-notes" class="input" placeholder="What, where and materials">${esc(d.notes || '')}</textarea></label>
+    <div class="grid2"><label class="f">Contractor<input id="arc-con" class="input" value="${esc(d.con || '')}" placeholder="Company name"></label><label class="f">Planned start<input id="arc-start" type="date" class="input" value="${d.start || isoDay(30)}"></label></div>
+    <label class="check"><input type="checkbox" id="arc-ok" ${d.ok ? 'checked' : ''}> I won't start work until the committee approves this request.</label>
+    <div class="sticky-cta"><div class="inner"><button class="btn primary block" data-act="arcsubmit">Submit for review</button></div></div>`;
+  return shell('New request', body, { back: '/arc' });
+});
+function saveArcDraft() { const d = UI.arc; d.notes = val('arc-notes'); d.con = val('arc-con'); d.start = val('arc-start'); d.ok = checked('arc-ok'); }
+act('arctype', (el) => { saveArcDraft(); UI.arc.type = el.dataset.v; render(); });
+act('arcscheme', (el) => { saveArcDraft(); UI.arc.scheme = el.dataset.v; render(); });
+act('arcsubmit', () => {
+  saveArcDraft(); const d = UI.arc;
+  if (!d.ok) { toast('Check the box to confirm you\'ll wait for approval'); return; }
+  if (d.type !== 'Exterior paint' && !d.notes) { toast('Describe the change'); return; }
+  const id = 'ARC-0' + (416 + DB.arc.length);
+  DB.arc.unshift({ id, lot: ME.lot, by: ME.id, type: d.type, scheme: d.type === 'Exterior paint' ? d.scheme : null, contractor: d.con, start: d.start, status: 'review', at: Date.now(), votes: {}, notes: d.notes });
+  notify('board', 'New approval request ' + id + ' from Lot ' + ME.lot + ': ' + d.type, '/b/arc'); save(); UI.arc = null; toast('Submitted for review'); go('/arc');
+});
+
+/* ---------- RULES ---------- */
+view('/rules', () => {
+  const q = (UI.q || '').toLowerCase().trim();
+  const STOP = ['can', 'the', 'and', 'for', 'my', 'how', 'what', 'are', 'you', 'an', 'in', 'to', 'do', 'is', 'it', 'of', 'on', 'at', 'be', 'or', 'me', 'we', 'if', 'a', 'i', 'there', 'any', 'have', 'our', 'allowed'];
+  const words = q.replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length >= 2 && !STOP.includes(w));
+  const hits = q ? RULES.map((r) => ({ r, s: words.reduce((a, w) => { const st = w.replace(/s$/, ''); return a + (r.tags.split(' ').includes(st) || r.tags.split(' ').includes(w) ? 3 : 0) + (r.title.toLowerCase().includes(st) ? 2 : 0) + (r.text.toLowerCase().includes(st) ? 1 : 0); }, 0) })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).map((x) => x.r) : [];
+  const docs = [...new Set(RULES.map((r) => r.doc))];
+  const body = `
+    <label class="row card" style="padding:4px 12px">${ico('search', '#5B6461')}<input id="rules-q" class="input" style="border:0;padding-left:0" placeholder="Try: Can I park an RV in my driveway?" value="${esc(UI.q || '')}" aria-label="Search the rules" enterkeyhint="search"></label>
+    <button class="btn" data-act="rulessearch">Search</button>
+    ${q ? (hits.length ? hits.slice(0, 4).map((r) => `<div class="card"><p class="label" style="color:#0F766E">${esc(r.doc)} · §${r.sec}</p><b class="mt4" style="display:block">${esc(r.title)}</b><p class="small mt4">${esc(r.text)}</p></div>`).join('') : '<div class="card empty small">No matching rule. Try other words, or ask the manager.</div>') : ''}
+    ${!q ? docs.map((d) => `<div class="card col" style="gap:6px"><div class="row between"><b>${esc(d)}</b>${DB.rulesChanged.doc === d ? `<span class="chip c-orange">Updated ${fmtShort(DB.rulesChanged.date)}</span>` : ''}</div>${RULES.filter((r) => r.doc === d).map((r) => `<p class="small"><span class="muted">§${r.sec}</span> ${esc(r.title)}</p>`).join('')}</div>`).join('') : ''}
+    <p class="tiny muted center">Meeting minutes and recordings are under Meetings.</p>`;
+  return shell('Rules & documents', body, { back: '/' });
+});
+act('rulesq', (el) => { UI.q = el.value; render(); });
+act('rulessearch', () => { UI.q = val('rules-q'); render(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'rules-q') { UI.q = e.target.value; render(); } });
+
+/* ---------- MY HOA ID ---------- */
+view('/id', () => {
+  const full = fullAccess(ME);
+  const rows = [['Report problems', 'Leaks, lighting, landscaping', true], ['Service schedule & alerts', 'Pool, landscape, trash days', true], ['Rules & documents', 'Read and search', true], ['Meetings', full ? 'Attend, speak, vote' : 'Open session; speak in open forum', true],
+    ['Pool, gym & key card', 'Amenity access', DB.settings.renterAmenities], ['Guest passes & court booking', 'Bring guests, reserve courts', DB.settings.renterAmenities], ['Vote & run for the board', 'Owners only', false], ['Dues, billing & approval requests', 'Owners only', false]];
+  const body = `
+    <div class="kcard" style="background:${full ? '#0F766E' : '#475569'}"><div class="col" style="gap:6px"><span class="chip" style="background:rgba(255,255,255,.2);color:#fff;align-self:flex-start">${full ? 'Full access' : 'Basic access'}</span>
+      <b style="font-size:26px;letter-spacing:.04em">${ME.id}</b><span class="small">${esc(ME.name)} · ${roleLabel(ME)}</span><span class="tiny" style="opacity:.85">${esc(ME.address)}</span></div>${qrSvg(ME.id, 80)}</div>
+    <div class="card list">${rows.map(([n, d, b]) => { const on = full || b; return `<div class="item"><span class="row"><span class="av" style="width:26px;height:26px;border-radius:13px;background:${on ? '#CCFBF1' : '#F1EFEA'};color:${on ? '#115E59' : '#6B7270'};font-size:13px">${on ? '✓' : '—'}</span><span><b class="small" style="color:${on ? 'inherit' : '#6B7270'}">${n}</b><br><span class="tiny muted">${d}</span></span></span></div>`; }).join('')}</div>
+    ${!full ? `<div class="card col" style="border:2px solid #0F766E"><b>Own this home? Get full access</b><p class="small muted">Upload a deed, closing statement or county tax bill. An admin checks it against the owner roster.</p><button class="btn primary" data-act="upgrade">Upload proof of ownership</button></div>` : ''}
+    <p class="tiny muted center">Show this ID at the meeting door, or when you raise your hand to speak.</p>`;
+  return shell('My HOA ID', body, { back: '/' });
+});
+
+act('upgrade', () => modal(`<h2>Request owner access</h2><p class="small muted">Upload a deed, closing statement or county tax bill showing your name.</p>
+  <label class="btn" style="min-height:64px;border-style:dashed">${ico('doc', '#0F766E')} Choose file<input type="file" accept="image/*,.pdf" class="hidden" id="up-file"></label>
+  <button class="btn primary block" data-act="upgradesend">Send for approval</button><button class="btn" data-act="close">Cancel</button>`));
+act('upgradesend', () => {
+  const f = document.getElementById('up-file');
+  DB.users.push({ id: uid('P-'), name: ME.name, role: 'owner', lot: ME.lot, address: ME.address, phone: ME.phone, status: 'pending', proof: f && f.files[0] ? f.files[0].name : 'No file', rosterMatch: false, requested: isoDay(0), upgradeOf: ME.id });
+  notify('board', ME.name + ' (' + ME.id + ') asked for owner access', '/b/members'); save(); closeModal(); toast('Sent. An admin will review it.');
+});
+
+/* ---------- OWNER: MY RENTAL ---------- */
+view('/renter', () => {
+  const r = DB.rentals.find((x) => x.owner === ME.id);
+  const d = UI.rent || (UI.rent = r ? JSON.parse(JSON.stringify(r)) : { lot: ME.lot, owner: ME.id, tenants: [{ name: '', phone: '' }], start: isoDay(14), end: isoDay(379), vehicles: [{ desc: '', plate: '' }] });
+  const tenant = r && DB.users.find((u) => u.role === 'renter' && u.landlord === ME.id);
+  const body = `
+    <p class="small muted">Renting out your home? Register your tenants so they get the rules, parking info and alerts directly. The HOA never asks for your lease, rental application or credit report.</p>
+    ${tenant ? `<div class="card ok row between"><span class="small"><b>${esc(tenant.name)}</b> is set up in the app<br><span class="tiny muted">${tenant.rulesAck ? 'Read the rules on ' + fmtShort(tenant.rulesAck) : 'Hasn\'t read the rules yet'}</span></span>${tenant.rulesAck ? '<span class="chip c-teal">Rules ✓</span>' : '<span class="chip c-amber">Pending</span>'}</div>` : ''}
+    <div class="card col"><h3>Adults living there</h3>
+      ${d.tenants.map((t, i) => `<div class="grid2"><input class="input" id="tn${i}" placeholder="Full name" value="${esc(t.name)}" aria-label="Tenant ${i + 1} name"><input class="input" id="tp${i}" placeholder="Phone" value="${esc(t.phone)}" aria-label="Tenant ${i + 1} phone" inputmode="tel"></div>`).join('')}
+      <button class="btn sm" data-act="rentadd" data-v="tenants">+ Add adult</button></div>
+    <div class="grid2"><label class="f">Lease starts<input type="date" id="rs" class="input" value="${d.start}"></label><label class="f">Lease ends<input type="date" id="re" class="input" value="${d.end}"></label></div>
+    <div class="card col"><h3>Tenant vehicles</h3>
+      ${d.vehicles.map((v, i) => `<div class="grid2"><input class="input" id="vd${i}" placeholder="Color, make, model" value="${esc(v.desc)}" aria-label="Vehicle ${i + 1}"><input class="input" id="vp${i}" placeholder="Plate" value="${esc(v.plate)}" aria-label="Plate ${i + 1}"></div>`).join('')}
+      <button class="btn sm" data-act="rentadd" data-v="vehicles">+ Add vehicle</button><p class="tiny muted">Helps the HOA match cars to homes for parking.</p></div>
+    <div class="card ok col"><label class="check"><input type="checkbox" id="rinv" checked> Invite my tenants to the app. They get the rules, parking map and alerts.</label>
+      <label class="check"><input type="checkbox" id="rgave"> I've given my tenants a copy of the CC&amp;Rs and rules.</label></div>
+    <button class="btn primary block" data-act="rentsave">Send to HOA${r ? ' (update)' : ' & invite tenants'}</button>
+    <p class="tiny muted center">You stay responsible for your tenants following the rules.</p>`;
+  return shell('My rental', body, { back: '/' });
+});
+function saveRentDraft() { const d = UI.rent; d.tenants = d.tenants.map((t, i) => ({ name: val('tn' + i), phone: val('tp' + i) })); d.vehicles = d.vehicles.map((v, i) => ({ desc: val('vd' + i), plate: val('vp' + i) })); d.start = val('rs'); d.end = val('re'); }
+act('rentadd', (el) => { saveRentDraft(); UI.rent[el.dataset.v].push(el.dataset.v === 'tenants' ? { name: '', phone: '' } : { desc: '', plate: '' }); render(); });
+act('rentsave', () => {
+  saveRentDraft(); const d = UI.rent; d.tenants = d.tenants.filter((t) => t.name); d.vehicles = d.vehicles.filter((v) => v.desc || v.plate);
+  if (!d.tenants.length) { toast('Add at least one adult'); return; }
+  DB.rentals = DB.rentals.filter((x) => x.owner !== ME.id).concat([d]);
+  notify('board', 'Lot ' + d.lot + ' registered a rental (' + d.tenants.length + ' adult' + (d.tenants.length > 1 ? 's' : '') + ')', '/b/members');
+  save(); UI.rent = null; toast(checked('rinv') ? 'Saved. Tenants invited (demo).' : 'Saved'); render();
+});
+
+/* ---------- RENTER WELCOME ---------- */
+view('/welcome', () => {
+  const top = RULES.filter((r) => ['6.1', '6.2', '6.3'].includes(r.sec) && r.doc === 'Rules & Regulations');
+  const body = `
+    <div class="card teal"><p class="small" style="color:#CCFBF1">Your landlord invited you</p><h2 style="color:#fff;font-size:22px">Welcome to ${esc(DB.settings.hoaName.replace(' HOA', ''))}</h2><p class="small mt4">Here are the rules neighbors ask about most. Read them now and avoid a violation notice later.</p></div>
+    <div class="card col" style="gap:8px"><div class="row">${ico('pin', '#9A3412')}<h2>Parking</h2></div><ul style="margin:0;padding-left:18px" class="small">${top.map((r) => `<li style="margin:4px 0">${esc(r.text)}</li>`).join('')}</ul><a class="small" href="#/rules">All rules</a></div>
+    <div class="grid2">${[['7.1', 'Trash cans'], ['8.1', 'Pets'], ['9.1', 'Quiet hours'], ['4.1', 'Changes to the home']].map(([s, t]) => { const r = RULES.find((x) => x.sec === s); return `<div class="card"><b class="small">${t}</b><p class="tiny muted mt4">${s === '4.1' ? 'Your landlord must request approval for any changes.' : esc(r.text.split('. ')[0]) + '.'}</p></div>`; }).join('')}</div>
+    <div class="card info small"><b>Have an idea for parking or the parks?</b> Send it to your landlord. Owners can bring it to the board.</div>
+    <button class="btn primary block" data-act="renterack">${ME.rulesAck ? 'Read on ' + fmtShort(ME.rulesAck) + ' ✓' : 'I\'ve read the community rules'}</button>`;
+  return shell('Welcome', body, { back: '/' });
+});
+act('renterack', () => { if (ME.rulesAck) return; ME.rulesAck = isoDay(0); notify(ME.landlord, ME.name + ' (your tenant) read the community rules'); notify('board', 'Renter ' + ME.id + ' read the community rules'); save(); toast('Saved with today\'s date'); render(); });
+
+/* ---------- MORE / INBOX / SIGNUP ---------- */
+view('/more', () => {
+  const nav = navFor(ME); const links = nav.side.flatMap((s) => s[1]).filter((x) => x[0] !== '/more');
+  const body = `<div class="card row"><span class="av" style="background:#CCFBF1;color:#115E59">${esc(ME.name[0])}</span><div><b>${esc(ME.name)}</b><p class="tiny muted">${ME.role === 'vendor' ? esc(ME.service) : roleLabel(ME) + (ME.board ? ' · Board ' + ME.board : '') + ' · ' + ME.id}</p></div></div>
+    ${isBoard(ME) ? `<div class="seg"><button data-act="mode" data-v="resident" class="${MODE === 'resident' ? 'on' : ''}">Resident view</button><button data-act="mode" data-v="board" class="${MODE === 'board' ? 'on' : ''}">Board view</button></div>` : ''}
+    <div class="card list">${links.map(([p, l, i]) => `<a class="item" href="#${p}" style="color:inherit"><span class="row">${ico(i, '#0F766E')}${l}</span>${ico('chev', '#9AA19E')}</a>`).join('')}</div>
+    ${ME.role === 'renter' ? `<a class="card link" href="#/welcome"><b>Community rules welcome</b><p class="small muted">${ME.rulesAck ? 'Read on ' + fmtShort(ME.rulesAck) : 'Not read yet'}</p></a>` : ''}
+    <button class="btn" data-act="logout">${ico('logout')} Sign out</button>
+    <button class="btn danger" data-act="reset">Reset demo data</button>
+    <p class="tiny muted center">Porchlight demo · Created by Jason Chaplinski</p>`;
+  return shell('More', body);
+});
+view('/inbox', () => {
+  const list = myNotes();
+  list.forEach((n) => { n.read = true; }); save();
+  const body = list.length ? list.slice(0, 40).map((n) => `<a class="card link" href="#${n.link || '/'}"><p class="small">${esc(n.text)}</p><p class="tiny muted mt4">${ago(n.at)}</p></a>`).join('') : '<div class="card empty">No notifications.</div>';
+  return shell('Notifications', body);
+});
+function viewSignup() {
+  const d = UI.su || (UI.su = { role: 'Owner' });
+  const proof = { Owner: ['Proof of ownership', 'Deed, closing statement or county tax bill'], 'Co-owner': ['Proof of ownership', 'Your name must be on the owner roster'], Renter: ['Proof you live here', 'Lease first page or a utility bill'], Vendor: ['Invite code & insurance', 'From the HOA manager'] }[d.role];
+  return `<div class="login"><div class="box">
+    <a href="#/" class="small">${ico('back', '#0F766E', 16)} Back to sign in</a>
+    <h1>Join ${esc(DB.settings.hoaName)}</h1>
+    <div class="col"><p class="label">I am the</p><div class="pills">${['Owner', 'Co-owner', 'Renter', 'Vendor'].map((r) => `<button class="pill ${d.role === r ? 'on' : ''}" data-act="surole" data-v="${r}">${r}</button>`).join('')}</div></div>
+    <label class="f">Full name<input id="su-name" class="input" value="${esc(d.name || '')}"></label>
+    ${d.role !== 'Vendor' ? `<label class="f">Your address in the community<input id="su-addr" class="input" value="${esc(d.addr || '')}" placeholder="e.g. 4741 E Agave Way"></label>` : `<label class="f">Invite code<input id="su-addr" class="input" value="${esc(d.addr || '')}"></label>`}
+    <label class="f">Phone<input id="su-phone" class="input" inputmode="tel" value="${esc(d.phone || '')}"></label>
+    <div class="col"><p class="label">${proof[0]}</p><label class="btn" style="min-height:64px;border-style:dashed">${ico('doc', '#0F766E')} ${d.file ? esc(d.file) : 'Upload a photo or PDF'}<input type="file" accept="image/*,.pdf" class="hidden" data-change="sufile"></label><p class="tiny muted">${proof[1]}</p></div>
+    ${d.role === 'Renter' ? '<div class="card info small">Renters get problem reports, schedules and rules. Your landlord confirms you live there.</div>' : ''}
+    <div class="card row small">${ico('shield', '#0F766E')} An HOA admin checks your address against the owner roster before turning on access.</div>
+    <button class="btn primary block" data-act="susubmit">Send for approval</button>
+  </div></div>`;
+}
+function saveSu() { const d = UI.su; d.name = val('su-name'); d.addr = val('su-addr'); d.phone = val('su-phone'); }
+act('surole', (el) => { saveSu(); UI.su.role = el.dataset.v; render(); });
+act('sufile', (el) => { saveSu(); if (el.files[0]) UI.su.file = el.files[0].name; render(); });
+act('susubmit', () => {
+  saveSu(); const d = UI.su; if (!d.name || !d.addr) { toast('Fill in your name and address'); return; }
+  const roleKey = { Owner: 'owner', 'Co-owner': 'coowner', Renter: 'renter', Vendor: 'vendor' }[d.role];
+  const known = DB.users.find((u) => u.address && u.address.toLowerCase() === d.addr.toLowerCase());
+  DB.users.push({ id: uid('P-'), name: d.name, role: roleKey, lot: known ? known.lot : null, address: d.addr, phone: d.phone, status: 'pending', proof: d.file || 'No file', rosterMatch: known ? (roleKey === 'renter' ? null : !!DB.users.find((u) => u.address === known.address && u.name === d.name)) : false, requested: isoDay(0) });
+  notify('board', 'Access request from ' + d.name + ' (' + d.role + ')', '/b/members'); save(); UI.su = null;
+  document.getElementById('app').innerHTML = `<div class="login"><div class="box"><div class="card ok col"><h2>Request sent</h2><p class="small">An admin will check your address and proof. You'll get a text and email when you're approved.</p></div><a class="btn primary block" href="#/">Back to sign in</a></div></div>`;
+});
+
+/* ===== Porchlight: vendor screens ===== */
+view('/jobs', () => {
+  const jobs = DB.workOrders.filter((w) => w.to === ME.id && w.status !== 'done');
+  const done = DB.workOrders.filter((w) => w.to === ME.id && w.status === 'done').slice(0, 5);
+  const ins = ME.insuranceExp ? Math.round((new Date(ME.insuranceExp) - Date.now()) / DAY) : null;
+  const body = `
+    ${ins != null && ins < 45 ? `<div class="card warn small"><b style="color:#9A3412">Insurance certificate expires in ${ins} days.</b> Upload a new one or your access will stop on ${fmtShort(ME.insuranceExp)}.</div>` : ''}
+    ${mapHtml(jobs.map((w, i) => ({ x: w.x, y: w.y, label: i + 1, color: w.urgent ? '#C2410C' : '#0F766E' })))}
+    ${jobs.length ? jobs.map((w, i) => `<a class="card link row" href="#/job/${w.id}"><span class="av" style="width:32px;height:32px;border-radius:16px;background:${w.urgent ? '#C2410C' : '#0F766E'};color:#fff">${i + 1}</span><span style="flex:1;min-width:0"><b>${esc(w.title)}</b><br><span class="tiny muted">${esc(w.where)}${(w.photos || []).length ? ' · ' + w.photos.length + ' photo' + (w.photos.length > 1 ? 's' : '') : ''}</span></span>${w.urgent ? '<span class="chip c-red">Urgent</span>' : statusChip(w.status)}</a>`).join('') : '<div class="card empty">No open jobs. Nice work.</div>'}
+    ${done.length ? `<h3>Recently finished</h3>` + done.map((w) => `<div class="card row between small"><span>${esc(w.title)}</span><span class="tiny muted">${w.done ? new Date(w.done).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : ''}</span></div>`).join('') : ''}
+    <a class="card dark link row between" href="#/vendor-pass"><span class="small"><b>Gate pass active</b><br>Today 6 AM–5 PM · works for your crew only</span><span class="btn sm">Show pass</span></a>`;
+  return shell('Today at ' + esc(DB.settings.hoaName.replace(' HOA', '')), body, { sub: ME.name + ' · Vendor' });
+});
+view('/job/:id', (id) => {
+  const w = DB.workOrders.find((x) => x.id === id);
+  if (!w || w.to !== ME.id) return shell('Job', '<div class="card empty">This job isn\'t assigned to you.</div>', { back: '/jobs' });
+  const reporter = user(w.by);
+  const d = UI.job && UI.job.id === id ? UI.job : (UI.job = { id, photos: [] });
+  const body = `
+    <div class="card col"><div class="row between"><div><b>${esc(w.where)}</b><p class="tiny muted">${esc(w.cat)} · ${w.id}</p></div>${w.urgent ? '<span class="chip c-red">Urgent</span>' : statusChip(w.status)}</div>
+      ${mapHtml([{ x: w.x, y: w.y, color: '#C2410C' }])}
+      <a class="btn" href="https://maps.google.com/?q=${encodeURIComponent(DB.settings.hoaName)}" target="_blank" rel="noopener">${ico('pin', '#0F766E')} Directions</a></div>
+    <div class="col"><p class="label">Resident's photos and note</p>
+      ${(w.photos || []).length ? `<div class="row wrap">${w.photos.map((p) => `<img src="${p}" alt="" style="width:100px;height:84px;object-fit:cover;border-radius:12px">`).join('')}</div>` : ''}
+      ${w.desc ? `<p class="card small">"${esc(w.desc)}"</p>` : ''}
+      <p class="tiny muted">Reported by ${reporter && reporter.role === 'vendor' ? esc(reporter.name) : 'a resident (Lot ' + (reporter ? reporter.lot : '?') + ')'}. Names and phone numbers stay private.</p></div>
+    <div class="card col"><p class="label">Finish the job</p>
+      <label class="check"><input type="checkbox" id="j-in" ${w.checkIn ? 'checked disabled' : ''} data-change="jobcheckin"> ${w.checkIn ? 'Checked in on site · ' + fmtTime(w.checkIn) : 'Check in on site'}</label>
+      <div class="row wrap">${d.photos.map((p) => `<img src="${p}" alt="After photo" style="width:84px;height:72px;object-fit:cover;border-radius:12px">`).join('')}<label class="btn" style="width:84px;height:72px;border-style:dashed;font-size:11px">+ After photo<input type="file" accept="image/*" capture="environment" class="hidden" data-change="jobphoto"></label></div>
+      <label class="f">Parts used<input id="j-parts" class="input" value="${esc(d.parts || '')}" placeholder="e.g. 1 spray head, 1 riser"></label>
+      <label class="f">Note for the manager<input id="j-note" class="input" value="${esc(d.note || '')}" placeholder="What you did"></label></div>
+    ${(w.log || []).length ? '<div class="card list">' + w.log.map((l) => `<div class="item small"><span>${esc(l.text)}</span><span class="tiny muted">${fmtWhen(l.at)}</span></div>`).join('') + '</div>' : ''}
+    <div class="sticky-cta"><div class="inner grid2"><button class="btn" data-act="jobpart">Need a part / return</button><button class="btn primary" data-act="jobdone">Mark fixed</button></div></div>`;
+  return shell(esc(w.title), body, { back: '/jobs', sub: 'Work order ' + w.id });
+});
+function jobDraft() { UI.job.parts = val('j-parts'); UI.job.note = val('j-note'); }
+function curJob() { return DB.workOrders.find((x) => x.id === UI.job.id); }
+act('jobcheckin', () => { jobDraft(); const w = curJob(); w.checkIn = Date.now(); w.status = 'progress'; w.log.push({ at: Date.now(), text: ME.name + ' checked in on site.' }); notify(w.by, 'Update on "' + w.title + '": the vendor is on site.', '/my-reports'); save(); render(); });
+act('jobphoto', (el) => { jobDraft(); const f = el.files[0]; if (f) shrinkImage(f, 640, (u) => { UI.job.photos.push(u); render(); }); });
+act('jobpart', () => {
+  jobDraft(); const w = curJob(); w.status = 'part';
+  w.log.push({ at: Date.now(), text: 'Needs a part / return visit' + (UI.job.note ? ': ' + UI.job.note : '') });
+  notify('board', w.id + ' needs a part or return visit', '/b/orders'); save(); toast('Manager notified'); render();
+});
+act('jobdone', () => {
+  jobDraft(); const w = curJob();
+  if (!w.checkIn) { toast('Check in on site first'); return; }
+  w.status = 'done'; w.done = Date.now(); w.after = UI.job.photos;
+  w.log.push({ at: Date.now(), text: 'Fixed' + (UI.job.parts ? ' · parts: ' + UI.job.parts : '') + (UI.job.note ? ' · ' + UI.job.note : '') });
+  notify(w.by, '"' + w.title + '" was fixed by ' + ME.name + '.', '/my-reports');
+  notify('board', w.id + ' marked fixed by ' + ME.name, '/b/orders'); save(); UI.job = null; toast('Marked fixed. The resident was notified.'); go('/jobs');
+});
+
+view('/vendor-pass', () => {
+  const body = `<div class="card dark col center" style="align-items:center;padding:28px">
+      <span class="label" style="color:#5EEAD4">Gate pass · ${esc(DB.settings.hoaName)}</span>
+      ${qrSvg(ME.id + isoDay(0), 180)}
+      <b class="disp" style="font-size:22px">${esc(ME.name)}</b>
+      <p class="small" style="color:#C9CFCC">Valid ${fmtDate(isoDay(0))} · 6 AM–5 PM</p></div>
+    <p class="small muted center">Changes every day. Stops working automatically if your contract or insurance lapses.</p>`;
+  return shell('Gate pass', body);
+});
+
+/* ---------- POOL SERVICE LOG (pool vendor) ---------- */
+view('/pool-log', () => {
+  const r = DB.settings.pool; const d = UI.pool || (UI.pool = { chems: [{ what: 'Liquid chlorine', amt: '' }] });
+  const fields = [['fc', 'Free chlorine', `${r.fcMin}–${r.fcMax} ppm`, 'ppm'], ['ph', 'pH', `${r.phMin}–${r.phMax}`, ''], ['cu', 'Copper', `alert over ${r.cuMax} ppm`, 'ppm'], ['temp', 'Water temp', 'record only', '°F']];
+  const check = (k, v) => { if (v === '' || v == null || isNaN(v)) return null; v = +v; if (k === 'fc') return v < r.fcMin ? 'Low' : v > r.fcMax ? 'High' : 'OK'; if (k === 'ph') return v < r.phMin ? 'Low' : v > r.phMax ? 'High' : 'OK'; if (k === 'cu') return v > r.cuMax ? 'High' : 'OK'; return 'OK'; };
+  const res = fields.map(([k]) => check(k, d[k]));
+  const bad = res.filter((x) => x && x !== 'OK').length;
+  const recent = DB.poolLogs.slice(-4).reverse();
+  const body = `
+    <div class="row wrap"><span class="chip c-gray">${fmtWhen(Date.now())} (auto)</span><span class="chip c-gray">On site ✓ (GPS)</span></div>
+    <div id="pl-banner" class="card bad small hidden"></div>
+    <div class="card list"><p class="label">Test readings (required)</p>
+      ${fields.map(([k, n, rng, u], i) => `<div class="item"><span><b class="small">${n}</b><br><span class="tiny muted">${rng}</span></span><span class="row" style="gap:8px"><input id="pl-${k}" class="input" style="width:90px;text-align:center;font-weight:700" inputmode="decimal" value="${esc(d[k] == null ? '' : d[k])}" aria-label="${n}" data-input="poolread"><span id="plc-${k}" class="chip" style="width:52px;justify-content:center"></span></span></div>`).join('')}</div>
+    <div class="card col"><p class="label">Chemicals added</p>
+      ${d.chems.map((c, i) => `<div class="grid2"><select class="input" id="pc-w${i}" aria-label="Chemical ${i + 1}">${['Liquid chlorine', 'Chlorine tabs', 'Muriatic acid', 'Sodium bicarbonate', 'Copper algaecide', 'Non-copper algaecide', 'Stabilizer (CYA)', 'Shock'].map((o) => `<option ${o === c.what ? 'selected' : ''}>${o}</option>`).join('')}</select><input class="input" id="pc-a${i}" placeholder="Amount, e.g. 1 gal" value="${esc(c.amt)}" aria-label="Amount ${i + 1}"></div>`).join('')}
+      <button class="btn sm" data-act="pooladd">+ Add chemical</button></div>
+    <div class="row"><label class="btn" style="width:96px;height:80px;border-style:dashed;font-size:12px;flex-direction:column">${d.photo ? `<img src="${d.photo}" alt="Test kit" style="width:60px;height:40px;object-fit:cover;border-radius:6px">` : ico('plus')}Test kit photo<input type="file" accept="image/*" capture="environment" class="hidden" data-change="poolphoto"></label><p class="tiny muted" style="flex:1">A photo of the test kit is required. Entries can't be edited after submitting.</p></div>
+    <button id="pl-submit" class="btn primary block" data-act="poolsubmit">Submit · mark pool cleaned</button>
+    <h3>Recent visits</h3>
+    ${recent.map((l) => { const f = poolFlags(l); return `<div class="card row between small"><span>${fmtWhen(l.at)}<br><span class="tiny muted">Cl ${l.fc} · pH ${l.ph} · Cu ${l.cu}</span></span>${f.length ? `<span class="chip c-red">${f[0]}</span>` : '<span class="chip c-teal">OK</span>'}</div>`; }).join('')}
+    <p class="tiny muted center">Ranges set by the HOA from county pool rules.</p>`;
+  UI.afterRender = poolRefresh;
+  return shell('Pool service log', body, { sub: ME.name + ' · Community pool' });
+});
+function poolDraft() { const d = UI.pool; ['fc', 'ph', 'cu', 'temp'].forEach((k) => { d[k] = val('pl-' + k); }); d.chems = d.chems.map((c, i) => ({ what: val('pc-w' + i), amt: val('pc-a' + i) })); }
+function poolCheck(k, v) { const r = DB.settings.pool; if (v === '' || v == null || isNaN(v)) return null; v = +v; if (k === 'fc') return v < r.fcMin ? 'Low' : v > r.fcMax ? 'High' : 'OK'; if (k === 'ph') return v < r.phMin ? 'Low' : v > r.phMax ? 'High' : 'OK'; if (k === 'cu') return v > r.cuMax ? 'High' : 'OK'; return 'OK'; }
+function poolRefresh() {
+  let bad = 0;
+  ['fc', 'ph', 'cu', 'temp'].forEach((k) => { const inp = document.getElementById('pl-' + k), chip = document.getElementById('plc-' + k); if (!inp || !chip) return; const r = poolCheck(k, inp.value.trim()); chip.textContent = r || ''; chip.className = 'chip ' + (r == null ? '' : r === 'OK' ? 'c-teal' : 'c-red'); inp.style.borderColor = r && r !== 'OK' ? '#FCA5A5' : ''; inp.style.color = r && r !== 'OK' ? '#B91C1C' : ''; if (r && r !== 'OK') bad++; });
+  const ban = document.getElementById('pl-banner'), btn = document.getElementById('pl-submit'); if (!ban || !btn) return;
+  ban.classList.toggle('hidden', !bad); ban.innerHTML = '<b>' + bad + ' reading' + (bad > 1 ? 's' : '') + ' out of range.</b> Submitting alerts the manager right away, and the pool shows "Closed for water balance" until a retest passes.';
+  btn.className = 'btn block ' + (bad ? 'danger solid' : 'primary'); btn.textContent = bad ? 'Submit & alert manager' : 'Submit · mark pool cleaned';
+}
+act('poolread', () => poolRefresh());
+act('pooladd', () => { poolDraft(); UI.pool.chems.push({ what: 'Muriatic acid', amt: '' }); render(); });
+act('poolphoto', (el) => { poolDraft(); const f = el.files[0]; if (f) shrinkImage(f, 480, (u) => { UI.pool.photo = u; render(); }); });
+act('poolsubmit', () => {
+  poolDraft(); const d = UI.pool;
+  for (const k of ['fc', 'ph', 'cu']) if (d[k] === '' || isNaN(d[k])) { toast('Enter free chlorine, pH and copper'); return; }
+  if (!d.photo) { toast('Add a photo of the test kit'); return; }
+  const log = { id: uid('PL'), at: Date.now(), vendor: ME.id, fc: +d.fc, ph: +d.ph, cu: +d.cu, temp: d.temp === '' ? null : +d.temp, chems: d.chems.filter((c) => c.amt), photo: d.photo };
+  DB.poolLogs.push(log); if (DB.poolLogs.length > 80) DB.poolLogs.shift();
+  const f = poolFlags(log);
+  if (f.length) { notify('board', 'POOL ALERT: ' + f.join(', ') + ' (Cl ' + log.fc + ', pH ' + log.ph + ', Cu ' + log.cu + '). Pool marked closed until retest.', '/b/pool'); toast('Manager alerted. Pool marked closed until retest.'); }
+  else toast('Logged. Pool marked cleaned.');
+  save(); UI.pool = null; render();
+});
+
+/* ===== Porchlight: board / manager console ===== */
+function vendors() { return DB.users.filter((u) => u.role === 'vendor' && u.status === 'active'); }
+
+view('/b', () => {
+  const open = DB.workOrders.filter((w) => w.status !== 'done');
+  const overdue = open.filter((w) => Date.now() - w.at > 3 * DAY);
+  const ps = poolStatus();
+  const pending = DB.users.filter((u) => u.status === 'pending');
+  const arcOpen = DB.arc.filter((a) => a.status === 'review');
+  const lots = Object.keys(DB.ledger).map(Number);
+  const pastDue = lots.filter((l) => lotBalance(l) > 0 && oldestUnpaidDays(l) > DB.settings.graceDays);
+  const recent = DB.notes.filter((n) => n.to === 'board').slice(0, 5);
+  const stat = (lbl, v, color, link) => `<a class="card link" href="#${link}"><p class="small muted">${lbl}</p><p class="stat mt4" style="color:${color || 'inherit'}">${v}</p></a>`;
+  const body = `
+    <div class="row wrap"><a class="btn primary" href="#/b/orders">${ico('wrench')} Work orders</a><button class="btn" data-act="announce">Post announcement</button><a class="btn" href="#/b/meeting">${ico('mic')} Run meeting</a></div>
+    <div class="gridauto">
+      ${stat('Open work orders', open.length, null, '/b/orders')}
+      ${stat('Older than 3 days', overdue.length, overdue.length ? '#C2410C' : null, '/b/orders')}
+      ${stat('Pool', ps.open ? 'Open' : 'Closed', ps.open ? '#115E59' : '#B91C1C', '/b/pool')}
+      ${stat('Access requests', pending.length, pending.length ? '#3730A3' : null, '/b/members')}
+      ${stat('Approval requests', arcOpen.length, null, '/b/arc')}
+      ${stat('Accounts past due', pastDue.length, pastDue.length ? '#C2410C' : null, '/b/billing')}
+    </div>
+    ${!ps.open ? `<a class="card bad link" href="#/b/pool"><b>Pool closed for water balance</b><p class="small mt4">Last test ${fmtWhen(ps.last.at)}: ${ps.flags.join(', ')}.</p></a>` : ''}
+    <div class="col"><h2>Newest work orders</h2>${orderTable(DB.workOrders.slice(0, 5))}</div>
+    <div class="col"><h2>Recent activity</h2><div class="card list">${recent.length ? recent.map((n) => `<a class="item" href="#${n.link || '/b'}" style="color:inherit"><span class="small">${esc(n.text)}</span><span class="tiny muted" style="white-space:nowrap">${ago(n.at)}</span></a>`).join('') : '<p class="empty small">Nothing new.</p>'}</div></div>`;
+  return shell('Dashboard', body, { wide: true, sub: DB.settings.hoaName + ' · Board' });
+});
+act('announce', () => modal(`<h2>Post announcement</h2><textarea id="ann" class="input" placeholder="What should residents know?"></textarea><button class="btn primary block" data-act="announcego">Post to all residents</button><button class="btn" data-act="close">Cancel</button>`));
+act('announcego', () => { const t = val('ann'); if (!t) return; DB.announcements.unshift({ at: Date.now(), text: t }); DB.users.filter((u) => u.status === 'active' && u.role !== 'vendor').forEach((u) => notify(u.id, 'Announcement: ' + t, '/')); save(); closeModal(); toast('Posted'); render(); });
+
+function orderTable(list) {
+  if (!list.length) return '<div class="card empty">No work orders.</div>';
+  return `<div class="tblwrap"><table class="t"><thead><tr><th scope="col" style="width:34%">Issue</th><th scope="col">Category</th><th scope="col">Reported by</th><th scope="col">Assigned to</th><th scope="col">Status</th><th scope="col"><span class="hidden">Action</span></th></tr></thead><tbody>
+    ${list.map((w) => { const by = user(w.by); return `<tr><th scope="row">${esc(w.title)} ${w.urgent ? '<span class="chip c-red">Urgent</span>' : ''}<br><span class="tiny muted">${w.id} · ${ago(w.at)}</span></th><td>${esc(w.cat)}</td><td>${by ? (by.role === 'vendor' ? esc(by.name) : 'Lot ' + by.lot + (by.role === 'renter' ? ' (renter)' : '')) : ''}</td><td>${w.to ? esc(user(w.to).name) : '<span class="muted">Not assigned</span>'}</td><td>${statusChip(w.status)}</td><td><button class="btn sm" data-act="orderopen" data-v="${w.id}">Open</button></td></tr>`; }).join('')}
+  </tbody></table></div>`;
+}
+view('/b/orders', () => {
+  const f = UI.of || 'open';
+  const list = DB.workOrders.filter((w) => f === 'all' ? true : f === 'open' ? w.status !== 'done' : w.status === 'done');
+  const body = `<div class="seg" style="max-width:420px"><button class="${f === 'open' ? 'on' : ''}" data-act="of" data-v="open">Open</button><button class="${f === 'done' ? 'on' : ''}" data-act="of" data-v="done">Done</button><button class="${f === 'all' ? 'on' : ''}" data-act="of" data-v="all">All</button></div>
+    ${mapHtml(list.filter((w) => w.status !== 'done').map((w) => ({ x: w.x, y: w.y, color: w.urgent ? '#C2410C' : '#0F766E' })))}
+    ${orderTable(list)}`;
+  return shell('Work orders', body, { wide: true, sub: DB.settings.hoaName + ' · Board' });
+});
+act('of', (el) => { UI.of = el.dataset.v; render(); });
+act('orderopen', (el) => {
+  const w = DB.workOrders.find((x) => x.id === el.dataset.v); const by = user(w.by);
+  modal(`<div class="row between"><h2>${esc(w.title)}</h2>${statusChip(w.status)}</div>
+    <p class="small muted">${w.id} · ${esc(w.cat)} · ${esc(w.where)} · ${fmtWhen(w.at)}</p>
+    ${w.desc ? `<p class="card small">${esc(w.desc)}</p>` : ''}
+    ${(w.photos || []).length ? `<div class="row wrap">${w.photos.map((p) => `<img src="${p}" alt="" style="width:90px;height:76px;object-fit:cover;border-radius:10px">`).join('')}</div>` : ''}
+    <p class="small">Reported by ${by ? esc(by.name) + ' · ' + (by.role === 'vendor' ? 'vendor' : 'Lot ' + by.lot + ' · ' + roleLabel(by)) : '?'}</p>
+    <label class="f">Assign to vendor<select id="ow-to" class="input"><option value="">Not assigned</option>${vendors().map((v) => `<option value="${v.id}" ${w.to === v.id ? 'selected' : ''}>${esc(v.name)} · ${esc(v.service)}</option>`).join('')}</select></label>
+    ${(w.log || []).map((l) => `<p class="small" style="background:#fff;border-radius:10px;padding:8px 10px">${esc(l.text)} <span class="tiny muted">${fmtWhen(l.at)}</span></p>`).join('')}
+    <div class="grid2"><button class="btn primary" data-act="orderassign" data-v="${w.id}">Save</button>${w.status !== 'done' ? `<button class="btn" data-act="orderclose" data-v="${w.id}">Mark done</button>` : `<button class="btn" data-act="close">Close</button>`}</div>`);
+});
+act('orderassign', (el) => {
+  const w = DB.workOrders.find((x) => x.id === el.dataset.v); const to = val('ow-to') || null;
+  if (to !== w.to) { w.to = to; if (to) { if (w.status === 'new') w.status = 'assigned'; w.log.push({ at: Date.now(), text: 'Assigned to ' + user(to).name }); notify(to, 'New job: ' + w.title, '/job/' + w.id); notify(w.by, 'Update on "' + w.title + '": assigned to ' + user(to).name + '.', '/my-reports'); } else w.status = 'new'; }
+  save(); closeModal(); toast('Saved'); render();
+});
+act('orderclose', (el) => { const w = DB.workOrders.find((x) => x.id === el.dataset.v); w.status = 'done'; w.done = Date.now(); w.log.push({ at: Date.now(), text: 'Closed by ' + ME.name }); notify(w.by, '"' + w.title + '" was marked done.', '/my-reports'); save(); closeModal(); render(); });
+
+/* ---------- members & access ---------- */
+view('/b/members', () => {
+  const pending = DB.users.filter((u) => u.status === 'pending');
+  const t = UI.mt || 'owner';
+  const roster = DB.users.filter((u) => u.status === 'active' && (t === 'owner' ? isOwner(u) : u.role === t));
+  const proofCell = (u) => u.role === 'renter' ? '<span style="color:#92400E;font-weight:600">Owner must confirm</span>' : u.rosterMatch ? '<span style="color:#115E59;font-weight:600">✓ Matches roster</span>' : '<span style="color:#B91C1C;font-weight:600">Name not on roster</span>';
+  const body = `
+    <h2>Waiting for approval (${pending.length})</h2>
+    ${pending.length ? `<div class="tblwrap"><table class="t"><thead><tr><th scope="col">Name</th><th scope="col">Address</th><th scope="col">Asked for</th><th scope="col">Proof</th><th scope="col">Decision</th></tr></thead><tbody>
+      ${pending.map((u) => `<tr><th scope="row">${esc(u.name)}<br><span class="tiny muted">${fmtShort(u.requested)}</span></th><td>${esc(u.address)}</td><td>${roleLabel(u)}${u.upgradeOf ? '<br><span class="tiny muted">upgrade from ' + u.upgradeOf + '</span>' : ''}</td><td>${proofCell(u)}<br><span class="tiny muted">${esc(u.proof)}</span></td>
+        <td><div class="row"><button class="btn sm primary" data-act="approve" data-v="${u.id}">Approve</button><button class="btn sm" data-act="deny" data-v="${u.id}">Deny</button></div></td></tr>`).join('')}
+    </tbody></table></div>` : '<div class="card empty">No one waiting.</div>'}
+    <div class="row between wrap"><h2>Roster</h2><div class="seg" style="min-width:300px"><button class="${t === 'owner' ? 'on' : ''}" data-act="mt" data-v="owner">Owners</button><button class="${t === 'renter' ? 'on' : ''}" data-act="mt" data-v="renter">Renters</button><button class="${t === 'vendor' ? 'on' : ''}" data-act="mt" data-v="vendor">Vendors</button></div></div>
+    <div class="tblwrap"><table class="t"><thead><tr><th scope="col">Name</th><th scope="col">App ID</th><th scope="col">${t === 'vendor' ? 'Service' : 'Address'}</th><th scope="col">${t === 'renter' ? 'Landlord / rules' : t === 'vendor' ? 'Insurance' : 'Role'}</th></tr></thead><tbody>
+      ${roster.map((u) => `<tr><th scope="row">${esc(u.name)}</th><td style="font-weight:700;letter-spacing:.02em">${u.id}</td><td>${esc(t === 'vendor' ? u.service : u.address)}</td><td>${t === 'renter' ? esc(user(u.landlord) ? user(u.landlord).name : '—') + ' · ' + (u.rulesAck ? '<span class="chip c-teal">Rules ✓</span>' : '<span class="chip c-amber">Rules pending</span>') : t === 'vendor' ? 'Until ' + fmtShort(u.insuranceExp) : roleLabel(u) + (u.board ? ' · ' + u.board : '')}</td></tr>`).join('')}
+    </tbody></table></div>
+    ${t === 'renter' ? `<h2>Registered rentals</h2>${DB.rentals.map((r) => `<div class="card small"><b>Lot ${r.lot}</b> · owner ${esc(user(r.owner).name)} · lease ${fmtShort(r.start)}–${fmtShort(r.end)}<br>${r.tenants.map((x) => esc(x.name)).join(', ')} · ${r.vehicles.map((v) => esc(v.desc + ' ' + v.plate)).join(', ') || 'no vehicles'}</div>`).join('')}` : ''}`;
+  return shell('Members & access', body, { wide: true, sub: DB.settings.hoaName + ' · Board' });
+});
+act('mt', (el) => { UI.mt = el.dataset.v; render(); });
+act('approve', (el) => {
+  const u = DB.users.find((x) => x.id === el.dataset.v);
+  if (u.upgradeOf) { const old = user(u.upgradeOf); DB.users = DB.users.filter((x) => x !== u); const newId = 'O-' + (old.address.match(/\d+/) || ['0'])[0] + '-0' + (DB.users.filter((x) => x.lot === old.lot && isOwner(x)).length + 1); old.role = 'owner'; old.id = newId; notify(newId, 'You now have full owner access. Your new HOA ID is ' + newId + '.', '/id'); save(); toast(old.name + ' upgraded to owner'); render(); return; }
+  const num = (u.address.match(/\d+/) || ['0'])[0];
+  const pre = u.role === 'renter' ? 'R' : u.role === 'vendor' ? 'V' : 'O';
+  let n = 1; while (user(pre + '-' + num + '-0' + n)) n++;
+  const newId = pre + '-' + num + '-0' + n;
+  u.id = newId; u.status = 'active';
+  if (u.role === 'renter') { const ll = DB.users.find((x) => x.lot === u.lot && x.role === 'owner'); if (ll) { u.landlord = ll.id; notify(ll.id, u.name + ' was approved as your tenant at Lot ' + u.lot + '.', '/renter'); } }
+  notify(newId, 'Welcome! Your HOA ID is ' + newId + '.', '/id');
+  save(); toast(u.name + ' approved · ' + newId); render();
+});
+act('deny', (el) => { const u = DB.users.find((x) => x.id === el.dataset.v); if (!confirm('Deny access for ' + u.name + '?')) return; DB.users = DB.users.filter((x) => x !== u); save(); toast('Request denied'); render(); });
+
+/* ---------- approval requests (ARC) ---------- */
+view('/b/arc', () => {
+  const sel = UI.arcSel || (DB.arc.find((a) => a.status === 'review') || DB.arc[0] || {}).id;
+  const a = DB.arc.find((x) => x.id === sel);
+  const boardMembers = DB.users.filter((u) => u.board);
+  let detail = '<div class="card empty">Pick a request.</div>';
+  if (a) {
+    const s = a.scheme && SCHEMES.find((x) => x.id === a.scheme);
+    const neighbors = DB.arc.filter((x) => x.scheme && x.id !== a.id && Math.abs(x.lot - a.lot) === 1 && x.status !== 'denied');
+    detail = `<div class="card col">
+      <div class="row between wrap"><div><h2>${esc(a.type)}${a.scheme ? ' · Scheme ' + a.scheme : ''}</h2><p class="small muted">${a.id} · Lot ${a.lot} · ${esc(user(a.by) ? user(a.by).name : '')} · submitted ${new Date(a.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}${a.start ? ' · start ' + fmtShort(a.start) : ''}${a.contractor ? ' · ' + esc(a.contractor) : ''}</p></div>${arcChip(a.status)}</div>
+      ${s ? `<div class="row wrap"><span class="chip c-teal">✓ On approved palette</span>${neighbors.length ? '<span class="chip c-amber">Neighbor uses a scheme too, check match</span>' : '<span class="chip c-gray">No matching neighbor scheme</span>'}</div>
+        <div class="row wrap">${[['Body', s.body, s.bn], ['Trim', s.trim, s.tn], ['Door', s.door, s.dn]].map(([k, c, n]) => `<span class="row small"><span style="width:30px;height:30px;border-radius:8px;background:${c};border:1px solid #DDDAD2"></span>${k} · ${n}</span>`).join('')}</div>` : ''}
+      ${a.notes ? `<p class="small">${esc(a.notes)}</p>` : ''}
+      <div><p class="label">Committee votes</p><div class="row wrap mt4">${boardMembers.map((m) => { const v = a.votes[m.id]; return `<span class="chip ${v === 'approve' ? 'c-teal' : v === 'deny' ? 'c-red' : 'c-gray'}">${esc(shortName(m))} · ${v ? (v === 'approve' ? 'Approve' : 'Deny') : 'Not voted'}</span>`; }).join('')}</div></div>
+      ${a.status === 'review' ? `<div class="row wrap"><button class="btn sm" data-act="arcvote" data-v="approve">My vote: approve</button><button class="btn sm" data-act="arcvote" data-v="deny">My vote: deny</button></div>
+        <label class="f">Conditions or reason (goes in the decision letter)<textarea id="arc-cond" class="input">${esc(a.conditions || '')}</textarea></label>
+        <div class="row wrap"><button class="btn primary" data-act="arcdecide" data-v="approved">Approve</button><button class="btn" data-act="arcdecide" data-v="conditions">Approve with conditions</button><button class="btn" data-act="arcdecide" data-v="info">Ask for more info</button><button class="btn danger" data-act="arcdecide" data-v="denied">Deny with reason</button></div>` : `<p class="small">${esc(a.conditions || a.reason || 'Decision letter saved for the owner.')}</p>`}
+    </div>`;
+  }
+  const body = `<div class="row" style="align-items:flex-start;flex-wrap:wrap;gap:16px">
+    <div class="col" style="flex:1 1 260px;max-width:340px">${DB.arc.map((x) => `<button class="card" style="text-align:left;border:2px solid ${x.id === sel ? '#0F766E' : '#E6E3DC'}" data-act="arcsel" data-v="${x.id}"><div class="row between"><b class="small">${esc(x.type)}</b>${x.scheme ? schemeBar(x.scheme, 40) : ''}</div><p class="tiny muted">Lot ${x.lot} · ${x.id}</p><div class="mt4">${arcChip(x.status)}</div></button>`).join('')}</div>
+    <div style="flex:999 1 420px;min-width:0">${detail}</div></div>`;
+  return shell('Approval requests', body, { wide: true, sub: DB.settings.hoaName + ' · Board' });
+});
+act('arcsel', (el) => { UI.arcSel = el.dataset.v; render(); });
+function arcCurrent() { const first = DB.arc.find((y) => y.status === 'review') || DB.arc[0]; return DB.arc.find((x) => x.id === (UI.arcSel || (first && first.id))); }
+act('arcvote', (el) => { const a = arcCurrent(); a.votes[ME.id] = el.dataset.v; save(); toast('Vote saved'); render(); });
+act('arcdecide', (el) => {
+  const a = arcCurrent(); const txt = val('arc-cond'); const s = el.dataset.v;
+  if ((s === 'conditions' || s === 'denied' || s === 'info') && !txt) { toast('Write the conditions or reason first'); return; }
+  a.status = s; a.decided = Date.now(); if (s === 'denied' || s === 'info') a.reason = txt; else a.conditions = txt;
+  notify(a.by, 'Decision on ' + a.id + ' (' + a.type + '): ' + { approved: 'Approved', conditions: 'Approved with conditions', info: 'More info needed', denied: 'Denied' }[s] + '.', '/arc');
+  save(); toast('Decision sent to the owner'); render();
+});
+
+/* ---------- billing & past due ---------- */
+view('/b/billing', () => {
+  const s = DB.settings; const mode = s.pastDue;
+  const lots = Object.keys(DB.ledger).map(Number).filter((l) => lotBalance(l) > 0).sort((a, b) => oldestUnpaidDays(b) - oldestUnpaidDays(a));
+  const showNames = mode === 'board' || (mode === 'names' && s.pastDueAck);
+  const recentPay = (l) => (DB.ledger[l] || []).some((x) => x.amt < 0 && (Date.now() - new Date(x.d)) < 10 * DAY);
+  const modes = [['board', 'Board only, in executive session', 'Recommended', 'c-teal', 'Names and balances only on board screens, behind closed doors.'], ['lot', 'Open meeting, lot or account number only', 'Standard practice', 'c-indigo', 'Vote on liens or collections in public without naming anyone.'], ['names', 'Open meeting, with owner names', 'Not recommended', 'c-red', 'Locked until your attorney approves it and the board votes.']];
+  const body = `
+    <div class="row" style="align-items:flex-start;flex-wrap:wrap;gap:16px">
+    <div class="col" style="flex:1 1 300px;max-width:440px">
+      <h2>Past-due accounts at meetings</h2>
+      ${modes.map(([k, t, tag, c, d]) => `<button class="card" style="text-align:left;border:2px solid ${mode === k ? '#0F766E' : '#E6E3DC'}" data-act="pdmode" data-v="${k}"><div class="row wrap"><b>${t}</b><span class="chip ${c}">${tag}</span></div><p class="small muted mt4">${d}</p></button>`).join('')}
+      ${mode === 'names' ? `<div class="card bad small col"><span><b>Higher legal risk.</b> A wrong entry can lead to defamation or privacy claims, and members' financial records are confidential under Arizona law.</span><label class="check" style="color:#7F1D1D"><input type="checkbox" ${s.pastDueAck ? 'checked' : ''} data-change="pdack"> Our HOA attorney approved showing names, and the board voted on it.</label></div>` : ''}
+      <div class="card col small" style="gap:6px"><b>Always-on safeguards</b><span>✓ Disputed balances are left off</span><span>✓ Payments from the last 10 days are left off</span><span>✓ Owner gets a notice 10 days before appearing</span><span>✓ Only the board can publish, not the management company</span></div>
+    </div>
+    <div class="col" style="flex:999 1 420px;min-width:0">
+      <h2>Accounts with a balance</h2>
+      <div class="tblwrap"><table class="t"><thead><tr><th scope="col">Account</th><th scope="col">Owner</th><th scope="col">Days late</th><th scope="col">Balance</th><th scope="col">Status</th></tr></thead><tbody>
+      ${lots.map((l) => { const o = lotOwner(l); const disputed = (DB.ledger[l] || []).some((x) => x.disputed); const late = oldestUnpaidDays(l) > s.graceDays; const st = disputed ? ['Disputed · left off', 'c-gray'] : recentPay(l) ? ['Recent payment · left off', 'c-gray'] : late ? ['Listed', 'c-orange'] : ['Not late yet', 'c-gray'];
+        return `<tr><th scope="row">Lot ${l} · #${String(l).padStart(4, '0')}0</th><td>${showNames ? esc(o ? o.name : '—') : '<span class="muted">Hidden</span>'}</td><td>${oldestUnpaidDays(l)}</td><td>${money(lotBalance(l))}</td><td><span class="chip ${st[1]}">${st[0]}</span></td></tr>`; }).join('')}
+      </tbody></table></div>
+      <div class="card small"><p class="label">How a lien motion reads in the minutes</p><p class="mt4">"${lots[0] ? (mode === 'names' && s.pastDueAck && lotOwner(lots[0]) ? 'Motion to record a lien on Lot ' + lots[0] + ', owned by ' + esc(lotOwner(lots[0]).name) + ', for ' + money(lotBalance(lots[0])) + '.' : 'Motion to record a lien on Lot ' + lots[0] + ' (account #' + String(lots[0]).padStart(4, '0') + '0) for ' + money(lotBalance(lots[0])) + '.') : 'No accounts past due.'}"</p></div>
+      <button class="btn" data-act="latenotices">Send late notices (${lots.filter((l) => oldestUnpaidDays(l) > s.graceDays).length})</button>
+    </div></div>`;
+  return shell('Billing & past due', body, { wide: true, sub: DB.settings.hoaName + ' · Board' });
+});
+act('pdmode', (el) => { DB.settings.pastDue = el.dataset.v; if (el.dataset.v !== 'names') DB.settings.pastDueAck = false; save(); render(); });
+act('pdack', (el) => { DB.settings.pastDueAck = el.checked; save(); render(); });
+act('latenotices', () => { const lots = Object.keys(DB.ledger).map(Number).filter((l) => lotBalance(l) > 0 && oldestUnpaidDays(l) > DB.settings.graceDays); lots.forEach((l) => notify('lot' + l, 'Late notice: your HOA account has a past-due balance of ' + money(lotBalance(l)) + '.', '/pay')); save(); toast('Late notices sent to ' + lots.length + ' household' + (lots.length === 1 ? '' : 's')); });
+
+/* ---------- pool chemistry ---------- */
+function fcChart(logs) {
+  const r = DB.settings.pool; const W = 760, H = 240, L = 40, R = 16, T = 12, B = 30; const pw = W - L - R, ph = H - T - B; const ymax = Math.max(8, Math.ceil(Math.max(...logs.map((l) => l.fc)) + 1));
+  const x = (i) => L + pw * i / Math.max(1, logs.length - 1); const y = (v) => T + ph * (1 - v / ymax);
+  let g = `<rect x="${L}" y="${y(r.fcMax)}" width="${pw}" height="${y(r.fcMin) - y(r.fcMax)}" fill="#CCFBF1"/>`;
+  for (let v = 0; v <= ymax; v += 2) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="#E6E3DC"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#5B6461">${v}</text>`;
+  g += `<line x1="${L}" x2="${W - R}" y1="${y(r.fcMax)}" y2="${y(r.fcMax)}" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${W - R - 4}" y="${y(r.fcMax) - 6}" text-anchor="end" font-size="11" fill="#B91C1C">${r.fcMax} max</text>`;
+  g += `<polyline points="${logs.map((l, i) => x(i) + ',' + y(l.fc)).join(' ')}" fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round"/>`;
+  g += logs.map((l, i) => { const bad = l.fc > r.fcMax || l.fc < r.fcMin; return `<circle cx="${x(i)}" cy="${y(l.fc)}" r="${bad ? 5 : 3.5}" fill="${bad ? '#B91C1C' : '#0F766E'}"/>`; }).join('');
+  const step = Math.max(1, Math.floor(logs.length / 5));
+  logs.forEach((l, i) => { if (i % step === 0 || i === logs.length - 1) g += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#5B6461">${new Date(l.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</text>`; });
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Free chlorine by visit, with the allowed range shaded">${g}</svg>`;
+}
+view('/b/pool', () => {
+  const logs = DB.poolLogs; const flagged = logs.filter((l) => poolFlags(l).length).reverse(); const ps = poolStatus();
+  const cuHigh = logs.filter((l) => l.cu > DB.settings.pool.cuMax).length;
+  const fcHigh = logs.filter((l) => l.fc > DB.settings.pool.fcMax).length;
+  const copperDoses = logs.filter((l) => (l.chems || []).some((c) => /copper/i.test(c.what)));
+  const body = `
+    <div class="row wrap"><button class="btn" data-act="poolexport">Export for county inspector</button><button class="btn dark" data-act="poolnotice">Send vendor a notice</button>${!ps.open ? '<span class="chip c-red">Pool currently closed: waiting on retest</span>' : '<span class="chip c-teal">Pool open</span>'}</div>
+    <div class="gridauto"><div class="card"><p class="small muted">Visits logged</p><p class="stat">${logs.length}</p></div><div class="card"><p class="small muted">Chlorine over max</p><p class="stat" style="color:${fcHigh ? '#B91C1C' : 'inherit'}">${fcHigh}</p></div><div class="card"><p class="small muted">Copper alerts</p><p class="stat" style="color:${cuHigh ? '#B91C1C' : 'inherit'}">${cuHigh}</p></div><div class="card"><p class="small muted">Copper algaecide doses</p><p class="stat">${copperDoses.length}</p></div></div>
+    <div class="card col"><div class="row between"><h2>Free chlorine by visit (ppm)</h2><span class="tiny muted">Green band = allowed range</span></div>${logs.length > 1 ? fcChart(logs) : '<p class="empty">Not enough visits yet.</p>'}</div>
+    ${copperDoses.length >= 2 && cuHigh ? `<div class="card warn"><b style="color:#9A3412">Pattern found</b><p class="small mt4" style="color:#7C2D12">Copper algaecide was added on ${copperDoses.length} visits and copper went over ${DB.settings.pool.cuMax} ppm ${cuHigh} time${cuHigh > 1 ? 's' : ''}. Copper above about 0.3 ppm can turn light hair green; low pH can also pull copper from pipes and equipment.</p></div>` : ''}
+    <h2>Flagged visits</h2>
+    ${flagged.length ? `<div class="tblwrap"><table class="t"><thead><tr><th scope="col">Date & time</th><th scope="col">Free chlorine</th><th scope="col">pH</th><th scope="col">Copper</th><th scope="col">Chemicals added</th><th scope="col">Flags</th></tr></thead><tbody>
+      ${flagged.map((l) => { const r = DB.settings.pool; const red = (b) => b ? 'style="color:#B91C1C;font-weight:700"' : ''; return `<tr><th scope="row">${fmtWhen(l.at)}</th><td ${red(l.fc > r.fcMax || l.fc < r.fcMin)}>${l.fc}</td><td ${red(l.ph > r.phMax || l.ph < r.phMin)}>${l.ph}</td><td ${red(l.cu > r.cuMax)}>${l.cu}</td><td>${(l.chems || []).map((c) => esc(c.what + ' ' + c.amt)).join(' · ')}</td><td>${poolFlags(l).join(', ')}</td></tr>`; }).join('')}
+    </tbody></table></div>` : '<div class="card empty">No flagged visits.</div>'}`;
+  return shell('Pool chemistry', body, { wide: true, sub: DB.settings.hoaName + ' · Board' });
+});
+act('poolexport', () => {
+  const rows = [['Date', 'Time', 'Vendor', 'Free chlorine', 'pH', 'Copper', 'Temp', 'Chemicals', 'Flags']].concat(DB.poolLogs.map((l) => [new Date(l.at).toLocaleDateString(), fmtTime(l.at), user(l.vendor) ? user(l.vendor).name : '', l.fc, l.ph, l.cu, l.temp == null ? '' : l.temp, (l.chems || []).map((c) => c.what + ' ' + c.amt).join('; '), poolFlags(l).join('; ')]));
+  const csv = rows.map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'pool-log.csv'; document.body.appendChild(a); a.click(); a.remove(); toast('Pool log downloaded');
+});
+act('poolnotice', () => modal(`<h2>Notice to BlueWave Pools</h2><textarea id="pn" class="input">Several recent visits logged chlorine above ${DB.settings.pool.fcMax} ppm and copper above ${DB.settings.pool.cuMax} ppm after copper algaecide was added. Please stop using copper algaecide and bring readings back into range. Residents have reported skin irritation and green hair.</textarea><button class="btn primary block" data-act="poolnoticego">Send notice</button><button class="btn" data-act="close">Cancel</button>`));
+act('poolnoticego', () => { notify('V-BW-01', 'Notice from the board: ' + val('pn'), '/pool-log'); save(); closeModal(); toast('Notice sent to the vendor'); });
+
+/* ---------- settings ---------- */
+view('/b/settings', () => {
+  const s = DB.settings;
+  const tog = (k, name, note) => `<div class="item"><span><b class="small">${name}</b><br><span class="tiny muted">${note}</span></span><label class="row"><span class="hidden">${name}</span><input type="checkbox" ${s[k] ? 'checked' : ''} data-change="set" data-k="${k}" style="width:22px;height:22px;accent-color:#0F766E"></label></div>`;
+  const num = (k, name, step, sub) => `<label class="f">${name}<input class="input" type="number" step="${step || 1}" value="${sub ? s[sub][k] : s[k]}" data-change="setnum" data-k="${k}" ${sub ? `data-sub="${sub}"` : ''}></label>`;
+  const body = `
+    <div class="row" style="align-items:flex-start;flex-wrap:wrap;gap:16px">
+    <div class="card list" style="flex:1 1 320px"><h2>Features this HOA uses</h2>
+      ${tog('waterBilling', 'Bill water usage', 'Shows water charges and usage on residents\' bills')}
+      ${tog('zoom', 'Zoom meetings', 'Owners join from the app')}
+      ${tog('keyCards', 'Key card access', 'Phone key for pool, gym, courts')}
+      ${tog('courts', 'Court booking', 'Tennis and pickleball reservations')}
+      ${tog('autopay', 'Online dues & autopay', 'Card or bank (ACH)')}
+      ${tog('renterAmenities', 'Renters get amenities', 'When owners pass their amenity rights to tenants')}
+      ${tog('pauseAmenities', 'Pause amenities when past due', 'Check state law first')}</div>
+    <div class="card col" style="flex:1 1 320px"><h2>Meetings</h2>
+      <label class="f">Who can attend open sessions<select class="input" data-change="setsel" data-k="meetingAccess">${[['renters-forum', 'Owners + renters (renters speak in open forum only)'], ['reps', 'Owners + their written representatives'], ['owners', 'Owners on the deed only']].map(([v, l]) => `<option value="${v}" ${s.meetingAccess === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+      <div class="card small" style="background:#F6F5F1"><b>Always on for renters</b><br>✕ Vote in elections · ✕ Run for or sit on the board · ✕ Join executive sessions</div>
+      <div class="grid2">${num('speakMin', 'Minutes per speaker')}${num('respondMin', 'Board response minutes')}</div>
+      <h2 class="mt8">Dues</h2><div class="grid2">${num('graceDays', 'Grace period (days)')}${num('lateFee', 'Late fee ($)')}</div>
+      ${num('guestLimit', 'Guests per household')}</div>
+    <div class="card col" style="flex:1 1 320px"><h2>Pool ranges</h2><p class="tiny muted">Defaults follow Maricopa County rules for semi-public pools: free chlorine 1–5 ppm, pH 7.2–7.8.</p>
+      <div class="grid2">${num('fcMin', 'Chlorine min', 0.1, 'pool')}${num('fcMax', 'Chlorine max', 0.1, 'pool')}${num('phMin', 'pH min', 0.1, 'pool')}${num('phMax', 'pH max', 0.1, 'pool')}</div>${num('cuMax', 'Copper alert above (ppm)', 0.1, 'pool')}</div>
+    </div>
+    <label class="f" style="max-width:420px">HOA name<input class="input" value="${esc(s.hoaName)}" data-change="setsel" data-k="hoaName"></label>`;
+  return shell('Settings', body, { wide: true, sub: DB.settings.hoaName + ' · Board' });
+});
+act('set', (el) => { DB.settings[el.dataset.k] = el.checked; save(); toast('Saved'); render(); });
+act('setnum', (el) => { const v = parseFloat(el.value); if (isNaN(v)) return; if (el.dataset.sub) DB.settings[el.dataset.sub][el.dataset.k] = v; else DB.settings[el.dataset.k] = v; save(); toast('Saved'); });
+act('setsel', (el) => { DB.settings[el.dataset.k] = el.value; save(); toast('Saved'); render(); });
+
+view('/b/more', () => {
+  const links = navFor(ME).side[0][1];
+  const body = `<div class="seg"><button data-act="mode" data-v="resident">Resident view</button><button class="on" data-act="mode" data-v="board">Board view</button></div>
+    <div class="card list">${links.map(([p, l, i]) => `<a class="item" href="#${p}" style="color:inherit"><span class="row">${ico(i, '#0F766E')}${l}</span>${ico('chev', '#9AA19E')}</a>`).join('')}</div>
+    <a class="btn" href="#/display" target="_blank">${ico('tv')} Open room screen (TV / projector)</a>
+    <button class="btn" data-act="logout">${ico('logout')} Sign out</button><button class="btn danger" data-act="reset">Reset demo data</button>
+    <p class="tiny muted center">Porchlight demo · Created by Jason Chaplinski</p>`;
+  return shell('More', body, { sub: DB.settings.hoaName + ' · Board' });
+});
+
+/* ===== Porchlight: meetings, speaker line, room screen, door check-in ===== */
+function mtg() { return DB.meetings[0]; }
+function L() { return DB.live; }
+function blockSec() { return (DB.settings.speakMin + DB.settings.respondMin) * 60; }
+function nowT() { const l = L(); return l && l.paused ? l.pausedAt : Date.now(); }
+function phaseElapsed() { const l = L(); if (!l || !l.cur) return 0; return (nowT() - l.phaseStart) / 1000; }
+function phaseLimit() { const l = L(); return ((l.phase === 'speak' ? DB.settings.speakMin : DB.settings.respondMin) * 60) + (l.extra || 0); }
+function curSpeaker() { const l = L(); return l && l.cur ? l.speakers.find((s) => s.id === l.cur) : null; }
+function queueFor(i) { const l = L(); return l ? l.speakers.filter((s) => s.item === i && s.status === 'queued') : []; }
+function budget(i) {
+  const l = L(); const a = mtg().agenda[i]; const total = a.minutes * 60; const b = blockSec();
+  if (!l) return { total, used: 0, reserved: 0, queued: 0, remaining: total, spots: Math.floor(total / b), block: b };
+  const used = l.speakers.filter((s) => s.item === i && s.status === 'done').reduce((t, s) => t + (s.speakSec || 0) + (s.respondSec || 0), 0);
+  const c = curSpeaker(); let reserved = 0;
+  if (c && c.item === i) { const sofar = (l.phase === 'speak' ? phaseElapsed() : (c.speakSec || 0) + phaseElapsed()); reserved = Math.max(b, sofar + (l.phase === 'speak' ? DB.settings.respondMin * 60 : 0)); }
+  const queued = queueFor(i).length * b;
+  const remaining = total - used - reserved - queued;
+  return { total, used, reserved, queued, remaining, spots: Math.max(0, Math.floor(remaining / b)), block: b };
+}
+function forumIndex() { return mtg().agenda.findIndex((a) => a.forum); }
+function canAttend(u) {
+  if (!u || u.role === 'vendor') return false;
+  if (isOwner(u)) return true;
+  if (DB.settings.meetingAccess === 'owners') return false;
+  if (DB.settings.meetingAccess === 'reps') return !!u.rep;
+  return true;
+}
+
+/* ---------- resident: meetings ---------- */
+view('/meetings', () => {
+  const m = mtg(); const l = L(); const att = canAttend(ME);
+  const body = `
+    ${l ? `<a class="card bad link row between" href="#/speak"><span><b>● Live now: ${esc(m.title)}</b><br><span class="small">Item ${l.item + 1}: ${esc(m.agenda[l.item].title)}</span></span><span class="btn sm">Raise hand</span></a>` : ''}
+    <div class="card col">
+      <div class="row between"><div><p class="label" style="color:#C2410C">Next meeting</p><h2 class="mt4">${esc(m.title)}</h2><p class="small muted">${fmtDate(m.date)} · 6:00 PM · ${esc(m.place)}</p></div><span class="chip ${isOwner(ME) ? 'c-teal' : 'c-indigo'}">${isOwner(ME) ? 'Owner access' : 'Renter'}</span></div>
+      ${att && DB.settings.zoom ? `<a class="btn block" style="background:#2D63E8;border-color:#2D63E8;color:#fff" href="${esc(m.zoom)}" target="_blank" rel="noopener">${ico('video')} Join on Zoom</a><p class="tiny muted center">Your name shows as "Lot ${ME.lot} – ${roleLabel(ME)}". To speak, raise your hand in this app.</p>` : !att ? `<div class="card info small">${DB.settings.meetingAccess === 'reps' ? 'Meetings are open to owners. Your landlord can name you as their representative in writing to attend.' : 'This HOA\'s meetings are open to owners on the deed only.'}</div>` : ''}
+      ${att ? `<div class="grid2"><button class="btn" data-act="addcal">Add to calendar</button><a class="btn" href="#/speak">Ask to speak</a></div>` : ''}
+    </div>
+    <div class="card col"><h3>Agenda</h3><ol style="margin:0;padding-left:20px;line-height:1.8">${m.agenda.map((a) => `<li>${esc(a.title)} <span class="tiny muted">· ${a.minutes} min${a.forum ? ' · anyone may speak' : ''}</span></li>`).join('')}</ol>
+      <div class="row small" style="background:#F1EFEA;border-radius:10px;padding:10px;align-items:flex-start">${ico('shield', '#5B6461')}<span>${esc(m.exec)} Not streamed or recorded.</span></div></div>
+    ${ME.role === 'renter' ? `<div class="card info small">Renters can watch open sessions and speak during open forum. Renters don't vote, sit on the board, or join executive sessions.</div>` : ''}
+    <h3>Past meetings</h3>${DB.past.map((p) => `<div class="card row between"><span><b class="small">${esc(p.title)} · ${fmtShort(p.date)}</b><br><span class="tiny muted">${esc(p.notes)}</span></span>${ico('chev', '#9AA19E')}</div>`).join('')}`;
+  return shell('Meetings', body, { back: '/' });
+});
+act('addcal', () => {
+  const m = mtg(); const d = m.date.replace(/-/g, '');
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT', 'DTSTART:' + d + 'T180000', 'DTEND:' + d + 'T200000', 'SUMMARY:' + DB.settings.hoaName + ' ' + m.title, 'LOCATION:' + m.place, 'DESCRIPTION:Zoom: ' + m.zoom, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'hoa-meeting.ics'; document.body.appendChild(a); a.click(); a.remove();
+});
+
+/* ---------- resident: raise hand ---------- */
+view('/speak', () => {
+  const m = mtg(); const l = L();
+  if (!canAttend(ME)) return shell('Request to speak', '<div class="card info">Your HOA limits meetings to owners' + (DB.settings.meetingAccess === 'reps' ? ' and their written representatives' : '') + '.</div>', { back: '/meetings' });
+  if (!l) return shell('Request to speak', `<div class="card col"><b>The meeting hasn't started yet.</b><p class="small muted">${esc(m.title)} · ${fmtDate(m.date)} at 6:00 PM. Come back here when it's live to raise your hand.</p></div>`, { back: '/meetings' });
+  const mine = l.speakers.find((s) => s.uid === ME.id && (s.status === 'queued' || s.status === 'speaking'));
+  const renter = ME.role === 'renter';
+  const sel = UI.spItem != null ? UI.spItem : (renter ? forumIndex() : l.item);
+  const b = budget(sel);
+  let inner;
+  if (mine) {
+    const q = queueFor(mine.item); const pos = q.findIndex((s) => s.id === mine.id) + 1;
+    inner = mine.status === 'speaking' ? `<div class="card ok"><b>You're speaking now.</b><p class="small mt4">The chair has unmuted you. Time left: <b class="js-timer">${mmss(phaseLimit() - phaseElapsed())}</b></p></div>`
+      : `<div class="card ok col"><b>You're #${pos} in line for item ${mine.item + 1}.</b><p class="small">${mine.moved ? 'Renters speak during open forum, so your hand moved to ' + esc(m.agenda[mine.item].title) + '. ' : ''}You'll have ${DB.settings.speakMin} minutes, then the board has ${DB.settings.respondMin} minutes to respond.</p></div>
+      <button class="btn" data-act="lowerhand" data-v="${mine.id}">Lower my hand</button>`;
+  } else {
+    const full = b.spots < 1;
+    inner = `
+      <div class="col"><p class="label">Which item?</p>${m.agenda.map((a, i) => { const dis = i < l.item; return `<button class="card row" style="text-align:left;border:2px solid ${sel === i ? '#0F766E' : '#E6E3DC'};${dis ? 'opacity:.45' : ''}" data-act="spitem" data-v="${i}" ${dis ? 'disabled' : ''}><b class="small" style="flex:1">${i + 1} · ${esc(a.title)}</b>${renter && !a.forum ? '<span class="chip c-indigo">Owners</span>' : ''}${i === l.item ? '<span class="chip c-orange">Now</span>' : ''}</button>`; }).join('')}</div>
+      ${renter && !m.agenda[sel].forum ? '<div class="card info small">Renters speak during open forum. If you raise your hand here, it moves to open forum.</div>' : ''}
+      ${full ? `<div class="card warn col"><b style="color:#92400E">The speaker line is full for this item</b><p class="small" style="color:#78350F">Each turn takes ${b.block / 60} minutes (${DB.settings.speakMin} to speak, ${DB.settings.respondMin} for the board). Only ${mmss(Math.max(0, b.remaining))} is left, so no new turn fits right now.</p></div>
+        <button class="btn primary block" data-act="notifyspot">Notify me if a spot opens</button>` : `<p class="small"><span class="chip c-teal">${b.spots} spot${b.spots === 1 ? '' : 's'} open</span> <span class="muted">for item ${sel + 1}</span></p>`}
+      <label class="f">What's it about?<input id="sp-topic" class="input" placeholder="e.g. Keep the pool open in May" value="${esc(UI.spTopic || '')}"></label>
+      ${full ? '' : '<button class="btn primary block" data-act="raisehand">Raise hand to speak</button>'}
+      <button class="btn" data-act="writtencomment">Send a written comment instead</button>`;
+  }
+  const body = `<div class="card dark col" style="gap:4px"><span class="chip c-red" style="align-self:flex-start">● LIVE</span><h2 style="color:#fff">${esc(m.title)} · ${fmtShort(m.date)}</h2><p class="small" style="color:#C9CFCC">Now: item ${l.item + 1} · ${esc(m.agenda[l.item].title)}</p></div>
+    <div class="card row">${ico('shield', '#0F766E')}<span class="small">Attached to your request: <b>${ME.id}</b> · verified ${roleLabel(ME).toLowerCase()}</span></div>${inner}`;
+  return shell('Request to speak', body, { back: '/meetings' });
+});
+act('spitem', (el) => { UI.spTopic = val('sp-topic'); UI.spItem = +el.dataset.v; render(); });
+act('raisehand', () => {
+  const l = L(); const topic = val('sp-topic'); let item = UI.spItem != null ? UI.spItem : (ME.role === 'renter' ? forumIndex() : l.item); let moved = false;
+  if (ME.role === 'renter' && !mtg().agenda[item].forum) { item = forumIndex(); moved = true; }
+  if (budget(item).spots < 1) { toast('That item\'s line is full'); render(); return; }
+  l.speakers.push({ id: uid('S'), uid: ME.id, name: shortName(ME), role: ME.role, rep: !!ME.rep, topic, item, status: 'queued', at: Date.now(), moved, where: UI.where || 'Zoom' });
+  save(); UI.spTopic = ''; UI.spItem = null; toast(moved ? 'Hand raised for open forum' : 'Hand raised'); render();
+});
+act('lowerhand', (el) => { const s = L().speakers.find((x) => x.id === el.dataset.v); s.status = 'removed'; save(); render(); });
+act('notifyspot', () => { toast('We\'ll notify you if a spot opens'); });
+act('writtencomment', () => modal(`<h2>Written comment</h2><p class="small muted">Goes to every board member and is noted in the minutes.</p><textarea id="wc" class="input"></textarea><button class="btn primary block" data-act="wcsend">Send</button><button class="btn" data-act="close">Cancel</button>`));
+act('wcsend', () => { const t = val('wc'); if (!t) return; DB.comments.unshift({ at: Date.now(), uid: ME.id, name: shortName(ME), role: ME.role, text: t }); notify('board', 'Written comment from ' + ME.id + ': ' + t, '/b/meeting'); save(); closeModal(); toast('Comment sent to the board'); });
+
+/* ---------- board: meeting console ---------- */
+function timelineBar(i) {
+  const l = L(); const b = budget(i); const span = Math.max(b.total, b.used + b.reserved + b.queued); const pct = (s) => (s / span * 100).toFixed(2) + '%'; let segs = '';
+  if (l) {
+    l.speakers.filter((s) => s.item === i && s.status === 'done').forEach((s) => { const t = (s.speakSec || 0) + (s.respondSec || 0); segs += `<div style="width:${pct(t)};background:#94A3B8"><b>${esc(s.name)}</b><span>${mmss(t)}</span></div>`; });
+    const c = curSpeaker(); if (c && c.item === i) segs += `<div style="width:${pct(b.reserved)};background:#EA580C"><b>${esc(c.name)} · now</b><span>${l.phase === 'speak' ? 'speaking' : 'board responds'}</span></div>`;
+    queueFor(i).forEach((s) => { segs += `<div style="width:${pct(b.block)};background:#0F766E"><b>${esc(s.name)}</b><span>in line</span></div>`; });
+  }
+  for (let k = 0; k < b.spots; k++) segs += `<div style="width:${pct(b.block)};background:#CCFBF1;color:#115E59;outline:2px dashed #0F766E;outline-offset:-4px"><b>Open spot</b><span>${b.block / 60} min</span></div>`;
+  return `<div class="tbar" role="img" aria-label="Time budget for this item">${segs}</div><div class="row between tiny muted"><span>0:00</span><span>${mtg().agenda[i].minutes}:00 · item ends</span></div>`;
+}
+view('/b/meeting', () => {
+  const m = mtg(); const l = L();
+  if (!l) {
+    const body = `<div class="card col"><h2>${esc(m.title)} · ${fmtDate(m.date)}</h2><p class="small muted">${esc(m.place)}</p>
+      <p class="label mt8">Agenda & time per item</p>
+      ${m.agenda.map((a, i) => `<div class="row"><span class="small" style="flex:1"><b>${i + 1}.</b> ${esc(a.title)}${a.forum ? ' <span class="chip c-indigo">Open forum</span>' : ''}</span><input class="input" type="number" min="5" step="1" style="width:90px" value="${a.minutes}" data-change="agmin" data-i="${i}" aria-label="Minutes for ${esc(a.title)}"><span class="tiny muted">min</span></div>`).join('')}
+      <p class="small muted">Each speaking turn reserves ${blockSec() / 60} minutes (${DB.settings.speakMin} to speak + ${DB.settings.respondMin} for the board). Change it in Settings.</p>
+      <button class="btn primary block" data-act="startmtg">Start meeting now (demo)</button></div>
+      <div class="grid2"><a class="btn" href="#/display" target="_blank">${ico('tv')} Room screen</a><a class="btn" href="#/b/checkin">${ico('scan')} Door check-in</a></div>
+      ${DB.comments.length ? '<h2>Written comments</h2>' + DB.comments.map((c) => `<div class="card small"><b>${esc(c.name)} · ${c.uid}</b> <span class="tiny muted">${ago(c.at)}</span><p class="mt4">${esc(c.text)}</p></div>`).join('') : ''}`;
+    return shell('Meetings', body, { wide: true, sub: DB.settings.hoaName + ' · Board' });
+  }
+  const c = curSpeaker(); const b = budget(l.item); const q = queueFor(l.item);
+  const held = l.speakers.filter((s) => s.status === 'queued' && s.moved);
+  const allQ = l.speakers.filter((s) => s.status === 'queued' && s.item !== l.item);
+  const rest = phaseLimit() - phaseElapsed();
+  const body = `
+    <div class="row wrap between"><div class="row wrap"><span class="chip c-red">● LIVE</span><button class="btn sm" data-act="item" data-v="-1" ${l.item === 0 ? 'disabled' : ''}>${ico('back', null, 16)} Prev item</button><b>Item ${l.item + 1} of ${m.agenda.length}: ${esc(m.agenda[l.item].title)}</b><button class="btn sm" data-act="item" data-v="1" ${l.item === m.agenda.length - 1 ? 'disabled' : ''}>Next item ${ico('chev', null, 16)}</button></div>
+      <div class="row wrap"><a class="btn sm" href="#/display" target="_blank">${ico('tv', null, 16)} Room screen</a><button class="btn sm danger" data-act="endmtg">End meeting</button></div></div>
+    <div class="card col"><div class="row between wrap"><h2>Time budget · ${m.agenda[l.item].minutes} min</h2><span class="chip ${b.remaining < 0 ? 'c-red' : b.spots ? 'c-teal' : 'c-amber'}">${b.remaining < 0 ? 'Over by ' + mmss(-b.remaining) + ' · line closed' : b.spots ? b.spots + ' spot' + (b.spots > 1 ? 's' : '') + ' open' : 'Line full · ' + mmss(b.remaining) + ' spare'}</span></div>${timelineBar(l.item)}
+      <p class="small muted">When someone finishes early, the unused time goes back in the pot and opens a new spot once a full ${b.block / 60}-minute turn fits.</p></div>
+    <div class="row" style="align-items:stretch;flex-wrap:wrap;gap:14px">
+      <div class="card dark col" style="flex:1 1 320px">
+        <p class="label" style="color:#5EEAD4">${c ? (l.phase === 'speak' ? 'Speaking now' : 'Board responding') : 'Nobody speaking'}</p>
+        ${c ? `<b class="disp" style="font-size:26px">${esc(c.name)}</b><p class="small" style="color:#E5E7EB">${c.uid} · ${c.role === 'renter' ? 'Verified renter' : 'Verified owner'}${c.rep ? ' (rep)' : ''} · ${esc(c.where)}</p>${c.topic ? `<p class="small">"${esc(c.topic)}"</p>` : ''}
+          <div class="row between" style="align-items:flex-end"><span class="big js-timer" style="font-size:54px;color:${rest < 0 ? '#FCA5A5' : '#fff'}">${mmss(rest)}</span><span class="small" style="color:#B6C2BE">${l.paused ? 'Paused' : 'of ' + mmss(phaseLimit())}</span></div>
+          <div class="grid3"><button class="btn" data-act="pause">${l.paused ? 'Resume' : 'Pause'}</button><button class="btn" data-act="addtime">+30 sec</button>${l.phase === 'speak' ? '<button class="btn primary" data-act="respond">Board responds</button>' : '<button class="btn primary" data-act="finish">Finish turn</button>'}</div>`
+        : `<p class="small" style="color:#C9CFCC">${q.length ? q.length + ' in line for this item.' : 'No hands raised for this item.'}</p><button class="btn primary" data-act="nextspk" ${q.length ? '' : 'disabled'}>Unmute next speaker</button>`}
+      </div>
+      <div class="col" style="flex:1 1 320px">
+        <h3>In line for this item (${q.length})</h3>
+        ${q.length ? q.map((s, k) => `<div class="card row"><b class="disp" style="color:#0F766E;width:20px">${k + 1}</b><div style="flex:1;min-width:0"><div class="row wrap"><b class="small">${esc(s.name)}</b><span class="chip ${s.role === 'renter' ? 'c-indigo' : 'c-teal'}">${s.role === 'renter' ? 'Renter' : s.rep ? 'Owner rep' : 'Owner'}</span><span class="tiny muted">${esc(s.where)}</span></div><p class="tiny muted">${s.uid}${s.topic ? ' · ' + esc(s.topic) : ''}</p></div><div class="col" style="gap:4px"><button class="btn sm" data-act="qup" data-v="${s.id}" ${k === 0 ? 'disabled' : ''}>Move up</button><button class="btn sm" data-act="qrm" data-v="${s.id}">Remove</button></div></div>`).join('') : '<div class="card empty small">Empty</div>'}
+        ${held.length ? `<div class="card warn small"><b>Moved to open forum (${held.length}):</b> ${held.map((s) => esc(s.name) + ' ' + s.uid).join(', ')}. Renters wait for open forum.</div>` : ''}
+        ${allQ.length ? `<p class="tiny muted">${allQ.length} more waiting for later items.</p>` : ''}
+        <button class="btn sm" data-act="demohand">+ Add a demo hand (test)</button>
+      </div></div>
+    ${DB.comments.length ? '<h2>Written comments</h2>' + DB.comments.slice(0, 6).map((cm) => `<div class="card small"><b>${esc(cm.name)} · ${cm.uid}</b> <span class="tiny muted">${ago(cm.at)}</span><p class="mt4">${esc(cm.text)}</p></div>`).join('') : ''}`;
+  return shell('Live meeting', body, { wide: true, sub: DB.settings.hoaName + ' · Chair view' });
+});
+act('agmin', (el) => { const v = parseInt(el.value, 10); if (v > 0) { mtg().agenda[+el.dataset.i].minutes = v; save(); } });
+act('startmtg', () => {
+  DB.live = { item: 0, speakers: [], cur: null, phase: null, phaseStart: 0, paused: false, pausedAt: 0, extra: 0, started: Date.now() };
+  const seedHands = [['O-4733-01', 'Approve 2027 budget', 0, 'Room'], ['O-4815-01', 'Reserve fund question', 0, 'Zoom']];
+  seedHands.forEach(([id, topic, item, where]) => { const u = user(id); DB.live.speakers.push({ id: uid('S'), uid: id, name: shortName(u), role: u.role, topic, item, status: 'queued', at: Date.now(), where }); });
+  DB.users.filter((u) => u.status === 'active' && u.role !== 'vendor' && canAttend(u)).forEach((u) => notify(u.id, 'The board meeting is live. Raise your hand in the app to speak.', '/speak'));
+  save(); toast('Meeting started'); render();
+});
+act('endmtg', () => { if (!confirm('End the meeting for everyone?')) return; DB.live = null; save(); render(); });
+act('item', (el) => { const l = L(); const n = l.item + (+el.dataset.v); if (n < 0 || n >= mtg().agenda.length) return; if (l.cur) { toast('Finish the current turn first'); return; } l.item = n; save(); render(); });
+act('nextspk', () => { const l = L(); const s = queueFor(l.item)[0]; if (!s) return; s.status = 'speaking'; l.cur = s.id; l.phase = 'speak'; l.phaseStart = Date.now(); l.paused = false; l.extra = 0; notify(s.uid, 'You\'re unmuted. You have ' + DB.settings.speakMin + ' minutes.', '/speak'); save(); render(); });
+act('respond', () => { const l = L(); const s = curSpeaker(); s.speakSec = Math.round(phaseElapsed()); l.phase = 'respond'; l.phaseStart = Date.now(); l.paused = false; l.extra = 0; save(); render(); });
+act('finish', () => { const l = L(); const s = curSpeaker(); s.respondSec = Math.round(phaseElapsed()); s.status = 'done'; l.cur = null; l.phase = null; save(); const b = budget(l.item); if (b.spots > 0) toast('Turn done. ' + b.spots + ' spot' + (b.spots > 1 ? 's' : '') + ' open.'); render(); });
+act('pause', () => { const l = L(); if (l.paused) { l.phaseStart += Date.now() - l.pausedAt; l.paused = false; } else { l.paused = true; l.pausedAt = Date.now(); } save(); render(); });
+act('addtime', () => { L().extra = (L().extra || 0) + 30; save(); render(); });
+act('qup', (el) => { const l = L(); const i = l.speakers.findIndex((s) => s.id === el.dataset.v); const q = queueFor(l.item); const k = q.findIndex((s) => s.id === el.dataset.v); if (k > 0) { const j = l.speakers.indexOf(q[k - 1]); const t = l.speakers[i]; l.speakers[i] = l.speakers[j]; l.speakers[j] = t; } save(); render(); });
+act('qrm', (el) => { const s = L().speakers.find((x) => x.id === el.dataset.v); s.status = 'removed'; save(); render(); });
+act('demohand', () => {
+  const l = L(); const pool = ['O-4802-01', 'O-4709-01', 'O-4821-02', 'R-4790-01', 'O-4790-01'].filter((id) => !l.speakers.some((s) => s.uid === id && s.status === 'queued'));
+  if (!pool.length) { toast('All demo residents are already in line'); return; }
+  const u = user(pool[0]); let item = l.item, moved = false;
+  if (u.role === 'renter' && !mtg().agenda[item].forum) { item = forumIndex(); moved = true; }
+  if (budget(item).spots < 1) { toast('Line is full for this item. ' + u.name + ' was turned away.'); return; }
+  l.speakers.push({ id: uid('S'), uid: u.id, name: shortName(u), role: u.role, topic: ['Pool hours in summer', 'Street parking', 'Landscaper response times', 'Streetlight repairs', 'Reserve fund'][Math.floor(Math.random() * 5)], item, status: 'queued', at: Date.now(), moved, where: Math.random() > .5 ? 'Room' : 'Zoom' });
+  save(); toast(u.name + (moved ? ' (renter) moved to open forum' : ' raised a hand')); render();
+});
+
+/* ---------- room screen (TV / projector) ---------- */
+function viewDisplay() {
+  const m = mtg(); const l = L();
+  const head = `<div class="row between wrap" style="gap:2vw"><div class="row" style="gap:1.5vw">${logoMark(56)}<div><p class="disp" style="font-size:clamp(20px,2.6vw,44px);font-weight:700">${esc(DB.settings.hoaName)} · ${esc(m.title)}</p><p style="font-size:clamp(14px,1.5vw,26px);color:#B6C2BE">${l ? 'Now on item ' + (l.item + 1) + ' of ' + m.agenda.length + ' · ' + esc(m.agenda[l.item].title) : fmtDate(m.date) + ' · 6:00 PM'}</p></div></div>${l ? '<span class="chip c-red" style="font-size:clamp(14px,1.4vw,24px);padding:8px 18px">● LIVE</span>' : ''}</div>`;
+  if (!l) return `<div class="display">${head}<div style="flex:1;display:flex;align-items:center;justify-content:center;text-align:center"><div><p class="disp" style="font-size:clamp(28px,4vw,72px);font-weight:700">Meeting starts soon</p><p style="font-size:clamp(16px,1.8vw,30px);color:#B6C2BE;margin-top:2vh">To speak, raise your hand in the Porchlight app. Your app ID is required.</p></div></div></div>`;
+  const c = curSpeaker(); const q = queueFor(l.item).slice(0, 3); const b = budget(l.item); const rest = phaseLimit() - phaseElapsed();
+  const badge = (s) => `<span class="chip ${s.role === 'renter' ? 'c-indigo' : 'c-teal'}" style="font-size:clamp(12px,1.1vw,20px)">${s.role === 'renter' ? 'Renter' : s.rep ? 'Owner rep' : '✓ Owner'}</span>`;
+  return `<div class="display">${head}<div class="dgrid">
+    <div class="now"><div><p style="font-size:clamp(14px,1.4vw,26px);font-weight:700;color:#5EEAD4;letter-spacing:.08em;text-transform:uppercase">${c ? (l.phase === 'speak' ? 'Speaking now' : 'Board responding to') : 'Waiting for next speaker'}</p>
+      ${c ? `<p class="disp" style="font-size:clamp(40px,6vw,110px);font-weight:700;line-height:1;margin-top:2vh">${esc(c.name)}</p><div class="row" style="margin-top:2vh;gap:1vw">${badge(c)}<span class="chip c-dark" style="font-size:clamp(12px,1.1vw,20px);background:#2C3532">${c.where === 'Room' ? 'In the room' : 'On Zoom'}</span></div>${c.topic ? `<p style="font-size:clamp(18px,2.2vw,40px);margin-top:3vh;color:#E5E7EB">"${esc(c.topic)}"</p>` : ''}` : ''}</div>
+      ${c ? `<div><div class="row between" style="align-items:baseline"><span style="font-size:clamp(14px,1.4vw,26px);color:#B6C2BE">${l.paused ? 'Paused' : 'Time left'}</span><span class="disp js-timer" style="font-size:clamp(56px,8vw,140px);font-weight:700;line-height:1;color:${rest < 0 ? '#FCA5A5' : '#fff'}">${mmss(rest)}</span></div>
+        <div style="height:16px;border-radius:8px;background:#2C3532;overflow:hidden;margin-top:1.5vh"><div style="width:${Math.max(0, Math.min(100, rest / phaseLimit() * 100))}%;height:100%;background:#5EEAD4"></div></div></div>` : ''}
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.6vh">
+      <p style="font-size:clamp(14px,1.4vw,26px);font-weight:700;color:#B6C2BE;letter-spacing:.08em;text-transform:uppercase">Up next · ${b.spots ? b.spots + ' spot' + (b.spots > 1 ? 's' : '') + ' open' : 'line full'}</p>
+      ${q.length ? q.map((s, k) => `<div class="q"><span class="disp" style="font-size:clamp(28px,3vw,52px);font-weight:700;color:#5EEAD4">${k + 1}</span><div><p style="font-size:clamp(18px,2vw,36px);font-weight:700">${esc(s.name)} ${badge(s)}</p><p style="font-size:clamp(13px,1.3vw,24px);color:#B6C2BE">${s.topic ? esc(s.topic) + ' · ' : ''}${s.where}</p></div></div>`).join('') : '<p style="font-size:clamp(16px,1.6vw,28px);color:#B6C2BE">No one in line.</p>'}
+      <div style="flex:1"></div>
+      <div style="background:#F6F5F1;color:#1C2321;border-radius:22px;padding:2vh 1.6vw;display:flex;gap:1.4vw;align-items:center">${qrSvg('porchlight-speak', 96)}<p style="font-size:clamp(14px,1.5vw,26px);line-height:1.35"><b>Want to speak?</b> Raise your hand in the Porchlight app: Meetings → Raise hand. Your app ID is required.</p></div>
+    </div></div></div>`;
+}
+setInterval(() => {
+  if (!DB || !DB.live) return;
+  const r = route();
+  if (r.startsWith('/display')) { render(); return; }
+  if (r === '/b/meeting' || r === '/speak') {
+    const rest = phaseLimit() - phaseElapsed();
+    document.querySelectorAll('.js-timer').forEach((el) => { el.textContent = mmss(rest); el.style.color = rest < 0 ? '#FCA5A5' : ''; });
+  }
+}, 1000);
+
+/* ---------- door check-in ---------- */
+view('/b/checkin', () => {
+  const r = UI.ci;
+  let result = '';
+  if (r) {
+    const u = r.id ? user(r.id) : null;
+    if (u && u.status === 'active' && u.role !== 'vendor') {
+      const own = isOwner(u);
+      const rights = own ? [['Attend and speak on agenda items', 1], ['Vote and make requests to the board', 1]] : [['Attend open session', canAttend(u)], ['Speak during open forum only', canAttend(u)], ['No votes or requests (parking, parks, rules)', 0], ['Leaves before executive session', 0]];
+      result = `<div class="card col" style="border:2px solid ${own ? '#0F766E' : '#3730A3'}"><div class="row"><span class="av" style="background:${own ? '#CCFBF1' : '#E0E7FF'};color:${own ? '#115E59' : '#3730A3'};border-radius:23px">${own ? '✓' : 'R'}</span><div><b style="font-size:18px;color:${own ? '#0F766E' : '#3730A3'}">Verified ${own ? 'owner' : 'renter'}</b><p class="small">${esc(u.name)} · ${u.id} · ${esc(u.address)}${!own ? ' · owner on file: ' + esc(user(u.landlord) ? user(u.landlord).name : '—') : ''}</p></div></div>
+        ${rights.map(([t, ok]) => `<p class="small" style="color:${ok ? 'inherit' : '#9A3412'}">${ok ? '✓' : '✕'} ${t}</p>`).join('')}
+        <button class="btn primary" data-act="cidone" data-v="${own ? 'o' : 'r'}">${own ? 'Check in' : 'Check in as renter'}</button></div>`;
+    } else {
+      const lotGuess = r.addr ? DB.users.find((x) => x.address && x.address.toLowerCase().includes(r.addr.toLowerCase()) && x.role === 'owner') : null;
+      result = `<div class="card bad col"><b style="font-size:18px">Not on the roster</b><p class="small">${r.id ? 'ID "' + esc(r.id) + '" not found.' : 'No HOA ID.'}${r.addr ? ' Gave address: ' + esc(r.addr) + '.' : ''}</p>
+        <label class="f" style="color:#7F1D1D">Address they gave<input id="ci-addr" class="input" value="${esc(r.addr || '')}"></label>
+        ${lotGuess ? `<p class="small">Owner on file: <b>${esc(lotGuess.name)}</b>. Send them a request: if the owner approves in the app, this person is let in as their representative.</p><button class="btn danger solid" data-act="ciask" data-v="${lotGuess.id}">Ask the owner to approve</button>` : '<button class="btn danger" data-act="cilookup">Look up owner</button>'}</div>`;
+    }
+  }
+  const c = UI.ciCount || { o: 0, r: 0, w: 0 };
+  const body = `<div class="card dark col" style="align-items:center;padding:24px"><div style="width:110px;height:110px;border:3px solid #5EEAD4;border-radius:16px"></div><p class="small" style="color:#C9CFCC">Scan the resident's HOA ID, or type it</p></div>
+    <div class="row"><input id="ci-id" class="input" placeholder="App ID, e.g. O-4821-01" value="${esc(r && r.id || '')}" style="text-transform:uppercase" aria-label="App ID"><button class="btn primary" data-act="cicheck">Check</button></div>
+    <div class="row wrap tiny"><span class="muted">Try:</span>${['O-4821-01', 'R-4790-01', 'NONE'].map((x) => `<button class="btn sm" data-act="citry" data-v="${x}">${x === 'NONE' ? '"My mom owns it"' : x}</button>`).join('')}</div>
+    ${result}
+    <p class="small muted center">Checked in: ${c.o} owners · ${c.r} renters · ${c.w} waiting</p>`;
+  return shell('Door check-in', body, { sub: mtg().title + ' · ' + fmtShort(mtg().date) });
+});
+act('cicheck', () => { UI.ci = { id: val('ci-id').toUpperCase() }; render(); });
+act('citry', (el) => { UI.ci = el.dataset.v === 'NONE' ? { id: '', addr: '4733 E Agave Way' } : { id: el.dataset.v }; render(); });
+act('cilookup', () => { UI.ci.addr = val('ci-addr'); render(); });
+act('cidone', (el) => { const c = UI.ciCount || (UI.ciCount = { o: 0, r: 0, w: 0 }); c[el.dataset.v]++; UI.ci = null; toast('Checked in'); render(); });
+act('ciask', (el) => { const c = UI.ciCount || (UI.ciCount = { o: 0, r: 0, w: 0 }); c.w++; notify(el.dataset.v, 'Someone at the meeting door says they live at your home. Approve them as your representative?', '/meetings'); save(); UI.ci = null; toast('Request sent to the owner'); render(); });
+
+/* ===== Porchlight: start-up ===== */
+(function boot() {
+  load();
+  const sid = session();
+  if (sid) { ME = user(sid) || null; if (!ME) setSession(null); }
+  try { MODE = localStorage.getItem('porchlight.mode') || 'resident'; } catch (e) {}
+  if (ME && !isBoard(ME)) MODE = 'resident';
+  const display = route().startsWith('/display');
+  let seen = false; try { seen = !!sessionStorage.getItem('porchlight.splash'); } catch (e) {}
+  if (!display && !seen) {
+    const s = document.createElement('div'); s.className = 'splash';
+    s.innerHTML = `${logoMark(72)}<p class="disp" style="font-size:30px;font-weight:700">Porchlight</p><p class="small" style="color:#B6C2BE">Your HOA, all in one place</p><p class="credit">Created by Jason Chaplinski</p>`;
+    document.body.appendChild(s);
+    setTimeout(() => { s.classList.add('hide'); setTimeout(() => s.remove(), 450); }, 1300);
+    try { sessionStorage.setItem('porchlight.splash', '1'); } catch (e) {}
+  }
+  render();
+})();
+
+</script>
+</body>
+</html>
