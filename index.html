@@ -211,6 +211,22 @@ button.amk{cursor:pointer}
 .map .hotl{position:absolute;transform:translate(-50%,-50%);background:#DC2626;color:#fff;font:800 10px Inter,sans-serif;padding:2px 8px;border-radius:999px;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis}
 .map .homek{position:absolute;transform:translate(-50%,-120%);background:#1C2321;color:#fff;font:800 10px Inter,sans-serif;padding:2px 7px;border-radius:999px;border:2px solid #FCD34D;white-space:nowrap}
 
+.map.gdraw{touch-action:pan-y}
+.map .mapin{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+.map .mapin .amk,.map .mapin .pin,.map .mapin .you,.map .mapin .homek,.map .mapin .hotl{scale:calc(1 / var(--z,1))}
+.map .amk{background:none!important;border:0;padding:0;min-width:0;height:auto;box-shadow:none;z-index:3}
+.map .amk .amd{display:flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;border:2px solid #fff;color:#fff;font:800 10px Inter,sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.map .amk.pool{display:flex;align-items:center;gap:4px;height:22px;padding:0 8px 0 5px;border-radius:7px;background:#38BDF8!important;border:2px solid #fff;color:#0C4A6E;font:800 10.5px Inter,sans-serif;box-shadow:0 1px 4px rgba(0,0,0,.3);white-space:nowrap}
+.map .amk.pool .pw{width:12px;height:8px;border-radius:3px;background:repeating-linear-gradient(90deg,#E0F2FE 0 2px,#7DD3FC 2px 4px)}
+.map .amk .amb{position:absolute;top:-8px;right:-9px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#DC2626;color:#fff;border:2px solid #fff;font:800 9.5px/13px Inter,sans-serif;text-align:center}
+.map .amk{position:absolute}
+.map .pin{z-index:2}
+.map .pin.cl{width:30px;height:30px;font-size:13px}
+.map .hotl{transform:translate(var(--tx,-50%),-50%)}
+.map .mzb{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.map .mzb button{width:34px;height:34px;border-radius:10px;border:1px solid #D5DED7;background:#fff;font:700 18px Inter,sans-serif;color:#1C2321;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.map .mzb button:disabled{opacity:.4}
+
 </style>
 </head>
 <body>
@@ -2411,6 +2427,7 @@ const FR = { sx: 0.934783, tx: 32.6087, sy: 1.088097, ty: -45.2388 };
 function frX(x) { return Math.round((x * FR.sx + FR.tx) * 10) / 10; }
 function frY(y) { return Math.round((y * FR.sy + FR.ty) * 10) / 10; }
 AMEN.forEach((a) => { a.x = frX(a.x); a.y = frY(a.y); });
+{ const ne = AMEN.find((a) => a.id === 'CNE'), pb = AMEN.find((a) => a.id === 'QB'); ne.x = pb.x - 95; ne.y = pb.y - 14; const np = AMEN.find((a) => a.id === 'CNP'); np.x += 32; np.y += 8; }
 Object.keys(PARCEL_POLY).forEach((k) => { PARCEL_POLY[k] = PARCEL_POLY[k].map(([x, y]) => [frX(x), frY(y)]); });
 let LOT_PTS = null;
 function lotPts() {
@@ -2479,40 +2496,87 @@ function hotStats() {
     return Object.assign({}, z, { count: cur.length, prev: prev.length, reporters: new Set(cur.map((w) => w.by)).size, outsiders: cur.filter((w) => w.outsider).length, evidence: cur.filter((w) => w.evidence), list: cur, note: (DB.hotNotes || {})[z.id] });
   });
 }
+function clusterPins(pins, d) {
+  const out = [];
+  pins.forEach((p) => { const c = out.find((q) => Math.abs(q.x - p.x) < d && Math.abs(q.y - p.y) * 0.78 < d); if (c) { c.n++; c.x = (c.x * (c.n - 1) + p.x) / c.n; c.y = (c.y * (c.n - 1) + p.y) / c.n; if (p.urgent) c.urgent = true; } else out.push(Object.assign({ n: 1 }, p)); });
+  return out;
+}
+function mzState() { const k = location.hash.split('?')[0] || '#/'; UI.mz = UI.mz && UI.mz.k === k ? UI.mz : { k, z: 1, x: 0, y: 0 }; return UI.mz; }
 function gardensDraw(pins, opts) {
-  const o = Object.assign({ parcels: true, amen: true, labels: false, hot: false, focus: 'all' }, opts);
+  const o = Object.assign({ parcels: true, amen: true, labels: false, hot: false, focus: 'all', badges: {} }, opts);
+  const mz = mzState();
   const dimOver = (keys) => `<svg viewBox="0 0 1000 780" width="100%" height="100%" style="position:absolute;inset:0;pointer-events:none">${keys.map((k) => `<path d="M${PARCEL_POLY[k].map((p) => p.join(',')).join(' L')} Z" fill="#F6F5F1" fill-opacity=".78"/>`).join('')}</svg>`;
-  const amen = o.amen ? AMEN.filter((a) => !o.types || o.types.includes(a.type)).map((a) => { const [c, l] = AMEN_STYLE[a.type]; const lab = a.type === 'ramada' ? a.id.slice(1) : a.type === 'pool' ? a.id.slice(1) : a.type === 'court' && a.id === 'CNW' ? 'Full' : ''; const tag = o.clickable ? 'button' : 'span';
-    return `<${tag} ${o.clickable ? `data-act="amen" data-v="${a.id}"` : ''} class="amk" title="${esc(a.name)}" aria-label="${esc(a.name)}" style="left:${a.x / 10}%;top:${a.y / 7.8}%;background:${c};${o.focus === 'p5' ? 'opacity:.35;' : ''}">${lab || l[0]}</${tag}>`; }).join('') : '';
-  const hot = o.hot ? hotStats().filter((z) => z.count >= 3).map((z) => `<span class="hotz" style="left:${z.r[0] / 10}%;top:${z.r[1] / 7.8}%;width:${z.r[2] / 10}%;height:${z.r[3] / 7.8}%"></span><span class="hotl" style="left:${z.lx / 10}%;top:${z.ly / 7.8}%;${z.id === 'wren' ? 'transform:translate(-100%,-50%)' : ''}" title="Pet waste · ${esc(z.name)}">Pet waste · ${z.count}${z.count > z.prev ? ' ↑' : ''}</span>`).join('') : '';
+  const tag = o.clickable ? 'button' : 'span';
+  const small = (a) => (a.type === 'ramada' || a.type === 'play') && !o.types && mz.z < 1.5 && !o.badges[a.id];
+  const amen = o.amen ? AMEN.filter((a) => (!o.types || o.types.includes(a.type)) && !small(a)).map((a) => {
+    const [c, l] = AMEN_STYLE[a.type]; const b = o.badges[a.id];
+    const attrs = `${o.clickable ? `data-act="amen" data-v="${a.id}"` : ''} title="${esc(a.name)}" aria-label="${esc(a.name)}${b ? ', ' + b + ' open issue' + (b > 1 ? 's' : '') : ''}" style="left:${a.x / 10}%;top:${a.y / 7.8}%;${o.focus === 'p5' ? 'opacity:.35;' : ''}"`;
+    const badge = b ? `<span class="amb">${b}</span>` : '';
+    if (a.type === 'pool') return `<${tag} class="amk pool" ${attrs}><span class="pw"></span>Pool ${a.id.slice(1)}${badge}</${tag}>`;
+    const lab = a.type === 'ramada' ? a.id.slice(1) : a.type === 'court' && a.id === 'CNW' ? 'Full' : l[0];
+    return `<${tag} class="amk" ${attrs} data-c="${c}"><span class="amd" style="background:${c}">${lab}</span>${badge}</${tag}>`;
+  }).join('') : '';
+  const hot = o.hot ? hotStats().filter((z) => z.count >= 3).map((z) => `<span class="hotz" style="left:${z.r[0] / 10}%;top:${z.r[1] / 7.8}%;width:${z.r[2] / 10}%;height:${z.r[3] / 7.8}%"></span><span class="hotl" style="left:${z.lx / 10}%;top:${z.ly / 7.8}%;${z.id === 'wren' ? '--tx:-100%;' : ''}" title="Pet waste · ${esc(z.name)}">Pet waste · ${z.count}${z.count > z.prev ? ' ↑' : ''}</span>`).join('') : '';
   const you = o.you ? toXY(o.you.lat, o.you.lng) : null;
   const vis = (p) => p.x >= 0 && p.x <= 100 && p.y >= 0 && p.y <= 100;
-  return `<div class="map gdraw ${o.pick ? 'pick' : ''}" ${o.pick ? `data-act="${o.pickAct || 'mappick'}" role="button" aria-label="Tap the map to drop a pin"` : (o.clickable ? '' : 'aria-hidden="true"')}>
+  const shown = o.cluster ? clusterPins(pins.filter(vis), 4.2 / mz.z) : pins.filter(vis).map((p) => Object.assign({ n: 1 }, p));
+  const pinHtml = shown.map((p) => p.n > 1 ? `<span class="pin cl" style="left:${p.x}%;top:${p.y}%;background:${p.urgent ? '#B91C1C' : '#EA580C'}" title="${p.n} reports here">${p.n}</span>` : `<span class="pin" style="left:${p.x}%;top:${p.y}%;background:${p.color || '#C2410C'}">${p.label || ''}</span>`).join('');
+  return `<div class="map gdraw ${o.pick ? 'pick' : ''}" ${o.pick || o.clickable ? '' : 'aria-hidden="true"'}>
+   <div class="mapin" style="--z:${mz.z};transform:translate(${mz.x}px,${mz.y}px) scale(${mz.z})" ${o.pick ? `data-act="${o.pickAct || 'mappick'}" role="button" aria-label="Tap the map to drop a pin"` : ''}>
     <svg viewBox="0 0 1000 780" width="100%" height="100%" style="position:absolute;inset:0" aria-hidden="true"><rect width="1000" height="780" fill="#E7E3DA"/>${lotsSvg(o.parcels)}<g transform="matrix(${FR.sx} 0 0 ${FR.sy} ${FR.tx} ${FR.ty})">${GM.courts}${o.labels ? GM.labels : ''}</g></svg>
     ${o.focus === 'master' ? dimOver(['P5']) : o.focus === 'p5' ? dimOver(['P6', 'P4', 'P7', 'P3', 'P2', 'P1', 'G']) : ''}
-    ${hot}${amen}
+    ${hot}
     ${you && vis(you) ? `<span class="you" style="left:${you.x}%;top:${you.y}%"></span>` : ''}
     ${o.home ? `<span class="homek" style="left:${o.home.x / 10}%;top:${o.home.y / 7.8}%">My home</span>` : ''}
-    ${pins.filter(vis).map((p) => `<span class="pin" style="left:${p.x}%;top:${p.y}%;background:${p.color || '#C2410C'}">${p.label || ''}</span>`).join('')}
-    ${o.note ? `<span class="mapnote">${o.note}</span>` : ''}
+    ${pinHtml}${amen}
+   </div>
+   <div class="mzb"><button data-act="mz" data-v="in" aria-label="Zoom in">+</button><button data-act="mz" data-v="out" aria-label="Zoom out" ${mz.z <= 1 ? 'disabled' : ''}>−</button></div>
+   ${o.note ? `<span class="mapnote">${o.note}</span>` : ''}
   </div>`;
 }
+function mzClamp(m, w, h) { m.x = Math.min(0, Math.max(w - w * m.z, m.x)); m.y = Math.min(0, Math.max(h - h * m.z, m.y)); }
+act('mz', (el) => {
+  const m = mzState(); const box = el.closest('.map').getBoundingClientRect(); const z0 = m.z;
+  m.z = el.dataset.v === 'in' ? Math.min(4, m.z * 1.6) : Math.max(1, m.z / 1.6); if (m.z < 1.05) m.z = 1;
+  const cx = box.width / 2, cy = box.height / 2; m.x = cx - (cx - m.x) * m.z / z0; m.y = cy - (cy - m.y) * m.z / z0; mzClamp(m, box.width, box.height); render();
+});
+(function () {
+  let drag = null; const pts = new Map();
+  const apply = (inner) => { const m = UI.mz; inner.style.transform = `translate(${m.x}px,${m.y}px) scale(${m.z})`; inner.style.setProperty('--z', m.z); };
+  document.addEventListener('pointerdown', (e) => {
+    const inner = e.target.closest && e.target.closest('.mapin'); if (!inner || e.target.closest('.mzb')) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const box = inner.parentElement.getBoundingClientRect(); const m = mzState();
+    if (pts.size === 1) drag = { inner, box, sx: e.clientX, sy: e.clientY, ox: m.x, oy: m.y, moved: false };
+    if (pts.size === 2 && drag) { const [a, b] = [...pts.values()]; drag.pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: m.z, ox: m.x, oy: m.y, cx: (a.x + b.x) / 2 - box.left, cy: (a.y + b.y) / 2 - box.top }; drag.moved = true; }
+  });
+  document.addEventListener('pointermove', (e) => {
+    if (!drag || !pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); const m = UI.mz;
+    if (drag.pinch && pts.size >= 2) { const [a, b] = [...pts.values()]; const p = drag.pinch; m.z = Math.min(4, Math.max(1, p.z * Math.hypot(a.x - b.x, a.y - b.y) / p.d)); m.x = p.cx - (p.cx - p.ox) * m.z / p.z; m.y = p.cy - (p.cy - p.oy) * m.z / p.z; }
+    else { const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy; if (Math.abs(dx) + Math.abs(dy) > 6) drag.moved = true; if (!drag.moved || m.z === 1) return; m.x = drag.ox + dx; m.y = drag.oy + dy; }
+    mzClamp(m, drag.box.width, drag.box.height); apply(drag.inner); e.preventDefault();
+  }, { passive: false });
+  const end = (e) => { pts.delete(e.pointerId); if (drag && pts.size === 0) { if (drag.moved) { const stop = (ev) => { ev.stopPropagation(); ev.preventDefault(); }; document.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => document.removeEventListener('click', stop, { capture: true }), 50); if (drag.pinch) render(); } drag = null; } };
+  document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+})();
 
 /* ---------- Community map screen ---------- */
 function walkMin(a) { if (ME.hx == null) return null; const ft = Math.hypot(a.x - ME.hx, a.y - ME.hy) * 2; return Math.max(1, Math.round(ft / 270)); }
 const TYPE_ORDER = [['court', 'Courts'], ['vball', 'Courts'], ['pool', 'Pools'], ['play', 'Playgrounds'], ['park', 'Parks'], ['ramada', 'Ramadas']];
 view('/map', () => {
-  const st = UI.mp || (UI.mp = { parcels: true, amen: true, hot: true, labels: false, focus: 'all', types: null });
+  const st = UI.mp || (UI.mp = { parcels: true, amen: true, hot: false, labels: false, focus: 'all', types: null });
   const types = st.types;
   const chip = (k, l) => `<button class="pill ${st[k] ? 'on' : ''}" style="min-height:34px" data-act="mpt" data-v="${k}">${l}</button>`;
   const tchip = (t, l) => `<button class="pill ${types && types.includes(t) ? 'on' : ''}" style="min-height:34px" data-act="mptype" data-v="${t}">${l}</button>`;
-  const openPins = DB.workOrders.filter((w) => w.public && w.status !== 'done' && w.cat !== 'Pet waste' && w.x != null).map((w) => ({ x: w.x, y: w.y, color: '#EA580C', label: '!' }));
+  const badges = {}; const openPins = [];
+  DB.workOrders.filter((w) => w.public !== false && w.status !== 'done' && w.cat !== 'Pet waste' && w.x != null).forEach((w) => { const a = amenityNear(w.x * 10, w.y * 7.8, 40); if (a) badges[a.id] = (badges[a.id] || 0) + 1; else openPins.push({ x: w.x, y: w.y, color: w.urgent ? '#B91C1C' : '#EA580C', label: '!', urgent: w.urgent }); });
   const groups = {}; TYPE_ORDER.forEach(([t, g]) => AMEN.filter((a) => a.type === t).forEach((a) => (groups[g] = groups[g] || []).push(a)));
   const finder = Object.keys(groups).map((g) => `<p class="label mt8">${g}</p>` + groups[g].map((a) => ({ a, m: walkMin(a) })).sort((p, q) => (p.m || 0) - (q.m || 0)).map(({ a, m }) => `<button class="card link row" style="text-align:left;padding:10px 14px" data-act="amen" data-v="${a.id}"><span style="width:10px;height:10px;border-radius:5px;background:${AMEN_STYLE[a.type][0]};flex:none"></span><span style="flex:1;min-width:0"><b class="small">${esc(a.name)}</b><br><span class="tiny muted">${esc(a.addr || (a.p === 'P5' ? 'In Parcel 5, run by the Master HOA' : 'Run by the Master HOA'))}</span></span>${m ? `<span class="tiny bold" style="color:#0F766E;white-space:nowrap">≈ ${m} min walk</span>` : ''}</button>`).join('')).join('');
   const focusMsg = st.focus === 'master' ? 'Master HOA covers Parcels 1, 2, 3, 4, 6 and 7, plus every park, ramada, pool, playground and court, including the ones inside Parcel 5.' : st.focus === 'p5' ? `The ${esc(DB.settings.condoName)} covers Parcel 5's condo homes, buildings, roofs, condo streets, parking and landscaping. The faded pools, courts and ramadas inside it belong to the Master HOA.` : '';
   const body = `
     <div class="seg"><button class="${st.focus === 'all' ? 'on' : ''}" data-act="mpfocus" data-v="all">Everything</button><button class="${st.focus === 'master' ? 'on' : ''}" data-act="mpfocus" data-v="master">Master HOA</button><button class="${st.focus === 'p5' ? 'on' : ''}" data-act="mpfocus" data-v="p5">Parcel 5 Condo HOA</button></div>
-    ${gardensDraw(st.amen ? openPins : [], { parcels: st.parcels, amen: st.amen, hot: st.hot, labels: st.labels, focus: st.focus, clickable: true, types: types, home: ME.hx != null ? { x: ME.hx, y: ME.hy } : null })}
+    ${gardensDraw(st.amen ? openPins : [], { parcels: st.parcels, amen: st.amen, hot: st.hot, labels: st.labels, focus: st.focus, clickable: true, types: types, badges, cluster: true, home: ME.hx != null ? { x: ME.hx, y: ME.hy } : null })}
+    ${!types && (mzState().z < 1.5) ? '<p class="tiny muted" style="margin:-4px 0 0">Zoom in (+ or pinch) to see ramadas and playgrounds, or pick them below.</p>' : ''}
     ${st.hot ? hotStats().filter((z) => z.count >= 3).map((z) => `<p class="tiny" style="margin:-4px 0 0"><span style="color:#DC2626;font-weight:800">● Pet waste hot spot:</span> ${esc(z.name)}, ${z.count} reports this month${z.count > z.prev ? ' (up)' : ''}${z.note ? ' · HOA: ' + esc(z.note.text) : ''}</p>`).join('') : ''}
     ${focusMsg ? `<div class="card info small">${focusMsg} <a href="#/covers">What each HOA covers</a></div>` : ''}
     <div class="row wrap" style="gap:6px">${chip('parcels', 'Parcels')}${chip('amen', 'Amenities')}${chip('hot', 'Hot spots')}${chip('labels', 'Street names')}</div>
