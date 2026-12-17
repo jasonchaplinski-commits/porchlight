@@ -2509,7 +2509,7 @@ function lotsSvg(tint) {
   const open = LOTS.filter((l) => l[1]).map(([p, op, d]) => `<path d="${d}" fill="#CFE6C6" stroke="#9CC79A" stroke-width=".6"/>`).join('');
   const homes = LOTS.filter((l) => !l[1]).map(([p, op, d]) => `<path d="${d}" fill="${tint ? LOT_FILL[p] : '#EDE4D6'}" stroke="${p === 'P5' ? '#9C8FC4' : '#C2A98A'}" stroke-width=".6"/>`).join('');
   const rd = (k, c) => ROADS[k] ? `<path d="${ROADS[k]}" fill="none" stroke="${c}" stroke-width="${ROAD_W[k]}" stroke-linecap="round" stroke-linejoin="round"/>` : '';
-  const roads = rd('p', '#DCD7CC') + rd('r', '#E7E3DA') + rd('s', '#E7E3DA') + (ROADS.f ? `<path d="${ROADS.f}" fill="none" stroke="#F3EFE6" stroke-width="${Math.max(2, ROAD_W.f)}" stroke-linecap="round" stroke-dasharray="1 0"/>` : '');
+  const roads = rd('p', '#C9C6BF') + rd('r', '#D6D3CD') + rd('s', '#D6D3CD') + (ROADS.f ? `<path d="${ROADS.f}" fill="none" stroke="#F3EFE6" stroke-width="${Math.max(2, ROAD_W.f)}" stroke-linecap="round" stroke-dasharray="1 0"/>` : '');
   return (LOT_SVG[key] = open + roads + homes);
 }
 const HOT_ZONES = [{ id: 'wall', name: 'Garden Circle wall (north)', r: [300, 186, 400, 30], lx: 500, ly: 201 }, { id: 'wren', name: 'Wren Dr edge', r: [925, 215, 40, 525], lx: 905, ly: 470 }];
@@ -2551,7 +2551,7 @@ function gardensDraw(pins, opts) {
   const pinHtml = o.pick ? shown.map(DROP).join('') : shown.map((p) => p.n > 1 ? `<span class="pin cl" style="left:${p.x}%;top:${p.y}%;background:${p.urgent ? '#B91C1C' : '#EA580C'}" title="${p.n} reports here">${p.n}</span>` : `<span class="pin" style="left:${p.x}%;top:${p.y}%;background:${p.color || '#C2410C'}">${p.label || ''}</span>`).join('');
   return `<div class="map gdraw ${o.pick ? 'pick' : ''} ${mz.z > 1 ? 'zoomed' : ''} ${o.pick && pins.length ? 'haspin' : ''} ${UI.mzMoved ? 'moved' : ''}" ${o.pick || o.clickable ? '' : 'aria-hidden="true"'}>
    <div class="mapin" style="--z:${mz.z};--inv:${1 / mz.z};transform:translate(${mz.x}px,${mz.y}px) scale(${mz.z})" ${o.pick ? `data-act="${o.pickAct || 'mappick'}" role="button" aria-label="Tap the map to drop a pin"` : ''}>
-    <svg viewBox="0 0 1000 780" width="100%" height="100%" style="position:absolute;inset:0" aria-hidden="true"><rect width="1000" height="780" fill="#E7E3DA"/>${lotsSvg(o.parcels)}<g transform="matrix(${FR.sx} 0 0 ${FR.sy} ${FR.tx} ${FR.ty})">${o.labels ? GM.labels : ''}</g></svg>
+    <svg viewBox="0 0 1000 780" width="100%" height="100%" style="position:absolute;inset:0" aria-hidden="true"><rect width="1000" height="780" fill="#D6D3CD"/>${lotsSvg(o.parcels)}<g transform="matrix(${FR.sx} 0 0 ${FR.sy} ${FR.tx} ${FR.ty})">${o.labels ? GM.labels : ''}</g></svg>
     ${o.focus === 'master' ? dimOver(['P5']) : o.focus === 'p5' ? dimOver(['P6', 'P4', 'P7', 'P3', 'P2', 'P1', 'G']) : ''}
     ${hot}
     ${you && vis(you) ? `<span class="you" style="left:${you.x}%;top:${you.y}%"></span>` : ''}
