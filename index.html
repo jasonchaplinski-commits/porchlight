@@ -234,6 +234,19 @@ button.amk{cursor:pointer}
 .map .amk.sel{z-index:6;outline:3px solid #FCD34D;outline-offset:2px;border-radius:12px;animation:selp 1.2s ease-in-out infinite}
 @keyframes selp{50%{outline-color:#F59E0B}}
 
+.map .mapin .amk,.map .mapin .pin,.map .mapin .you{scale:none;transform:translate(-50%,-50%) scale(var(--inv,1))}
+.map .mapin .homek{scale:none;transform:translate(-50%,-120%) scale(var(--inv,1))}
+.map .mapin .hotl{scale:none;transform:translate(var(--tx,-50%),-50%) scale(var(--inv,1))}
+.map .dpin{position:absolute;width:30px;height:40px;transform:translate(-50%,-100%) scale(var(--inv,1));transform-origin:50% 100%;z-index:7;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.map .dpin svg{display:block}
+.map .ctr{position:absolute;left:50%;top:50%;width:30px;height:40px;transform:translate(-50%,-100%);z-index:8;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.map .ctrdot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:3px;background:#1C2321;box-shadow:0 0 0 2px #fff;z-index:8;pointer-events:none}
+.map .ctrbtn{position:absolute;left:10px;bottom:10px;z-index:9;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.map.pick .mapin{cursor:crosshair}
+.pickbar{display:flex;align-items:center;gap:10px;margin-top:8px}
+.map.gdraw.zoomed{touch-action:none}
+.map.haspin:not(.moved) .ctr,.map.haspin:not(.moved) .ctrdot,.map.haspin:not(.moved) .ctrbtn{display:none}
+
 </style>
 </head>
 <body>
@@ -823,9 +836,8 @@ function drawGoogle(id, data) {
   }).catch(() => { DB.settings.mapProvider = 'drawn'; save(); render(); });
 }
 act('mappick', (el, e) => {
-  const r = el.getBoundingClientRect();
-  const x = Math.round((e.clientX - r.left) / r.width * 100), y = Math.round((e.clientY - r.top) / r.height * 100);
-  UI.pin = Object.assign({ x, y, gps: false }, toLatLng(x, y));
+  const q = pickXY(el, e); const x = Math.round(q.x * 10) / 10, y = Math.round(q.y * 10) / 10;
+  UI.pin = Object.assign({ x, y, gps: false }, toLatLng(x, y)); zoomTo(el, x, y);
   saveReportDraft(); render();
 });
 
@@ -2482,7 +2494,7 @@ function petWasteFields(d) {
 }
 act('pwev', (el) => { saveReportDraft(); const f = el.files && el.files[0]; if (!f) return; if (/^video/.test(f.type)) { UI.rep.ev.push({ name: f.name, video: true }); render(); } else shrinkImage(f, 640, (u) => { UI.rep.ev.push({ img: u, name: f.name }); render(); }); });
 act('pwuse', (el) => { saveReportDraft(); UI.rep.evUse = el.value; });
-act('tippick', (el, e) => { const r = el.getBoundingClientRect(); UI.tipPin = { x: Math.round((e.clientX - r.left) / r.width * 1000) / 10, y: Math.round((e.clientY - r.top) / r.height * 1000) / 10 }; if (typeof saveTipDraft === 'function' && UI.tip) saveTipDraft(); render(); });
+act('tippick', (el, e) => { const q = pickXY(el, e); UI.tipPin = { x: Math.round(q.x * 10) / 10, y: Math.round(q.y * 10) / 10 }; zoomTo(el, q.x, q.y); if (typeof saveTipDraft === 'function' && UI.tip) saveTipDraft(); render(); });
 
 /* ---------- drawing the Gardens map ---------- */
 let HOUSES_SVG = null;
@@ -2529,9 +2541,10 @@ function gardensDraw(pins, opts) {
   const you = o.you ? toXY(o.you.lat, o.you.lng) : null;
   const vis = (p) => p.x >= 0 && p.x <= 100 && p.y >= 0 && p.y <= 100;
   const shown = o.cluster ? clusterPins(pins.filter(vis), 4.2 / mz.z) : pins.filter(vis).map((p) => Object.assign({ n: 1 }, p));
-  const pinHtml = shown.map((p) => p.n > 1 ? `<span class="pin cl" style="left:${p.x}%;top:${p.y}%;background:${p.urgent ? '#B91C1C' : '#EA580C'}" title="${p.n} reports here">${p.n}</span>` : `<span class="pin" style="left:${p.x}%;top:${p.y}%;background:${p.color || '#C2410C'}">${p.label || ''}</span>`).join('');
-  return `<div class="map gdraw ${o.pick ? 'pick' : ''}" ${o.pick || o.clickable ? '' : 'aria-hidden="true"'}>
-   <div class="mapin" style="--z:${mz.z};transform:translate(${mz.x}px,${mz.y}px) scale(${mz.z})" ${o.pick ? `data-act="${o.pickAct || 'mappick'}" role="button" aria-label="Tap the map to drop a pin"` : ''}>
+  const DROP = (p) => `<span class="dpin" style="left:${p.x}%;top:${p.y}%;--pc:${p.color || '#C2410C'}"><svg viewBox="0 0 30 40" width="30" height="40" aria-hidden="true"><path d="M15 39C15 39 2 23.5 2 14.5a13 13 0 0 1 26 0C28 23.5 15 39 15 39z" fill="var(--pc)" stroke="#fff" stroke-width="2.5"/><circle cx="15" cy="14.5" r="5" fill="#fff"/></svg></span>`;
+  const pinHtml = o.pick ? shown.map(DROP).join('') : shown.map((p) => p.n > 1 ? `<span class="pin cl" style="left:${p.x}%;top:${p.y}%;background:${p.urgent ? '#B91C1C' : '#EA580C'}" title="${p.n} reports here">${p.n}</span>` : `<span class="pin" style="left:${p.x}%;top:${p.y}%;background:${p.color || '#C2410C'}">${p.label || ''}</span>`).join('');
+  return `<div class="map gdraw ${o.pick ? 'pick' : ''} ${mz.z > 1 ? 'zoomed' : ''} ${o.pick && pins.length ? 'haspin' : ''} ${UI.mzMoved ? 'moved' : ''}" ${o.pick || o.clickable ? '' : 'aria-hidden="true"'}>
+   <div class="mapin" style="--z:${mz.z};--inv:${1 / mz.z};transform:translate(${mz.x}px,${mz.y}px) scale(${mz.z})" ${o.pick ? `data-act="${o.pickAct || 'mappick'}" role="button" aria-label="Tap the map to drop a pin"` : ''}>
     <svg viewBox="0 0 1000 780" width="100%" height="100%" style="position:absolute;inset:0" aria-hidden="true"><rect width="1000" height="780" fill="#E7E3DA"/>${lotsSvg(o.parcels)}<g transform="matrix(${FR.sx} 0 0 ${FR.sy} ${FR.tx} ${FR.ty})">${GM.courts}${o.labels ? GM.labels : ''}</g></svg>
     ${o.focus === 'master' ? dimOver(['P5']) : o.focus === 'p5' ? dimOver(['P6', 'P4', 'P7', 'P3', 'P2', 'P1', 'G']) : ''}
     ${hot}
@@ -2539,10 +2552,31 @@ function gardensDraw(pins, opts) {
     ${o.home ? `<span class="homek" style="left:${o.home.x / 10}%;top:${o.home.y / 7.8}%">My home</span>` : ''}
     ${pinHtml}${amen}
    </div>
+   ${o.pick && o.target !== false ? `<span class="ctr" aria-hidden="true"><svg viewBox="0 0 30 40" width="30" height="40"><path d="M15 39C15 39 2 23.5 2 14.5a13 13 0 0 1 26 0C28 23.5 15 39 15 39z" fill="#1C2321" fill-opacity=".85" stroke="#fff" stroke-width="2.5"/><circle cx="15" cy="14.5" r="5" fill="#FCD34D"/></svg></span><span class="ctrdot"></span><button class="btn primary sm ctrbtn" data-act="${o.pickAct || 'mappick'}" data-center="1">Use this spot</button>` : ''}
    <div class="mzb"><button data-act="mz" data-v="in" aria-label="Zoom in">+</button><button data-act="mz" data-v="out" aria-label="Zoom out" ${mz.z <= 1 ? 'disabled' : ''}>−</button></div>
    ${o.note ? `<span class="mapnote">${o.note}</span>` : ''}
-  </div>`;
+  </div>${o.pick ? pickBar(pins, o) : ''}`;
 }
+function pickBar(pins, o) {
+  const p = pins[0]; const clr = o.clearAct || (o.pickAct === 'tippick' ? 'tipclear' : o.pickAct === 'amenplace' ? '' : 'pinclear');
+  let where = '';
+  if (p) { const x = p.x * 10, y = p.y * 7.8; const a = typeof amenityNear === 'function' ? amenityNear(x, y, 45) : null; const par = parcelAt(x, y); where = a ? 'near ' + a.name.split(' · ')[0] : par ? 'in ' + (par === 'G' ? 'Sanders Greenbelt' : parcelLabel(par)) : 'placed'; }
+  return `<div class="pickbar">${p ? `<span class="small" style="flex:1"><b>Pin ${esc(where)}.</b> Slide the map and tap <b>Use this spot</b>, or tap the map, to move it.</span>${clr ? `<button class="btn sm" data-act="${clr}">Clear pin</button>` : ''}` : '<span class="small muted" style="flex:1">Slide the map so the black pin is on the problem, then tap <b>Use this spot</b>. Or tap the map. Zoom in to be exact.</span>'}</div>`;
+}
+/* where a pick lands, in percent of the map (tap or center target) */
+function pickXY(el, e) {
+  UI.mzMoved = false;
+  const inner = el.classList.contains('mapin') ? el : el.closest('.map').querySelector('.mapin'); const r = inner.getBoundingClientRect();
+  let cx = e.clientX, cy = e.clientY;
+  if (el.dataset.center) { const b = el.closest('.map').getBoundingClientRect(); cx = b.left + b.width / 2; cy = b.top + b.height / 2; }
+  return { x: Math.max(0, Math.min(100, (cx - r.left) / r.width * 100)), y: Math.max(0, Math.min(100, (cy - r.top) / r.height * 100)) };
+}
+function zoomTo(el, xp, yp) {
+  const mapEl = el.closest('.map'); if (!mapEl) return; const b = mapEl.getBoundingClientRect(); const m = mzState();
+  if (m.z < 2.6) m.z = 2.6; m.x = b.width / 2 - xp / 100 * b.width * m.z; m.y = b.height / 2 - yp / 100 * b.height * m.z; mzClamp(m, b.width, b.height);
+}
+act('pinclear', () => { UI.pin = null; UI.mzMoved = false; if (typeof saveReportDraft === 'function' && document.getElementById('rep-title')) saveReportDraft(); render(); });
+act('tipclear', () => { UI.tipPin = null; render(); });
 function mzClamp(m, w, h) { m.x = Math.min(0, Math.max(w - w * m.z, m.x)); m.y = Math.min(0, Math.max(h - h * m.z, m.y)); }
 act('mz', (el) => {
   const m = mzState(); const box = el.closest('.map').getBoundingClientRect(); const z0 = m.z;
@@ -2551,7 +2585,7 @@ act('mz', (el) => {
 });
 (function () {
   let drag = null; const pts = new Map();
-  const apply = (inner) => { const m = UI.mz; inner.style.transform = `translate(${m.x}px,${m.y}px) scale(${m.z})`; inner.style.setProperty('--z', m.z); };
+  const apply = (inner) => { const m = UI.mz; inner.style.transform = `translate(${m.x}px,${m.y}px) scale(${m.z})`; inner.style.setProperty('--z', m.z); inner.style.setProperty('--inv', 1 / m.z); };
   document.addEventListener('pointerdown', (e) => {
     const inner = e.target.closest && e.target.closest('.mapin'); if (!inner || e.target.closest('.mzb')) return;
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -2565,7 +2599,7 @@ act('mz', (el) => {
     else { const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy; if (Math.abs(dx) + Math.abs(dy) > 6) drag.moved = true; if (!drag.moved || m.z === 1) return; m.x = drag.ox + dx; m.y = drag.oy + dy; }
     mzClamp(m, drag.box.width, drag.box.height); apply(drag.inner); e.preventDefault();
   }, { passive: false });
-  const end = (e) => { pts.delete(e.pointerId); if (drag && pts.size === 0) { if (drag.moved) { const stop = (ev) => { ev.stopPropagation(); ev.preventDefault(); }; document.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => document.removeEventListener('click', stop, { capture: true }), 50); if (drag.pinch) render(); } drag = null; } };
+  const end = (e) => { pts.delete(e.pointerId); if (drag && pts.size === 0) { if (drag.moved) { UI.mzMoved = true; const m0 = drag.inner.closest('.map'); if (m0) m0.classList.add('moved'); const stop = (ev) => { ev.stopPropagation(); ev.preventDefault(); }; document.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => document.removeEventListener('click', stop, { capture: true }), 50); if (drag.pinch) render(); } drag = null; } };
   document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
 })();
 
@@ -2706,8 +2740,8 @@ act('amsel', (el) => { UI.amSel = el.dataset.v || null; render(); if (UI.amSel) 
 act('amlab', () => { UI.amLabels = !UI.amLabels; render(); });
 function amenSet(id, x, y) { DB.amenPos = DB.amenPos || {}; const ex = (DB.amenExtra || []).find((e) => e.id === id); if (ex) { ex.x = x; ex.y = y; } else DB.amenPos[id] = [x, y]; save(); }
 act('amenplace', (el, e) => {
-  if (!UI.amSel) return; const r = el.getBoundingClientRect();
-  const x = Math.round((e.clientX - r.left) / r.width * 10000) / 10, y = Math.round((e.clientY - r.top) / r.height * 7800) / 10;
+  if (!UI.amSel) return; const q = pickXY(el, e);
+  const x = Math.round(q.x * 100) / 10, y = Math.round(q.y * 78) / 10;
   amenSet(UI.amSel, x, y); toast('Placed. Tap again to fine-tune.'); render();
 });
 act('amengps', () => { const id = UI.amSel; getGps((p) => { const xy = toXY(p.lat, p.lng); if (xy.x < 0 || xy.x > 100 || xy.y < 0 || xy.y > 100) { toast("You're outside The Gardens map. Walk to the spot and try again."); return; } amenSet(id, Math.round(xy.x * 100) / 10, Math.round(xy.y * 78) / 10); toast('Placed at your GPS spot' + (p.acc ? ` (±${Math.round(p.acc * 3.28)} ft)` : '')); render(); }, () => toast("Couldn't get your location. Check location permission.")); });
