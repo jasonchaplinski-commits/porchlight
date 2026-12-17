@@ -400,13 +400,13 @@ function migrate() {
   if (DB.mapLoads === undefined) { DB.mapLoads = 0; ch = true; }
   if (!DB.communities) {
     DB.communities = [
-      { id: 'C1', name: 'Gardens/Gilbert Community Association', city: 'gilbert', homes: 830, area: 'Recker Rd to S Wren Dr, Ray Rd to Loop 202', mgmt: 'Focus HOA Management', mgmtUrl: '', status: 'setup', steps: [true, false, false, false, false], created: isoDay(0), mine: true },
+      { id: 'C1', name: 'Gardens/Gilbert Community Association', city: 'gilbert', homes: 830, area: 'Recker Rd to S Wren Dr, Ray Rd to Loop 202', mgmt: 'Focus HOA Management', mgmtUrl: 'https://focushoa.vmsclientonline.com/', mgmtPhone: '(602) 635-9777', status: 'setup', steps: [true, false, false, false, false], created: isoDay(0), mine: true },
       { id: 'C2', name: 'Mesa Vista HOA', city: 'gilbert', homes: 212, status: 'demo', steps: [true, true, true, true, true], created: isoDay(-30), live: true },
       { id: 'C3', name: 'Scottsdale community (trial)', city: 'scottsdale', homes: 360, status: 'trial', steps: [true, true, true, false, false], created: isoDay(-6) }];
     ch = true;
   }
   const c1 = DB.communities.find((c) => c.id === 'C1');
-  if (c1 && !c1.mgmt) { c1.mgmt = 'Focus HOA Management'; c1.mgmtUrl = c1.mgmtUrl || ''; ch = true; }
+  if (c1 && (!c1.mgmt || !c1.mgmtUrl)) { c1.mgmt = 'Focus HOA Management'; c1.mgmtUrl = 'https://focushoa.vmsclientonline.com/'; c1.mgmtPhone = '(602) 635-9777'; ch = true; }
   if (c1 && c1.name === 'My community') { c1.name = 'Gardens/Gilbert Community Association'; c1.area = 'Recker Rd to S Wren Dr, Ray Rd to Loop 202'; ch = true; }
   if (!DB.users.find((u) => u.id === 'DEV-01')) { DB.users.push({ id: 'DEV-01', name: 'Jason Chaplinski', role: 'developer', status: 'active' }); ch = true; }
   DB.workOrders.forEach((w) => {
@@ -2282,6 +2282,7 @@ view('/dev/c/:id', (id) => {
       <label class="f">Status<select class="input" data-change="devfield" data-c="${c.id}" data-k="status">${['setup', 'trial', 'active', 'paused', 'demo'].map((s) => `<option ${c.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></label></div>
       <label class="f">Management company<input class="input" value="${esc(c.mgmt || '')}" data-change="devfield" data-c="${c.id}" data-k="mgmt" placeholder="e.g. Focus HOA Management"></label>
       <label class="f">Payment portal link<input class="input" value="${esc(c.mgmtUrl || '')}" data-change="devfield" data-c="${c.id}" data-k="mgmtUrl" placeholder="https://… (from a statement or the company)" inputmode="url"></label>
+      <label class="f">Management company phone<input class="input" value="${esc(c.mgmtPhone || '')}" data-change="devfield" data-c="${c.id}" data-k="mgmtPhone" inputmode="tel"></label>
       <p class="tiny muted">Residents' Pay button opens this link. Use the link printed on a dues statement or given by the management company.</p>
       ${c.live ? '<button class="btn primary" data-act="devopen">Open as HOA admin (demo)</button>' : '<p class="tiny muted">Each community gets its own data once Porchlight has a real server. In this demo, Mesa Vista HOA is the community you can open.</p>'}</div></div>`;
   return shell(esc(c.name), body, { wide: true, back: '/dev', sub: 'Porchlight · Developer' });
