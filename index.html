@@ -231,6 +231,9 @@ button.amk{cursor:pointer}
 .map .mzb button{width:34px;height:34px;border-radius:10px;border:1px solid #D5DED7;background:#fff;font:700 18px Inter,sans-serif;color:#1C2321;box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .map .mzb button:disabled{opacity:.4}
 
+.map .amk.sel{z-index:6;outline:3px solid #FCD34D;outline-offset:2px;border-radius:12px;animation:selp 1.2s ease-in-out infinite}
+@keyframes selp{50%{outline-color:#F59E0B}}
+
 </style>
 </head>
 <body>
@@ -611,7 +614,7 @@ function navFor(u) {
   }
   if (isBoard(u) && MODE === 'board') {
     const tabs = [['/b', 'Dashboard', 'chart'], ['/b/orders', 'Orders', 'wrench'], ['/b/meeting', 'Meeting', 'mic'], ['/b/more', 'More', 'more']];
-    const side = [['Board', [['/b', 'Dashboard', 'chart'], ['/b/orders', 'Work orders', 'wrench'], ['/b/members', 'Members & access', 'users'], ['/b/arc', 'Approval requests', 'paint'], ['/b/billing', 'Billing & past due', 'card'], ['/b/pool', 'Pool chemistry', 'wave'], ['/b/hotspots', 'Pet waste hot spots', 'pin'], ['/map', 'Community map', 'pin'], ['/b/meeting', 'Meetings', 'mic'], ['/b/checkin', 'Door check-in', 'scan'], ['/b/settings', 'Settings', 'gear']]]];
+    const side = [['Board', [['/b', 'Dashboard', 'chart'], ['/b/orders', 'Work orders', 'wrench'], ['/b/members', 'Members & access', 'users'], ['/b/arc', 'Approval requests', 'paint'], ['/b/billing', 'Billing & past due', 'card'], ['/b/pool', 'Pool chemistry', 'wave'], ['/b/hotspots', 'Pet waste hot spots', 'pin'], ['/map', 'Community map', 'pin'], ['/b/mapedit', 'Place amenities', 'pin'], ['/b/meeting', 'Meetings', 'mic'], ['/b/checkin', 'Door check-in', 'scan'], ['/b/settings', 'Settings', 'gear']]]];
     return { tabs, side };
   }
   if (u.role === 'renter') {
@@ -720,7 +723,7 @@ function defaultView() {
   return VIEWS['/'];
 }
 function allowed(p) {
-  if (ME.role === 'developer') return p === '/more' || p === '/inbox' || p === '/dev' || p.startsWith('/dev/');
+  if (ME.role === 'developer') return p === '/more' || p === '/inbox' || p === '/dev' || p.startsWith('/dev/') || p === '/b/mapedit';
   if (p.startsWith('/dev')) return false;
   if (p === '/' || p === '/more' || p === '/inbox' || p === '/id') return ME.role !== 'vendor' || p !== '/';
   if (p.startsWith('/b')) return isBoard(ME);
@@ -2370,6 +2373,7 @@ view('/dev/map', () => {
       <div class="grid2"><label class="f">Center latitude<input class="input" type="number" step="0.0001" value="${s.center.lat}" data-change="setcenter" data-k="lat"></label><label class="f">Center longitude<input class="input" type="number" step="0.0001" value="${s.center.lng}" data-change="setcenter" data-k="lng"></label></div>
       <p class="tiny muted">GPS pins outside this area still keep their exact spot, so vendors can always navigate to them.</p>
       ${mapHtml(DB.workOrders.filter((w) => w.public && w.status !== 'done' && w.lat != null).map((w) => ({ lat: w.lat, lng: w.lng, color: '#C2410C' })))}
+      <a class="btn block" href="#/b/mapedit">Place amenities on the map</a>
       <p class="tiny muted">Shapes and pins are stored as GPS points, so the map can switch between Porchlight, Google and OpenStreetMap later.</p></div></div>`;
   return shell('Maps & Google key', body, { wide: true, back: '/dev', sub: 'Porchlight · Developer' });
 });
@@ -2442,7 +2446,7 @@ function lotPts() {
 function lotAt(x, y) { const L = lotPts(); for (let i = L.length - 1; i >= 0; i--) if (!L[i].op && inPoly(x, y, L[i].pts)) return L[i]; for (const l of L) if (l.op && inPoly(x, y, l.pts)) return l; return null; }
 function inPoly(x, y, poly) { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) c = !c; } return c; }
 function parcelAt(x, y) { const l = lotAt(x, y); if (l) return l.p; for (const k of ['G', 'P5', 'P6', 'P4', 'P7', 'P3', 'P2', 'P1']) if (inPoly(x, y, PARCEL_POLY[k])) return k; return null; }
-function amenityNear(x, y, r) { let best = null, bd = r; AMEN.forEach((a) => { const d = Math.hypot(a.x - x, a.y - y); if (d <= bd) { bd = d; best = a; } }); return best; }
+function amenityNear(x, y, r) { if (typeof DB !== 'undefined' && DB) amenApply(); let best = null, bd = r; AMEN.forEach((a) => { const d = Math.hypot(a.x - x, a.y - y); if (d <= bd) { bd = d; best = a; } }); return best; }
 function condoSpot(xy) { const x = xy.x * 10, y = xy.y * 7.8; return parcelAt(x, y) === 'P5' && !amenityNear(x, y, 45); }
 function condoContact() { const t = DB.settings; return `Parcel 5 is managed by <b>${esc(t.condoMgmt)}</b>: <a href="${telHref(t.condoPhone)}">${esc(t.condoPhone)}</a>${t.condoEmail ? ` · <a href="mailto:${esc(t.condoEmail)}">${esc(t.condoEmail)}</a>` : ''}`; }
 function condoBox() {
@@ -2516,9 +2520,10 @@ function gardensDraw(pins, opts) {
     const [c, l] = AMEN_STYLE[a.type]; const b = o.badges[a.id];
     const attrs = `${o.clickable ? `data-act="amen" data-v="${a.id}"` : ''} title="${esc(a.name)}" aria-label="${esc(a.name)}${b ? ', ' + b + ' open issue' + (b > 1 ? 's' : '') : ''}" style="left:${a.x / 10}%;top:${a.y / 7.8}%;${o.focus === 'p5' ? 'opacity:.35;' : ''}"`;
     const badge = b ? `<span class="amb">${b}</span>` : '';
-    if (a.type === 'pool') return `<${tag} class="amk pool" ${attrs}><span class="pw"></span>Pool ${a.id.slice(1)}${badge}</${tag}>`;
+    const sc = o.sel === a.id ? ' sel' : '';
+    if (a.type === 'pool') return `<${tag} class="amk pool${sc}" ${attrs}><span class="pw"></span>Pool ${a.id.slice(1)}${badge}</${tag}>`;
     const lab = a.type === 'ramada' ? a.id.slice(1) : a.type === 'court' && a.id === 'CNW' ? 'Full' : l[0];
-    return `<${tag} class="amk" ${attrs} data-c="${c}"><span class="amd" style="background:${c}">${lab}</span>${badge}</${tag}>`;
+    return `<${tag} class="amk${sc}" ${attrs} data-c="${c}"><span class="amd" style="background:${c}">${lab}</span>${badge}</${tag}>`;
   }).join('') : '';
   const hot = o.hot ? hotStats().filter((z) => z.count >= 3).map((z) => `<span class="hotz" style="left:${z.r[0] / 10}%;top:${z.r[1] / 7.8}%;width:${z.r[2] / 10}%;height:${z.r[3] / 7.8}%"></span><span class="hotl" style="left:${z.lx / 10}%;top:${z.ly / 7.8}%;${z.id === 'wren' ? '--tx:-100%;' : ''}" title="Pet waste · ${esc(z.name)}">Pet waste · ${z.count}${z.count > z.prev ? ' ↑' : ''}</span>`).join('') : '';
   const you = o.you ? toXY(o.you.lat, o.you.lng) : null;
@@ -2568,6 +2573,7 @@ act('mz', (el) => {
 function walkMin(a) { if (ME.hx == null) return null; const ft = Math.hypot(a.x - ME.hx, a.y - ME.hy) * 2; return Math.max(1, Math.round(ft / 270)); }
 const TYPE_ORDER = [['court', 'Courts'], ['vball', 'Courts'], ['pool', 'Pools'], ['play', 'Playgrounds'], ['park', 'Parks'], ['ramada', 'Ramadas']];
 view('/map', () => {
+  amenApply();
   const st = UI.mp || (UI.mp = { parcels: true, amen: true, hot: false, labels: false, focus: 'all', types: null });
   const types = st.types;
   const chip = (k, l) => `<button class="pill ${st[k] ? 'on' : ''}" style="min-height:34px" data-act="mpt" data-v="${k}">${l}</button>`;
@@ -2585,6 +2591,7 @@ view('/map', () => {
     ${focusMsg ? `<div class="card info small">${focusMsg} <a href="#/covers">What each HOA covers</a></div>` : ''}
     <div class="row wrap" style="gap:6px">${chip('parcels', 'Parcels')}${chip('amen', 'Amenities')}${chip('hot', 'Hot spots')}${chip('labels', 'Street names')}</div>
     <div class="row wrap" style="gap:6px">${tchip('court', 'Basketball')}${tchip('vball', 'Volleyball')}${tchip('pool', 'Pools')}${tchip('play', 'Playgrounds')}${tchip('ramada', 'Ramadas')}</div>
+    ${isBoard(ME) || ME.role === 'developer' ? '<a class="btn block" href="#/b/mapedit">Spot in the wrong place? Place amenities</a>' : ''}
     <h2 class="mt8">Things to do in ${esc(hoaShort())}</h2><p class="tiny muted">${ME.hx != null ? 'Walking time from your home, approximate.' : ''} Tap one to see it on the map.</p>
     ${finder}
     <p class="tiny muted center">Lot lines: ${esc(LOT_SRC)}. Amenity spots from the HOA's Park & Ramada Map.</p>`;
@@ -2662,6 +2669,55 @@ act('tipstat', (el) => {
   notify(w.by, 'Update on your private tip: ' + ({ checked: 'the manager checked it in person.', 'closed-notice': 'closed, a notice was sent.', 'closed-none': 'closed, no violation was found.' }[st]), '/issue/' + w.id);
   save(); closeModal(); toast('Tip updated. The neighbor who sent it was notified.'); render();
 });
+
+/* ---------- Place amenities (board / developer) ---------- */
+AMEN.forEach((a) => { a.x0 = a.x; a.y0 = a.y; });
+function amenApply() {
+  const pos = DB.amenPos || {}; const extra = DB.amenExtra || [];
+  for (let i = AMEN.length - 1; i >= 0; i--) if (AMEN[i].custom && !extra.find((e) => e.id === AMEN[i].id)) AMEN.splice(i, 1);
+  extra.forEach((e) => { if (!AMEN.find((a) => a.id === e.id)) AMEN.push(Object.assign({ custom: true }, e)); });
+  AMEN.forEach((a) => { const p = pos[a.id]; if (p) { a.x = p[0]; a.y = p[1]; } else if (!a.custom) { a.x = a.x0; a.y = a.y0; } a.p = parcelAt(a.x, a.y) || a.p; });
+}
+(function () { const f = gardensDraw; gardensDraw = function (pins, opts) { amenApply(); return f(pins, opts); }; })();
+const AMEN_TYPES = [['pool', 'Pool'], ['ramada', 'Ramada'], ['play', 'Playground'], ['court', 'Basketball court'], ['vball', 'Volleyball'], ['park', 'Park']];
+view('/b/mapedit', () => {
+  amenApply();
+  const sel = UI.amSel && AMEN.find((a) => a.id === UI.amSel);
+  const moved = Object.keys(DB.amenPos || {}).length;
+  const list = AMEN_TYPES.map(([t, l]) => { const items = AMEN.filter((a) => a.type === t); return items.length ? `<p class="label mt8">${l}s</p>` + items.map((a) => `<button class="card link row" style="text-align:left;padding:9px 12px;${sel && sel.id === a.id ? 'border:2px solid #0F766E;background:#F0FDFA' : ''}" data-act="amsel" data-v="${a.id}"><span style="width:10px;height:10px;border-radius:5px;background:${AMEN_STYLE[a.type][0]};flex:none"></span><span class="small bold" style="flex:1">${esc(a.name)}</span>${(DB.amenPos || {})[a.id] || a.custom ? '<span class="chip c-teal">Placed</span>' : '<span class="chip c-gray">Estimated</span>'}</button>`).join('') : ''; }).join('');
+  const body = `<div class="row" style="align-items:flex-start;flex-wrap:wrap;gap:16px">
+    <div class="col" style="flex:1 1 420px;gap:10px">
+      <div class="card ${sel ? 'ok' : 'info'} small">${sel ? `<b>Placing: ${esc(sel.name)}.</b> Zoom in, then tap its real spot on the map. Or stand there and use your phone's GPS.` : '<b>Pick an item from the list</b>, then tap where it really is. Lot lines come from county records, so line spots up with the parks and pools you see.'}</div>
+      ${gardensDraw([], { pick: !!sel, pickAct: 'amenplace', clickable: false, types: AMEN_TYPES.map((t) => t[0]), sel: sel && sel.id, badges: {}, parcels: true, labels: !!UI.amLabels, focus: 'all' })}
+      <div class="row wrap" style="gap:8px">${sel ? `<button class="btn primary" data-act="amengps">Use my GPS (I'm standing here)</button><button class="btn" data-act="amenreset1">Reset this one</button>${sel.custom ? '<button class="btn" data-act="amendel">Remove</button>' : ''}<button class="btn" data-act="amsel" data-v="">Done</button>` : ''}
+        <button class="pill ${UI.amLabels ? 'on' : ''}" data-act="amlab">Street names</button></div>
+      <p class="tiny muted">${moved} item${moved === 1 ? '' : 's'} placed by hand. Changes show on the community map and in reports right away.</p>
+    </div>
+    <div class="col" style="flex:1 1 300px;gap:6px">
+      <div class="card col" style="gap:8px"><b>Add a spot the map is missing</b>
+        <div class="row" style="gap:8px"><select id="am-type" class="input" style="flex:0 0 140px">${AMEN_TYPES.map(([t, l]) => `<option value="${t}">${l}</option>`).join('')}</select><input id="am-name" class="input" placeholder="Name, e.g. Ramada 9" style="flex:1"></div>
+        <button class="btn" data-act="amenadd">Add, then tap where it is</button></div>
+      ${list}
+      ${moved ? '<button class="btn mt8" data-act="amenresetall">Reset all to estimated spots</button>' : ''}
+    </div></div>`;
+  return shell('Place amenities', body, { wide: true, back: ME.role === 'developer' ? '/dev/map' : '/b', sub: hoaShort() + ' · Map setup' });
+});
+act('amsel', (el) => { UI.amSel = el.dataset.v || null; render(); if (UI.amSel) { const m = document.querySelector('.map'); if (m) m.scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
+act('amlab', () => { UI.amLabels = !UI.amLabels; render(); });
+function amenSet(id, x, y) { DB.amenPos = DB.amenPos || {}; const ex = (DB.amenExtra || []).find((e) => e.id === id); if (ex) { ex.x = x; ex.y = y; } else DB.amenPos[id] = [x, y]; save(); }
+act('amenplace', (el, e) => {
+  if (!UI.amSel) return; const r = el.getBoundingClientRect();
+  const x = Math.round((e.clientX - r.left) / r.width * 10000) / 10, y = Math.round((e.clientY - r.top) / r.height * 7800) / 10;
+  amenSet(UI.amSel, x, y); toast('Placed. Tap again to fine-tune.'); render();
+});
+act('amengps', () => { const id = UI.amSel; getGps((p) => { const xy = toXY(p.lat, p.lng); if (xy.x < 0 || xy.x > 100 || xy.y < 0 || xy.y > 100) { toast("You're outside The Gardens map. Walk to the spot and try again."); return; } amenSet(id, Math.round(xy.x * 100) / 10, Math.round(xy.y * 78) / 10); toast('Placed at your GPS spot' + (p.acc ? ` (±${Math.round(p.acc * 3.28)} ft)` : '')); render(); }, () => toast("Couldn't get your location. Check location permission.")); });
+act('amenreset1', () => { if (DB.amenPos) delete DB.amenPos[UI.amSel]; save(); toast('Back to the estimated spot'); render(); });
+act('amenresetall', () => { DB.amenPos = {}; save(); toast('All spots reset'); render(); });
+act('amenadd', () => {
+  const t = val('am-type'), n = val('am-name').trim(); if (!n) { toast('Give it a name first'); return; }
+  const id = 'X' + Date.now().toString(36); DB.amenExtra = DB.amenExtra || []; DB.amenExtra.push({ id, type: t, name: n, x: 500, y: 390, p: 'P6' }); save(); UI.amSel = id; toast('Added. Now tap where it is.'); render(); const m = document.querySelector('.map'); if (m) m.scrollIntoView({ block: 'center', behavior: 'smooth' });
+});
+act('amendel', () => { DB.amenExtra = (DB.amenExtra || []).filter((e) => e.id !== UI.amSel); UI.amSel = null; save(); render(); });
 
 /* ===== Porchlight: English / Español =====
    Resident and renter screens switch to Spanish. HOA rules, CC&Rs and
