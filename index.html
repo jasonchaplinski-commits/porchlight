@@ -204,6 +204,12 @@ table.t tbody th{font-weight:600}
 .ba img{width:100%;height:100%;object-fit:cover}
 .ba span{position:absolute;left:8px;bottom:8px;background:rgba(28,35,33,.85);color:#fff;font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px}
 .offline{background:#1C2321;color:#fff;border-radius:14px;padding:12px 14px;font-size:14px}
+.map.gdraw{height:auto;aspect-ratio:1000/780;background:#E7EBE3}
+.map .amk{position:absolute;transform:translate(-50%,-50%);min-width:20px;height:20px;padding:0 5px;border-radius:10px;border:2px solid #fff;color:#fff;font:800 10px Inter,sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.3);white-space:nowrap}
+button.amk{cursor:pointer}
+.map .hotz{position:absolute;border-radius:12px;background:rgba(220,38,38,.38);box-shadow:0 0 14px 6px rgba(220,38,38,.28)}
+.map .hotl{position:absolute;transform:translate(-50%,-50%);background:#DC2626;color:#fff;font:800 10px Inter,sans-serif;padding:2px 8px;border-radius:999px;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis}
+.map .homek{position:absolute;transform:translate(-50%,-120%);background:#1C2321;color:#fff;font:800 10px Inter,sans-serif;padding:2px 7px;border-radius:999px;border:2px solid #FCD34D;white-space:nowrap}
 
 </style>
 </head>
@@ -284,21 +290,22 @@ const SCHEMES = [
 
 function seed() {
   const users = [
-    { id: 'O-4701-01', name: 'Dana Brooks', role: 'owner', board: 'President', lot: 101, address: '4701 E Saguaro Ridge Dr', phone: '(480) 555-0110', status: 'active' },
-    { id: 'O-4709-01', name: 'Marcus Hill', role: 'owner', board: 'Treasurer', lot: 105, address: '4709 E Saguaro Ridge Dr', phone: '(480) 555-0111', status: 'active' },
-    { id: 'O-4821-01', name: 'Sam Parker', role: 'owner', lot: 142, address: '4821 E Saguaro Ridge Dr', phone: '(480) 555-0142', status: 'active' },
-    { id: 'O-4821-02', name: 'Jordan Parker', role: 'coowner', lot: 142, address: '4821 E Saguaro Ridge Dr', phone: '(480) 555-0143', status: 'active' },
-    { id: 'O-4802-01', name: 'Linda Moreno', role: 'owner', lot: 138, address: '4802 E Palo Verde Ct', phone: '(480) 555-0138', status: 'active' },
-    { id: 'O-4733-01', name: 'Tom Reed', role: 'owner', lot: 118, address: '4733 E Agave Way', phone: '(480) 555-0118', status: 'active' },
-    { id: 'O-4790-01', name: 'Grace Lin', role: 'owner', lot: 133, address: '4790 E Ocotillo Ln', phone: '(602) 555-0133', status: 'active', offsite: true },
-    { id: 'R-4790-01', name: 'Chris Diaz', role: 'renter', lot: 133, address: '4790 E Ocotillo Ln', phone: '(480) 555-0187', status: 'active', landlord: 'O-4790-01', rulesAck: isoDay(-20) },
-    { id: 'O-4815-01', name: 'Maria Gomez', role: 'owner', lot: 140, address: '4815 E Saguaro Ridge Dr', phone: '(480) 555-0140', status: 'active' },
+    { id: 'O-4701-01', name: 'Dana Brooks', role: 'owner', board: 'President', lot: 101, address: 'E Constitution Dr (sample home)', parcel: 'P2', hx: 720, hy: 640, phone: '(480) 555-0110', status: 'active' },
+    { id: 'O-4709-01', name: 'Marcus Hill', role: 'owner', board: 'Treasurer', lot: 105, address: 'E Jacana Ln (sample home)', parcel: 'P3', hx: 800, hy: 560, phone: '(480) 555-0111', status: 'active' },
+    { id: 'O-4821-01', name: 'Sam Parker', role: 'owner', lot: 142, address: 'E Windsor Dr (sample home)', parcel: 'P6', hx: 470, hy: 262, phone: '(480) 555-0142', status: 'active' },
+    { id: 'O-4821-02', name: 'Jordan Parker', role: 'coowner', lot: 142, address: 'E Windsor Dr (sample home)', parcel: 'P6', hx: 470, hy: 262, phone: '(480) 555-0143', status: 'active' },
+    { id: 'O-4802-01', name: 'Linda Moreno', role: 'owner', lot: 138, address: 'E Gail Dr (sample home)', parcel: 'P4', hx: 380, hy: 462, phone: '(480) 555-0138', status: 'active' },
+    { id: 'O-4733-01', name: 'Tom Reed', role: 'owner', lot: 118, address: 'E Betsy Ct (sample home)', parcel: 'P1', hx: 140, hy: 522, phone: '(480) 555-0118', status: 'active' },
+    { id: 'O-4790-01', name: 'Grace Lin', role: 'owner', lot: 133, address: 'E Windsor Ct (sample home)', parcel: 'P7', hx: 830, hy: 292, phone: '(602) 555-0133', status: 'active', offsite: true },
+    { id: 'R-4790-01', name: 'Chris Diaz', role: 'renter', lot: 133, address: 'E Windsor Ct (sample home)', parcel: 'P7', hx: 830, hy: 292, phone: '(480) 555-0187', status: 'active', landlord: 'O-4790-01', rulesAck: isoDay(-20) },
+    { id: 'O-4815-01', name: 'Maria Gomez', role: 'owner', lot: 140, address: 'E Baylor Ln (sample home)', parcel: 'P6', hx: 360, hy: 322, phone: '(480) 555-0140', status: 'active' },
+    { id: 'O-5012-01', name: 'Rosa Vega', role: 'owner', lot: 512, address: 'E Jasper Dr, condo (sample home)', parcel: 'P5', hx: 560, hy: 128, phone: '(480) 555-0512', status: 'active', condo: true },
     { id: 'V-GL-01', name: 'GreenLine Landscape', role: 'vendor', service: 'Landscaping & irrigation', contact: 'Ray Ortiz', status: 'active', insuranceExp: isoDay(240) },
     { id: 'V-BW-01', name: 'BlueWave Pools', role: 'vendor', service: 'Pool cleaning & chemicals', contact: 'Kim Tran', status: 'active', insuranceExp: isoDay(120) },
     { id: 'V-DF-01', name: 'Desert Fix Maintenance', role: 'vendor', service: 'Repairs, lighting, gates', contact: 'Al Brooks', status: 'active', insuranceExp: isoDay(30) },
-    { id: 'P-1', name: 'Kevin Price', role: 'owner', lot: 120, address: '4741 E Agave Way', phone: '(480) 555-0120', status: 'pending', proof: 'Deed.pdf', rosterMatch: true, requested: isoDay(-1) },
-    { id: 'P-2', name: 'Alex Kim', role: 'renter', lot: 127, address: '4708 E Ocotillo Ln', phone: '(480) 555-0127', status: 'pending', proof: 'Lease page 1.jpg', rosterMatch: null, requested: isoDay(-2) },
-    { id: 'P-3', name: 'Pat Nolan', role: 'coowner', lot: 138, address: '4802 E Palo Verde Ct', phone: '(480) 555-0139', status: 'pending', proof: 'Tax bill.pdf', rosterMatch: false, requested: isoDay(-3) }
+    { id: 'P-1', name: 'Kevin Price', role: 'owner', lot: 120, address: 'E Orchid Ln (sample home)', parcel: 'P4', phone: '(480) 555-0120', status: 'pending', proof: 'Deed.pdf', rosterMatch: true, requested: isoDay(-1) },
+    { id: 'P-2', name: 'Alex Kim', role: 'renter', lot: 127, address: 'E Gail Ct (sample home)', parcel: 'P1', phone: '(480) 555-0127', status: 'pending', proof: 'Lease page 1.jpg', rosterMatch: null, requested: isoDay(-2) },
+    { id: 'P-3', name: 'Pat Nolan', role: 'coowner', lot: 138, address: 'E Gail Dr (sample home)', parcel: 'P4', phone: '(480) 555-0139', status: 'pending', proof: 'Tax bill.pdf', rosterMatch: false, requested: isoDay(-3) }
   ];
   const lots = [101, 105, 118, 120, 127, 133, 138, 140, 142, 150, 157, 203].map((n) => ({ lot: n }));
   const ledger = {
@@ -319,12 +326,18 @@ function seed() {
     return { id: 'PL' + i, at: ts(-daysAgo * 1440 + 490), vendor: 'V-BW-01', fc: v, ph, cu, temp: 72, chems, note: '' };
   });
   const workOrders = [
-    { id: 'WO-2231', title: 'Broken sprinkler by mailboxes', cat: 'Landscaping', where: 'Ocotillo Ln & Saguaro Ridge', x: 58, y: 48, desc: 'Head is snapped off, water runs onto the sidewalk every morning around 5.', urgent: true, by: 'O-4733-01', to: 'V-GL-01', status: 'assigned', at: ts(-2 * 1440), log: [] },
-    { id: 'WO-2229', title: 'Dead shrubs at front entry', cat: 'Landscaping', where: 'Front entry beds', x: 22, y: 22, desc: 'Board walk-through: 6 shrubs to replace.', urgent: false, by: 'O-4701-01', to: 'V-GL-01', status: 'progress', at: ts(-6 * 1440), log: [] },
-    { id: 'WO-2233', title: 'Pool gate latch not closing', cat: 'Pool', where: 'Pool entrance', x: 70, y: 20, desc: "Gate latch won't close all the way, kids can get in after hours.", urgent: true, by: 'O-4821-01', to: null, status: 'new', at: ts(-180), log: [] },
-    { id: 'WO-2230', title: 'Streetlight out on Ocotillo Ln', cat: 'Lighting', where: 'Ocotillo Ln near lot 131', x: 88, y: 60, desc: 'Light has been out for a week.', urgent: false, by: 'R-4790-01', to: 'V-DF-01', status: 'assigned', at: ts(-4 * 1440), log: [] },
-    { id: 'WO-2220', title: 'Pool filter pressure high', cat: 'Pool', where: 'Pool equipment room', x: 74, y: 26, desc: '', urgent: false, by: 'V-BW-01', to: 'V-BW-01', status: 'done', at: ts(-12 * 1440), done: ts(-11 * 1440), log: [{ at: ts(-11 * 1440), text: 'Cleaned cartridges, pressure normal.' }] }
+    { id: 'WO-2231', title: 'Broken sprinkler by Ramada 4', cat: 'Irrigation leak', where: 'Ramada 4 · NE Park', x: 69.2, y: 32.6, desc: 'Head is snapped off, water runs onto the path every morning around 5.', urgent: true, by: 'O-4733-01', to: 'V-GL-01', status: 'assigned', at: ts(-2 * 1440), log: [] },
+    { id: 'WO-2229', title: 'Dead shrubs along Garden Circle', cat: 'Landscaping', where: 'Garden Circle south, by the greenbelt', x: 56, y: 76.4, desc: 'Board walk-through: 6 shrubs to replace.', urgent: false, by: 'O-4701-01', to: 'V-GL-01', status: 'progress', at: ts(-6 * 1440), log: [] },
+    { id: 'WO-2233', title: 'Pool B gate latch not closing', cat: 'Pool / gate', where: 'Pool B · E Sheffield Ave', x: 78.6, y: 24.6, desc: "Gate latch won't close all the way, kids can get in after hours.", urgent: true, by: 'O-4821-01', to: null, status: 'new', at: ts(-180), log: [] },
+    { id: 'WO-2230', title: 'Path light out at Sanders Greenbelt', cat: 'Lighting', where: 'Sanders Greenbelt', x: 45.8, y: 88, desc: 'Light has been out for a week.', urgent: false, by: 'R-4790-01', to: 'V-DF-01', status: 'assigned', at: ts(-4 * 1440), log: [] },
+    { id: 'WO-2220', title: 'Pool B filter pressure high', cat: 'Pool / gate', where: 'Pool B equipment room', x: 79.4, y: 23.2, desc: '', urgent: false, by: 'V-BW-01', to: 'V-BW-01', status: 'done', at: ts(-12 * 1440), done: ts(-11 * 1440), log: [{ at: ts(-11 * 1440), text: 'Cleaned cartridges, pressure normal.' }] },
+    { id: 'WO-2215', title: 'Basketball hoop left out at a home', cat: 'Private tip', where: 'E Baylor Ln (sample home)', x: 40, y: 41.5, desc: 'Portable hoop at the curb for weeks.', urgent: false, by: 'O-4815-01', to: null, status: 'new', at: ts(-3 * 1440), log: [], public: false, tipStatus: 'checked', seen: ts(-2 * 1440) },
+    { id: 'WO-2210', title: 'Basketball hoop left out at a home', cat: 'Private tip', where: 'E Baylor Ln (sample home)', x: 40, y: 41.5, desc: '', urgent: false, by: 'O-4802-01', to: null, status: 'done', at: ts(-70 * 1440), done: ts(-60 * 1440), log: [], public: false, tipStatus: 'closed-notice', seen: ts(-69 * 1440) }
   ];
+  /* pet waste reports: Garden Circle wall (north) and Wren Dr edge */
+  const pw = [[46,26,2,'O-4821-01'],[52,25.5,4,'O-4815-01'],[58,26.2,6,'O-4733-01'],[44,25.8,9,'O-4821-02'],[61,26,12,'O-4802-01'],[49,26.4,15,'O-4815-01'],[55,25.6,19,'O-4821-01'],[64,26,23,'O-4701-01'],[50,25.9,27,'O-4709-01'],
+    [94.6,40,1,'O-4790-01',1],[94.8,52,3,'R-4790-01',1],[94.5,61,5,'O-4709-01',1],[94.7,47,8,'O-4790-01',1],[94.6,70,10,'O-4701-01',1],[94.8,56,13,'R-4790-01',1],[94.5,44,16,'O-4709-01',1],[94.7,66,20,'O-4790-01',1]];
+  pw.forEach(([x, y, d, by, out], i) => workOrders.push({ id: 'PW-' + (100 + i), title: 'Pet waste not picked up', cat: 'Pet waste', where: out ? 'Wren Dr edge' : 'Garden Circle wall (north)', x, y, desc: '', urgent: false, by, to: null, status: d > 2 ? 'done' : 'new', at: ts(-d * 1440 - 420), done: d > 2 ? ts(-d * 1440 + 600) : undefined, log: [], outsider: !!out, anon: true }));
   const arc = [
     { id: 'ARC-0412', lot: 142, by: 'O-4821-01', type: 'Exterior paint', scheme: 'B', contractor: 'Sun Valley Painting', start: isoDay(47), status: 'review', at: ts(-1440), votes: { 'O-4701-01': 'approve', 'O-4709-01': 'approve' }, notes: '' },
     { id: 'ARC-0415', lot: 133, by: 'O-4790-01', type: 'Solar', scheme: null, contractor: 'BrightRoof Solar', start: isoDay(60), status: 'review', at: ts(-2 * 1440), votes: {}, notes: '12 panels on the back roof.' },
@@ -355,9 +368,9 @@ function seed() {
     { day: 8, what: 'Landscaping', who: 'V-GL-01', time: '7 AM–12 PM', kind: 'land' }
   ];
   return {
-    v: 1,
+    v: 2,
     settings: {
-      hoaName: 'Mesa Vista HOA', waterBilling: true, zoom: true, keyCards: true, courts: true, autopay: true,
+      hoaName: 'Gardens/Gilbert Community Association', hoaShort: 'The Gardens', condoName: 'Gardens Parcel 5 Condominium Association', masterRulesP5: false, waterBilling: true, zoom: true, keyCards: true, courts: true, autopay: true,
       renterAmenities: false, meetingAccess: 'renters-forum', pastDue: 'board', pastDueAck: false,
       graceDays: 30, lateFee: 15, pauseAmenities: false,
       pool: { fcMin: 1, fcMax: 5, phMin: 7.2, phMax: 7.8, cuMax: 0.3 },
@@ -381,15 +394,15 @@ function seed() {
 let DB;
 function load() {
   try { DB = JSON.parse(localStorage.getItem(KEY)); } catch (e) { DB = null; }
-  if (!DB || DB.v !== 1) { DB = seed(); save(); }
+  if (!DB || DB.v !== 2) { DB = seed(); save(); }
   if (migrate()) save();
 }
 /* Adds newer fields to demo data saved by older versions of the app. */
 function migrate() {
   let ch = false; const s = DB.settings;
-  const defs = { zone: 'B', city: 'gilbert', streets: 'public', streetVote: false, emergency: '(480) 555-0199', trashDow: 2, recycleDow: 2,
-    payMode: 'portal', mgmtName: 'Desert Peak Management (sample)', mgmtUrl: '', mapProvider: 'drawn', googleKey: '',
-    center: { lat: 33.3021, lng: -111.7389 }, spanLat: 0.006, spanLng: 0.008 };
+  const defs = { zone: 'B', city: 'gilbert', streets: 'public', streetVote: false, emergency: '(602) 635-9777', trashDow: 2, recycleDow: 2,
+    payMode: 'portal', mgmtName: 'Focus HOA Management', mgmtUrl: 'https://focushoa.vmsclientonline.com/', mgmtPhone: '(602) 635-9777', mapProvider: 'drawn', googleKey: '',
+    center: { lat: 33.32421, lng: -111.69864 }, spanLat: 0.004267, spanLng: 0.00654 };
   for (const k in defs) if (s[k] === undefined) { s[k] = defs[k]; ch = true; }
   if (!DB.landscape) {
     DB.landscape = [{ id: 'L1', area: 'Front entry, park & common areas', dow: 3, every: 1, time: '7 AM–12 PM', note: 'Leaf blowers in use.' },
@@ -400,8 +413,8 @@ function migrate() {
   if (DB.mapLoads === undefined) { DB.mapLoads = 0; ch = true; }
   if (!DB.communities) {
     DB.communities = [
-      { id: 'C1', name: 'Gardens/Gilbert Community Association', city: 'gilbert', homes: 830, area: 'Recker Rd to S Wren Dr, Ray Rd to Loop 202', mgmt: 'Focus HOA Management', mgmtUrl: 'https://focushoa.vmsclientonline.com/', mgmtPhone: '(602) 635-9777', status: 'setup', steps: [true, false, false, false, false], created: isoDay(0), mine: true },
-      { id: 'C2', name: 'Mesa Vista HOA', city: 'gilbert', homes: 212, status: 'demo', steps: [true, true, true, true, true], created: isoDay(-30), live: true },
+      { id: 'C1', name: 'Gardens/Gilbert Community Association', city: 'gilbert', homes: 830, live: true, status0: 'active', area: 'Recker Rd to S Wren Dr, Ray Rd to Loop 202', mgmt: 'Focus HOA Management', mgmtUrl: 'https://focushoa.vmsclientonline.com/', mgmtPhone: '(602) 635-9777', status: 'active', steps: [true, true, false, false, false], created: isoDay(0), mine: true },
+      { id: 'C2', name: 'Mesa Vista HOA (sample)', city: 'gilbert', homes: 212, status: 'demo', steps: [true, true, true, true, true], created: isoDay(-30) },
       { id: 'C3', name: 'Scottsdale community (trial)', city: 'scottsdale', homes: 360, status: 'trial', steps: [true, true, true, false, false], created: isoDay(-6) }];
     ch = true;
   }
@@ -430,6 +443,8 @@ function toLatLng(x, y) {
   const s = DB.settings, c = s.center;
   return { lat: +(c.lat + s.spanLat / 2 - y / 100 * s.spanLat).toFixed(6), lng: +(c.lng - s.spanLng / 2 + x / 100 * s.spanLng).toFixed(6) };
 }
+function hoaShort() { return DB.settings.hoaShort || DB.settings.hoaName; }
+function parcelLabel(p) { return p === 'P5' ? 'Parcel 5 condo' : 'Parcel ' + String(p).slice(1); }
 function city() { return CITIES[DB.settings.city] || CITIES.gilbert; }
 function streetRulesApply() { return DB.settings.streets === 'private' || !!DB.settings.streetVote; }
 function distM(a, b) { const R = 6371000, r = Math.PI / 180; const dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r; const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
@@ -574,17 +589,17 @@ function navFor(u) {
   }
   if (isBoard(u) && MODE === 'board') {
     const tabs = [['/b', 'Dashboard', 'chart'], ['/b/orders', 'Orders', 'wrench'], ['/b/meeting', 'Meeting', 'mic'], ['/b/more', 'More', 'more']];
-    const side = [['Board', [['/b', 'Dashboard', 'chart'], ['/b/orders', 'Work orders', 'wrench'], ['/b/members', 'Members & access', 'users'], ['/b/arc', 'Approval requests', 'paint'], ['/b/billing', 'Billing & past due', 'card'], ['/b/pool', 'Pool chemistry', 'wave'], ['/b/meeting', 'Meetings', 'mic'], ['/b/checkin', 'Door check-in', 'scan'], ['/b/settings', 'Settings', 'gear']]]];
+    const side = [['Board', [['/b', 'Dashboard', 'chart'], ['/b/orders', 'Work orders', 'wrench'], ['/b/members', 'Members & access', 'users'], ['/b/arc', 'Approval requests', 'paint'], ['/b/billing', 'Billing & past due', 'card'], ['/b/pool', 'Pool chemistry', 'wave'], ['/b/hotspots', 'Pet waste hot spots', 'pin'], ['/map', 'Community map', 'pin'], ['/b/meeting', 'Meetings', 'mic'], ['/b/checkin', 'Door check-in', 'scan'], ['/b/settings', 'Settings', 'gear']]]];
     return { tabs, side };
   }
   if (u.role === 'renter') {
     const tabs = [['/', 'Home', 'home'], ['/report', 'Report', 'alert'], ['/schedule', 'This week', 'cal'], ['/rules', 'Rules', 'doc'], ['/more', 'More', 'more']];
-    const extra = [['/issues', 'Reported issues', 'pin'], ['/meetings', 'Meetings', 'mic'], ['/id', 'My HOA ID', 'user']];
+    const extra = [['/map', 'Community map', 'pin'], ['/issues', 'Reported issues', 'pin'], ['/meetings', 'Meetings', 'mic'], ['/id', 'My HOA ID', 'user']];
     if (DB.settings.renterAmenities) extra.unshift(['/amenities', 'Amenities', 'key']);
     return { tabs, side: [['Resident', tabs.filter((t) => t[0] !== '/more').concat(extra)], ['Account', [['/more', 'More', 'more']]]] };
   }
   const tabs = [['/', 'Home', 'home'], ['/report', 'Report', 'alert'], ['/pay', 'Pay', 'card'], ['/meetings', 'Meetings', 'mic'], ['/more', 'More', 'more']];
-  const side = [['Resident', [['/', 'Home', 'home'], ['/report', 'Report a problem', 'alert'], ['/issues', 'Reported issues', 'pin'], ['/schedule', 'This week', 'cal'], ['/pay', 'Dues & billing', 'card'], ['/meetings', 'Meetings', 'mic'], ['/amenities', 'Amenities', 'key'], ['/guests', 'Guests', 'guest'], ['/arc', 'Approval requests', 'paint'], ['/rules', 'Rules & answers', 'doc'], ['/renter', 'My rental', 'house'], ['/id', 'My HOA ID', 'user']]], ['Account', [['/more', 'More', 'more']]]];
+  const side = [['Resident', [['/', 'Home', 'home'], ['/map', 'Community map', 'pin'], ['/report', 'Report a problem', 'alert'], ['/issues', 'Reported issues', 'pin'], ['/schedule', 'This week', 'cal'], ['/pay', 'Dues & billing', 'card'], ['/meetings', 'Meetings', 'mic'], ['/amenities', 'Amenities', 'key'], ['/guests', 'Guests', 'guest'], ['/arc', 'Approval requests', 'paint'], ['/rules', 'Rules & answers', 'doc'], ['/renter', 'My rental', 'house'], ['/id', 'My HOA ID', 'user']]], ['Account', [['/more', 'More', 'more']]]];
   return { tabs, side };
 }
 
@@ -619,10 +634,11 @@ function logoMark(s) {
 
 /* ---------- login ---------- */
 const DEMO_ROLES = [
-  { key: 'owner', id: 'O-4821-01', label: 'Owner', sub: 'Sam Parker · Lot 142', letter: 'O', bg: '#CCFBF1', fg: '#115E59' },
-  { key: 'coowner', id: 'O-4821-02', label: 'Co-owner', sub: 'Jordan Parker · Lot 142', letter: 'C', bg: '#CCFBF1', fg: '#115E59' },
-  { key: 'renter', id: 'R-4790-01', label: 'Renter', sub: 'Chris Diaz · Lot 133', letter: 'R', bg: '#E0E7FF', fg: '#3730A3' },
-  { key: 'landlord', id: 'O-4790-01', label: 'Owner who rents out', sub: 'Grace Lin · owns Lot 133', letter: 'L', bg: '#CCFBF1', fg: '#115E59' },
+  { key: 'owner', id: 'O-4821-01', label: 'Owner', sub: 'Sam Parker · Parcel 6', letter: 'O', bg: '#CCFBF1', fg: '#115E59' },
+  { key: 'coowner', id: 'O-4821-02', label: 'Co-owner', sub: 'Jordan Parker · Parcel 6', letter: 'C', bg: '#CCFBF1', fg: '#115E59' },
+  { key: 'condo', id: 'O-5012-01', label: 'Parcel 5 condo owner', sub: 'Rosa Vega · belongs to both HOAs', letter: 'P', bg: '#EDE9FE', fg: '#5B21B6' },
+  { key: 'renter', id: 'R-4790-01', label: 'Renter', sub: 'Chris Diaz · Parcel 7', letter: 'R', bg: '#E0E7FF', fg: '#3730A3' },
+  { key: 'landlord', id: 'O-4790-01', label: 'Owner who rents out', sub: 'Grace Lin · rents out a Parcel 7 home', letter: 'L', bg: '#CCFBF1', fg: '#115E59' },
   { key: 'vendor-pool', id: 'V-BW-01', label: 'Vendor · pool', sub: 'BlueWave Pools', letter: 'V', bg: '#FFEDD5', fg: '#9A3412' },
   { key: 'vendor-land', id: 'V-GL-01', label: 'Vendor · landscaping', sub: 'GreenLine Landscape', letter: 'V', bg: '#FFEDD5', fg: '#9A3412' },
   { key: 'board', id: 'O-4701-01', label: 'Board or manager', sub: 'Dana Brooks · President', letter: 'B', bg: '#1C2321', fg: '#FFFFFF' },
@@ -689,7 +705,7 @@ function allowed(p) {
   if (ME.role === 'vendor') return ['/jobs', '/pool-log', '/vendor-pass', '/more', '/inbox'].some((x) => p === x || p.startsWith(x + '/')) || p.startsWith('/job/');
   if (['/jobs', '/pool-log', '/vendor-pass'].includes(p) || p.startsWith('/job/')) return false;
   if (ME.role === 'renter') {
-    const ok = ['/report', '/schedule', '/rules', '/meetings', '/speak', '/welcome', '/my-reports', '/issues', '/issue', '/quick'];
+    const ok = ['/report', '/schedule', '/rules', '/meetings', '/speak', '/welcome', '/my-reports', '/issues', '/issue', '/quick', '/map', '/covers'];
     if (DB.settings.renterAmenities) ok.push('/amenities');
     return ok.some((x) => p === x || p.startsWith(x + '/'));
   }
@@ -746,20 +762,7 @@ function mapHtml(pins, opts) {
   opts = opts || {};
   pins = pins.map((p) => { const q = Object.assign({}, p); if (q.lat == null && q.x != null) Object.assign(q, toLatLng(q.x, q.y)); if (q.x == null && q.lat != null) Object.assign(q, toXY(q.lat, q.lng)); return q; });
   if (DB.settings.mapProvider === 'google' && DB.settings.googleKey) return googleMapHtml(pins, opts);
-  const you = opts.you ? Object.assign({}, opts.you, toXY(opts.you.lat, opts.you.lng)) : null;
-  const vis = (p) => p.x >= 0 && p.x <= 100 && p.y >= 0 && p.y <= 100;
-  return `<div class="map ${opts.pick ? 'pick' : ''}" ${opts.pick ? 'data-act="mappick" role="button" aria-label="Tap the map to drop a pin"' : 'aria-hidden="true"'}>
-    <div class="road" style="left:0;right:0;top:44%;height:18px"></div>
-    <div class="road" style="top:0;bottom:0;left:45%;width:18px"></div>
-    <div class="road" style="top:0;bottom:0;left:80%;width:14px"></div>
-    <div class="zone" style="left:4%;top:7%;width:34%;height:28%;background:#E7E2D6;color:#5B4A33">Front entry</div>
-    <div class="zone" style="left:53%;top:7%;width:24%;height:30%;background:#BFE3F2;color:#155E75">Pool</div>
-    <div class="zone" style="left:4%;top:60%;width:34%;height:32%;background:#C9DDBF;color:#3F6212">Park</div>
-    <div class="zone" style="left:53%;top:62%;width:24%;height:30%;background:#E9E0F5;color:#5B21B6">Courts</div>
-    ${you && vis(you) ? `<span class="you" style="left:${you.x}%;top:${you.y}%"></span>` : ''}
-    ${pins.filter(vis).map((p) => `<span class="pin" style="left:${p.x}%;top:${p.y}%;background:${p.color || '#C2410C'}">${p.label || ''}</span>`).join('')}
-    ${opts.note ? `<span class="mapnote">${opts.note}</span>` : ''}
-  </div>`;
+  return gardensDraw(pins, opts);
 }
 function googleMapHtml(pins, opts) {
   const id = 'gm' + (++MAPSEQ);
@@ -835,7 +838,7 @@ view('/', () => {
       ${mine.length ? mine.map((w) => `<div class="card row between"><div style="min-width:0"><b class="small">${esc(w.title)}</b><p class="tiny muted">${w.to ? 'Assigned to ' + esc(user(w.to).name) : 'Waiting for manager'} · ${ago(w.at)}</p></div>${statusChip(w.status)}</div>`).join('') : '<div class="card empty small">No reports yet.</div>'}
     </div>
     ${ann ? `<div class="card"><p class="label" style="color:#C2410C">Announcement</p><p class="mt4">${esc(ann.text)}</p></div>` : ''}`;
-  return shell('Hi, ' + esc(ME.name.split(' ')[0]), body, { sub: DB.settings.hoaName + ' · Lot ' + ME.lot });
+  return shell('Hi, ' + esc(ME.name.split(' ')[0]), body, { sub: hoaShort() + (ME.parcel ? ' · ' + parcelLabel(ME.parcel) : ' · Lot ' + ME.lot) });
 });
 act('ackrules', () => { DB.acks[ME.id + ':' + DB.rulesChanged.date] = Date.now(); save(); toast('Thanks, saved with today\'s date'); render(); });
 
@@ -1128,7 +1131,7 @@ act('rentsave', () => {
 view('/welcome', () => {
   const top = RULES.filter((r) => ['6.1', '6.2', '6.3'].includes(r.sec) && r.doc === 'Rules & Regulations' && (!r.street || streetRulesApply()));
   const body = `
-    <div class="card teal"><p class="small" style="color:#CCFBF1">Your landlord invited you</p><h2 style="color:#fff;font-size:22px">Welcome to ${esc(DB.settings.hoaName.replace(' HOA', ''))}</h2><p class="small mt4">Here are the rules neighbors ask about most. Read them now and avoid a violation notice later.</p></div>
+    <div class="card teal"><p class="small" style="color:#CCFBF1">Your landlord invited you</p><h2 style="color:#fff;font-size:22px">Welcome to ${esc(hoaShort())}</h2><p class="small mt4">Here are the rules neighbors ask about most. Read them now and avoid a violation notice later.</p></div>
     <div class="card col" style="gap:8px"><div class="row">${ico('pin', '#9A3412')}<h2>Parking</h2></div><ul style="margin:0;padding-left:18px" class="small" data-en>${top.map((r) => `<li style="margin:4px 0">${esc(r.text)}</li>`).join('')}</ul><a class="small" href="#/rules">All rules</a></div>
     <div class="grid2">${[['7.1', 'Trash cans'], ['8.1', 'Pets'], ['9.1', 'Quiet hours'], ['4.1', 'Changes to the home']].map(([s, t]) => { const r = RULES.find((x) => x.sec === s); return `<div class="card"><b class="small">${t}</b><p class="tiny muted mt4" ${s === '4.1' ? '' : 'data-en'}>${s === '4.1' ? 'Your landlord must request approval for any changes.' : esc(r.text.split('. ')[0].replace(/\.$/, '')) + '.'}</p></div>`; }).join('')}</div>
     <div class="card info small"><b>Have an idea for parking or the parks?</b> Send it to your landlord. Owners can bring it to the board.</div>
@@ -1194,7 +1197,7 @@ view('/jobs', () => {
     ${jobs.length ? jobs.map((w, i) => `<a class="card link row" href="#/job/${w.id}"><span class="av" style="width:32px;height:32px;border-radius:16px;background:${w.urgent ? '#C2410C' : '#0F766E'};color:#fff">${i + 1}</span><span style="flex:1;min-width:0"><b>${esc(w.title)}</b><br><span class="tiny muted">${esc(w.where)}${(w.photos || []).length ? ' · ' + w.photos.length + ' photo' + (w.photos.length > 1 ? 's' : '') : ''}</span></span>${w.urgent ? '<span class="chip c-red">Urgent</span>' : statusChip(w.status)}</a>`).join('') : '<div class="card empty">No open jobs. Nice work.</div>'}
     ${done.length ? `<h3>Recently finished</h3>` + done.map((w) => `<div class="card row between small"><span>${esc(w.title)}</span><span class="tiny muted">${w.done ? new Date(w.done).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : ''}</span></div>`).join('') : ''}
     <a class="card dark link row between" href="#/vendor-pass"><span class="small"><b>Gate pass active</b><br>Today 6 AM–5 PM · works for your crew only</span><span class="btn sm">Show pass</span></a>`;
-  return shell('Today at ' + esc(DB.settings.hoaName.replace(' HOA', '')), body, { sub: ME.name + ' · Vendor' });
+  return shell('Today at ' + esc(hoaShort()), body, { sub: ME.name + ' · Vendor' });
 });
 view('/job/:id', (id) => {
   const w = DB.workOrders.find((x) => x.id === id);
@@ -1320,7 +1323,7 @@ view('/b', () => {
     ${!ps.open ? `<a class="card bad link" href="#/b/pool"><b>Pool closed for water balance</b><p class="small mt4">Last test ${fmtWhen(ps.last.at)}: ${ps.flags.join(', ')}.</p></a>` : ''}
     <div class="col"><h2>Newest work orders</h2>${orderTable(DB.workOrders.slice(0, 5))}</div>
     <div class="col"><h2>Recent activity</h2><div class="card list">${recent.length ? recent.map((n) => `<a class="item" href="#${n.link || '/b'}" style="color:inherit"><span class="small">${esc(n.text)}</span><span class="tiny muted" style="white-space:nowrap">${ago(n.at)}</span></a>`).join('') : '<p class="empty small">Nothing new.</p>'}</div></div>`;
-  return shell('Dashboard', body, { wide: true, sub: DB.settings.hoaName + ' · Board' });
+  return shell('Dashboard', body, { wide: true, sub: hoaShort() + ' · Board' });
 });
 act('announce', () => modal(`<h2>Post announcement</h2><textarea id="ann" class="input" placeholder="What should residents know?"></textarea><button class="btn primary block" data-act="announcego">Post to all residents</button><button class="btn" data-act="close">Cancel</button>`));
 act('announcego', () => { const t = val('ann'); if (!t) return; DB.announcements.unshift({ at: Date.now(), text: t }); DB.users.filter((u) => u.status === 'active' && u.role !== 'vendor').forEach((u) => notify(u.id, 'Announcement: ' + t, '/')); save(); closeModal(); toast('Posted'); render(); });
@@ -1337,7 +1340,7 @@ view('/b/orders', () => {
   const body = `<div class="seg" style="max-width:420px"><button class="${f === 'open' ? 'on' : ''}" data-act="of" data-v="open">Open</button><button class="${f === 'done' ? 'on' : ''}" data-act="of" data-v="done">Done</button><button class="${f === 'all' ? 'on' : ''}" data-act="of" data-v="all">All</button></div>
     ${mapHtml(list.filter((w) => w.status !== 'done').map((w) => ({ x: w.x, y: w.y, color: w.urgent ? '#C2410C' : '#0F766E' })))}
     ${orderTable(list)}`;
-  return shell('Work orders', body, { wide: true, sub: DB.settings.hoaName + ' · Board' });
+  return shell('Work orders', body, { wide: true, sub: hoaShort() + ' · Board' });
 });
 act('of', (el) => { UI.of = el.dataset.v; render(); });
 act('orderopen', (el) => {
@@ -1375,7 +1378,7 @@ view('/b/members', () => {
       ${roster.map((u) => `<tr><th scope="row">${esc(u.name)}</th><td style="font-weight:700;letter-spacing:.02em">${u.id}</td><td>${esc(t === 'vendor' ? u.service : u.address)}</td><td>${t === 'renter' ? esc(user(u.landlord) ? user(u.landlord).name : '—') + ' · ' + (u.rulesAck ? '<span class="chip c-teal">Rules ✓</span>' : '<span class="chip c-amber">Rules pending</span>') : t === 'vendor' ? 'Until ' + fmtShort(u.insuranceExp) : roleLabel(u) + (u.board ? ' · ' + u.board : '')}</td></tr>`).join('')}
     </tbody></table></div>
     ${t === 'renter' ? `<h2>Registered rentals</h2>${DB.rentals.map((r) => `<div class="card small"><b>Lot ${r.lot}</b> · owner ${esc(user(r.owner).name)} · lease ${fmtShort(r.start)}–${fmtShort(r.end)}<br>${r.tenants.map((x) => esc(x.name)).join(', ')} · ${r.vehicles.map((v) => esc(v.desc + ' ' + v.plate)).join(', ') || 'no vehicles'}</div>`).join('')}` : ''}`;
-  return shell('Members & access', body, { wide: true, sub: DB.settings.hoaName + ' · Board' });
+  return shell('Members & access', body, { wide: true, sub: hoaShort() + ' · Board' });
 });
 act('mt', (el) => { UI.mt = el.dataset.v; render(); });
 act('approve', (el) => {
@@ -1415,7 +1418,7 @@ view('/b/arc', () => {
   const body = `<div class="row" style="align-items:flex-start;flex-wrap:wrap;gap:16px">
     <div class="col" style="flex:1 1 260px;max-width:340px">${DB.arc.map((x) => `<button class="card" style="text-align:left;border:2px solid ${x.id === sel ? '#0F766E' : '#E6E3DC'}" data-act="arcsel" data-v="${x.id}"><div class="row between"><b class="small">${esc(x.type)}</b>${x.scheme ? schemeBar(x.scheme, 40) : ''}</div><p class="tiny muted">Lot ${x.lot} · ${x.id}</p><div class="mt4">${arcChip(x.status)}</div></button>`).join('')}</div>
     <div style="flex:999 1 420px;min-width:0">${detail}</div></div>`;
-  return shell('Approval requests', body, { wide: true, sub: DB.settings.hoaName + ' · Board' });
+  return shell('Approval requests', body, { wide: true, sub: hoaShort() + ' · Board' });
 });
 act('arcsel', (el) => { UI.arcSel = el.dataset.v; render(); });
 function arcCurrent() { const first = DB.arc.find((y) => y.status === 'review') || DB.arc[0]; return DB.arc.find((x) => x.id === (UI.arcSel || (first && first.id))); }
@@ -1452,7 +1455,7 @@ view('/b/billing', () => {
       <div class="card small"><p class="label">How a lien motion reads in the minutes</p><p class="mt4">"${lots[0] ? (mode === 'names' && s.pastDueAck && lotOwner(lots[0]) ? 'Motion to record a lien on Lot ' + lots[0] + ', owned by ' + esc(lotOwner(lots[0]).name) + ', for ' + money(lotBalance(lots[0])) + '.' : 'Motion to record a lien on Lot ' + lots[0] + ' (account #' + String(lots[0]).padStart(4, '0') + '0) for ' + money(lotBalance(lots[0])) + '.') : 'No accounts past due.'}"</p></div>
       <button class="btn" data-act="latenotices">Send late notices (${lots.filter((l) => oldestUnpaidDays(l) > s.graceDays).length})</button>
     </div></div>`;
-  return shell('Billing & past due', body, { wide: true, sub: DB.settings.hoaName + ' · Board' });
+  return shell('Billing & past due', body, { wide: true, sub: hoaShort() + ' · Board' });
 });
 act('pdmode', (el) => { DB.settings.pastDue = el.dataset.v; if (el.dataset.v !== 'names') DB.settings.pastDueAck = false; save(); render(); });
 act('pdack', (el) => { DB.settings.pastDueAck = el.checked; save(); render(); });
@@ -1485,7 +1488,7 @@ view('/b/pool', () => {
     ${flagged.length ? `<div class="tblwrap"><table class="t"><thead><tr><th scope="col">Date & time</th><th scope="col">Free chlorine</th><th scope="col">pH</th><th scope="col">Copper</th><th scope="col">Chemicals added</th><th scope="col">Flags</th></tr></thead><tbody>
       ${flagged.map((l) => { const r = DB.settings.pool; const red = (b) => b ? 'style="color:#B91C1C;font-weight:700"' : ''; return `<tr><th scope="row">${fmtWhen(l.at)}</th><td ${red(l.fc > r.fcMax || l.fc < r.fcMin)}>${l.fc}</td><td ${red(l.ph > r.phMax || l.ph < r.phMin)}>${l.ph}</td><td ${red(l.cu > r.cuMax)}>${l.cu}</td><td>${(l.chems || []).map((c) => esc(c.what + ' ' + c.amt)).join(' · ')}</td><td>${poolFlags(l).join(', ')}</td></tr>`; }).join('')}
     </tbody></table></div>` : '<div class="card empty">No flagged visits.</div>'}`;
-  return shell('Pool chemistry', body, { wide: true, sub: DB.settings.hoaName + ' · Board' });
+  return shell('Pool chemistry', body, { wide: true, sub: hoaShort() + ' · Board' });
 });
 act('poolexport', () => {
   const rows = [['Date', 'Time', 'Vendor', 'Free chlorine', 'pH', 'Copper', 'Temp', 'Chemicals', 'Flags']].concat(DB.poolLogs.map((l) => [new Date(l.at).toLocaleDateString(), fmtTime(l.at), user(l.vendor) ? user(l.vendor).name : '', l.fc, l.ph, l.cu, l.temp == null ? '' : l.temp, (l.chems || []).map((c) => c.what + ' ' + c.amt).join('; '), poolFlags(l).join('; ')]));
@@ -1520,7 +1523,7 @@ view('/b/settings', () => {
       <div class="grid2">${num('fcMin', 'Chlorine min', 0.1, 'pool')}${num('fcMax', 'Chlorine max', 0.1, 'pool')}${num('phMin', 'pH min', 0.1, 'pool')}${num('phMax', 'pH max', 0.1, 'pool')}</div>${num('cuMax', 'Copper alert above (ppm)', 0.1, 'pool')}</div>
     </div>
     <label class="f" style="max-width:420px">HOA name<input class="input" value="${esc(s.hoaName)}" data-change="setsel" data-k="hoaName"></label>`;
-  return shell('Settings', body, { wide: true, sub: DB.settings.hoaName + ' · Board' });
+  return shell('Settings', body, { wide: true, sub: hoaShort() + ' · Board' });
 });
 act('set', (el) => { DB.settings[el.dataset.k] = el.checked; save(); toast('Saved'); render(); });
 act('setnum', (el) => { const v = parseFloat(el.value); if (isNaN(v)) return; if (el.dataset.sub) DB.settings[el.dataset.sub][el.dataset.k] = v; else DB.settings[el.dataset.k] = v; save(); toast('Saved'); });
@@ -1533,7 +1536,7 @@ view('/b/more', () => {
     <a class="btn" href="#/display" target="_blank">${ico('tv')} Open room screen (TV / projector)</a>
     <button class="btn" data-act="logout">${ico('logout')} Sign out</button><button class="btn danger" data-act="reset">Reset demo data</button>
     <p class="tiny muted center">Porchlight demo · Created by Jason Chaplinski</p>`;
-  return shell('More', body, { sub: DB.settings.hoaName + ' · Board' });
+  return shell('More', body, { sub: hoaShort() + ' · Board' });
 });
 
 /* ===== Porchlight: meetings, speaker line, room screen, door check-in ===== */
@@ -1576,6 +1579,7 @@ view('/meetings', () => {
     </div>
     <div class="card col"><h3>Agenda</h3><ol style="margin:0;padding-left:20px;line-height:1.8">${m.agenda.map((a) => `<li>${esc(a.title)} <span class="tiny muted">· ${a.minutes} min${a.forum ? ' · anyone may speak' : ''}</span></li>`).join('')}</ol>
       <div class="row small" style="background:#F1EFEA;border-radius:10px;padding:10px;align-items:flex-start">${ico('shield', '#5B6461')}<span>${esc(m.exec)} Not streamed or recorded.</span></div></div>
+    ${ME.parcel === 'P5' ? `<div class="card info small"><b>You belong to two HOAs.</b> This is the Master HOA meeting: parks, pools, courts, Master dues and Master rules. Condo building and condo rule issues go to the ${esc(DB.settings.condoName)} board's meetings. <a href="#/covers">What each HOA covers</a></div>` : ''}
     ${ME.role === 'renter' ? `<div class="card info small">Renters can watch open sessions and speak during open forum. Renters don't vote, sit on the board, or join executive sessions.</div>` : ''}
     <h3>Past meetings</h3>${DB.past.map((p) => `<div class="card row between"><span><b class="small">${esc(p.title)} · ${fmtShort(p.date)}</b><br><span class="tiny muted">${esc(p.notes)}</span></span>${ico('chev', '#9AA19E')}</div>`).join('')}`;
   return shell('Meetings', body, { back: '/' });
@@ -1608,20 +1612,23 @@ view('/speak', () => {
       ${renter && !m.agenda[sel].forum ? '<div class="card info small">Renters speak during open forum. If you raise your hand here, it moves to open forum.</div>' : ''}
       ${full ? `<div class="card warn col"><b style="color:#92400E">The speaker line is full for this item</b><p class="small" style="color:#78350F">Each turn takes ${b.block / 60} minutes (${DB.settings.speakMin} to speak, ${DB.settings.respondMin} for the board). Only ${mmss(Math.max(0, b.remaining))} is left, so no new turn fits right now.</p></div>
         <button class="btn primary block" data-act="notifyspot">Notify me if a spot opens</button>` : `<p class="small"><span class="chip c-teal">${b.spots} spot${b.spots === 1 ? '' : 's'} open</span> <span class="muted">for item ${sel + 1}</span></p>`}
+      <div class="col" style="gap:6px"><p class="label">Topic type</p><div class="pills"><button class="pill ${UI.spKind !== 'condo' ? 'on' : ''}" data-act="spkind" data-v="master">Master HOA topic</button><button class="pill ${UI.spKind === 'condo' ? 'on' : ''}" data-act="spkind" data-v="condo">Condo building or condo rule</button></div></div>
+      ${UI.spKind === 'condo' ? `<div class="card info small"><b>That's handled by the ${esc(DB.settings.condoName)} board.</b> The Master HOA doesn't run Parcel 5 buildings, condo streets or condo rules, so it can't act on this tonight. ${condoContact()} You can still speak here on Master topics like parks, pools and Master dues.</div>` : ''}
       <label class="f">What's it about?<input id="sp-topic" class="input" placeholder="e.g. Keep the pool open in May" value="${esc(UI.spTopic || '')}"></label>
-      ${full ? '' : '<button class="btn primary block" data-act="raisehand">Raise hand to speak</button>'}
+      ${full || UI.spKind === 'condo' ? '' : '<button class="btn primary block" data-act="raisehand">Raise hand to speak</button>'}
       <button class="btn" data-act="writtencomment">Send a written comment instead</button>`;
   }
   const body = `<div class="card dark col" style="gap:4px"><span class="chip c-red" style="align-self:flex-start">● LIVE</span><h2 style="color:#fff">${esc(m.title)} · ${fmtShort(m.date)}</h2><p class="small" style="color:#C9CFCC">Now: item ${l.item + 1} · ${esc(m.agenda[l.item].title)}</p></div>
     <div class="card row">${ico('shield', '#0F766E')}<span class="small">Attached to your request: <b>${ME.id}</b> · verified ${roleLabel(ME).toLowerCase()}</span></div>${inner}`;
   return shell('Request to speak', body, { back: '/meetings' });
 });
+act('spkind', (el) => { UI.spTopic = val('sp-topic'); UI.spKind = el.dataset.v; render(); });
 act('spitem', (el) => { UI.spTopic = val('sp-topic'); UI.spItem = +el.dataset.v; render(); });
 act('raisehand', () => {
   const l = L(); const topic = val('sp-topic'); let item = UI.spItem != null ? UI.spItem : (ME.role === 'renter' ? forumIndex() : l.item); let moved = false;
   if (ME.role === 'renter' && !mtg().agenda[item].forum) { item = forumIndex(); moved = true; }
   if (budget(item).spots < 1) { toast('That item\'s line is full'); render(); return; }
-  l.speakers.push({ id: uid('S'), uid: ME.id, name: shortName(ME), role: ME.role, rep: !!ME.rep, topic, item, status: 'queued', at: Date.now(), moved, where: UI.where || 'Zoom' });
+  l.speakers.push({ id: uid('S'), uid: ME.id, name: shortName(ME), role: ME.role, p5: ME.parcel === 'P5', rep: !!ME.rep, topic, item, status: 'queued', at: Date.now(), moved, where: UI.where || 'Zoom' });
   save(); UI.spTopic = ''; UI.spItem = null; toast(moved ? 'Hand raised for open forum' : 'Hand raised'); render();
 });
 act('lowerhand', (el) => { const s = L().speakers.find((x) => x.id === el.dataset.v); s.status = 'removed'; save(); render(); });
@@ -1650,7 +1657,7 @@ view('/b/meeting', () => {
       <button class="btn primary block" data-act="startmtg">Start meeting now (demo)</button></div>
       <div class="grid2"><a class="btn" href="#/display" target="_blank">${ico('tv')} Room screen</a><a class="btn" href="#/b/checkin">${ico('scan')} Door check-in</a></div>
       ${DB.comments.length ? '<h2>Written comments</h2>' + DB.comments.map((c) => `<div class="card small"><b>${esc(c.name)} · ${c.uid}</b> <span class="tiny muted">${ago(c.at)}</span><p class="mt4">${esc(c.text)}</p></div>`).join('') : ''}`;
-    return shell('Meetings', body, { wide: true, sub: DB.settings.hoaName + ' · Board' });
+    return shell('Meetings', body, { wide: true, sub: hoaShort() + ' · Board' });
   }
   const c = curSpeaker(); const b = budget(l.item); const q = queueFor(l.item);
   const held = l.speakers.filter((s) => s.status === 'queued' && s.moved);
@@ -1671,13 +1678,13 @@ view('/b/meeting', () => {
       </div>
       <div class="col" style="flex:1 1 320px">
         <h3>In line for this item (${q.length})</h3>
-        ${q.length ? q.map((s, k) => `<div class="card row"><b class="disp" style="color:#0F766E;width:20px">${k + 1}</b><div style="flex:1;min-width:0"><div class="row wrap"><b class="small">${esc(s.name)}</b><span class="chip ${s.role === 'renter' ? 'c-indigo' : 'c-teal'}">${s.role === 'renter' ? 'Renter' : s.rep ? 'Owner rep' : 'Owner'}</span><span class="tiny muted">${esc(s.where)}</span></div><p class="tiny muted">${s.uid}${s.topic ? ' · ' + esc(s.topic) : ''}</p></div><div class="col" style="gap:4px"><button class="btn sm" data-act="qup" data-v="${s.id}" ${k === 0 ? 'disabled' : ''}>Move up</button><button class="btn sm" data-act="qrm" data-v="${s.id}">Remove</button></div></div>`).join('') : '<div class="card empty small">Empty</div>'}
+        ${q.length ? q.map((s, k) => `<div class="card row"><b class="disp" style="color:#0F766E;width:20px">${k + 1}</b><div style="flex:1;min-width:0"><div class="row wrap"><b class="small">${esc(s.name)}</b><span class="chip ${s.role === 'renter' ? 'c-indigo' : 'c-teal'}">${s.role === 'renter' ? 'Renter' : s.rep ? 'Owner rep' : 'Owner'}</span>${s.p5 ? '<span class="chip" style="background:#EDE9FE;color:#5B21B6">Parcel 5 condo</span>' : ''}<span class="tiny muted">${esc(s.where)}</span></div><p class="tiny muted">${s.uid}${s.topic ? ' · ' + esc(s.topic) : ''}</p></div><div class="col" style="gap:4px"><button class="btn sm" data-act="qup" data-v="${s.id}" ${k === 0 ? 'disabled' : ''}>Move up</button><button class="btn sm" data-act="qrm" data-v="${s.id}">Remove</button></div></div>`).join('') : '<div class="card empty small">Empty</div>'}
         ${held.length ? `<div class="card warn small"><b>Moved to open forum (${held.length}):</b> ${held.map((s) => esc(s.name) + ' ' + s.uid).join(', ')}. Renters wait for open forum.</div>` : ''}
         ${allQ.length ? `<p class="tiny muted">${allQ.length} more waiting for later items.</p>` : ''}
         <button class="btn sm" data-act="demohand">+ Add a demo hand (test)</button>
       </div></div>
     ${DB.comments.length ? '<h2>Written comments</h2>' + DB.comments.slice(0, 6).map((cm) => `<div class="card small"><b>${esc(cm.name)} · ${cm.uid}</b> <span class="tiny muted">${ago(cm.at)}</span><p class="mt4">${esc(cm.text)}</p></div>`).join('') : ''}`;
-  return shell('Live meeting', body, { wide: true, sub: DB.settings.hoaName + ' · Chair view' });
+  return shell('Live meeting', body, { wide: true, sub: hoaShort() + ' · Chair view' });
 });
 act('agmin', (el) => { const v = parseInt(el.value, 10); if (v > 0) { mtg().agenda[+el.dataset.i].minutes = v; save(); } });
 act('startmtg', () => {
@@ -1774,7 +1781,7 @@ act('ciask', (el) => { const c = UI.ciCount || (UI.ciCount = { o: 0, r: 0, w: 0 
 
 function emergencyLine() {
   const n = DB.settings.emergency;
-  return `<p class="tiny muted center">Porchlight isn't watched 24/7. HOA after-hours emergency: <a href="${telHref(n)}">${esc(n)}</a></p>`;
+  return `<p class="tiny muted center">Porchlight isn't watched 24/7. Urgent HOA problem: call ${esc(DB.settings.mgmtName || 'the HOA manager')} at <a href="${telHref(n)}">${esc(n)}</a></p>`;
 }
 function reporterName(w) {
   const u = user(w.by);
@@ -1796,10 +1803,10 @@ function routes() {
     priv ? { k: 'common', cat: 'Damage', t: 'Pothole or sign on our private street', who: 'HOA' } : { k: 'town', id: 'street', t: 'Pothole or street sign on a public street', who: 'Town' },
     { k: 'town', id: 'trash', t: 'Missed trash or recycling pickup', who: 'Town' },
     priv ? { k: 'common', cat: 'Lighting', t: 'Streetlight out on our private street', who: 'HOA' } : { k: 'town', id: 'light', t: 'Streetlight out on a public street', who: 'Town' },
-    { k: 'tip', t: "Neighbor's weeds, trash cans or RV", who: 'HOA · private' }
-  ];
+    { k: 'tip', t: "A rule issue at a home (weeds, trash cans, RV, hoop)", who: 'HOA · private' }
+  ].concat(ME && ME.parcel === 'P5' ? [{ k: 'condo', t: 'Condo building, roof, condo parking or condo landscaping', who: 'Condo HOA' }] : []);
 }
-function whoChip(who) { const c = { HOA: 'w-hoa', Police: 'w-police', Town: 'w-town', 'HOA · private': 'w-tip' }[who]; return `<span class="who ${c}">${who === 'Town' ? 'Town' : who}</span>`; }
+function whoChip(who) { const c = { HOA: 'w-hoa', Police: 'w-police', Town: 'w-town', 'HOA · private': 'w-tip', 'Condo HOA': 'w-tip' }[who]; return `<span class="who ${c}">${who === 'Town' ? 'Town' : who}</span>`; }
 function policeBox(id) {
   const c = city();
   const head = id === 'dog' ? 'Barking dogs and neighbor noise go to police' : 'Street parking is a police issue, not an HOA issue';
@@ -1835,6 +1842,7 @@ view('/report', () => {
     <div class="col" style="gap:8px">${routes().map((x, i) => `<button class="routebtn ${sel === i ? 'on' : ''}" data-act="route" data-v="${i}"><span>${esc(x.t)}</span>${whoChip(x.who)}</button>`).join('')}</div>
     ${r && r.k === 'police' ? policeBox(r.id) : ''}
     ${r && r.k === 'town' ? townBox(r.id) : ''}
+    ${r && r.k === 'condo' ? condoBox() : ''}
     ${emergencyLine()}`;
   return shell('Report a problem', body, { back: '/' });
 });
@@ -1847,7 +1855,7 @@ act('route', (el) => {
 });
 
 /* ---------- SHARED-AREA PROBLEM (public on the map) ---------- */
-const CCATS = ['Irrigation leak', 'Landscaping', 'Pool / gate', 'Lighting', 'Damage', 'Parking', 'Other'];
+const CCATS = ['Irrigation leak', 'Landscaping', 'Pool / gate', 'Lighting', 'Damage', 'Pet waste', 'Parking', 'Other'];
 function nearbyOpen(cat, pin) {
   if (!pin) return null;
   return DB.workOrders.filter((w) => w.public && w.status !== 'done' && w.by !== ME.id && w.lat != null)
@@ -1857,6 +1865,9 @@ function saveReportDraft() {
   const d = UI.rep || (UI.rep = {});
   ['rep-title', 'rep-desc'].forEach((id) => { const el = document.getElementById(id); if (el) d[id] = el.value; });
   const u = document.getElementById('rep-urgent'); if (u) d.urgent = u.checked;
+  const em = document.getElementById('rep-email'); if (em) d.email = em.checked;
+  const o = document.getElementById('pw-out'); if (o) d.outsider = o.checked;
+  const hm = document.getElementById('pw-home'); if (hm) d.evHome = hm.value;
 }
 view('/report/common', () => {
   const d = UI.rep || (UI.rep = { cat: 'Irrigation leak', photos: [] });
@@ -1877,8 +1888,11 @@ view('/report/common', () => {
       <div class="row wrap">${(d.photos || []).map((p, i) => `<img src="${p}" alt="Photo ${i + 1}" style="width:84px;height:84px;object-fit:cover;border-radius:12px">`).join('')}
         <label class="btn" style="width:84px;height:84px;border-style:dashed" aria-label="Add photo">${ico('plus')}<input type="file" accept="image/*" capture="environment" class="hidden" data-change="repphoto"></label></div></div>
     <label class="f">Describe it<textarea id="rep-desc" class="input" placeholder="What's wrong, and when did you notice it?">${esc(d['rep-desc'] || '')}</textarea></label>
+    ${pin ? spotNote(pin) : ''}
+    ${d.cat === 'Pet waste' ? petWasteFields(d) : ''}
     <div class="row wrap"><span class="chip c-gray">${fmtWhen(Date.now())} (auto)</span></div>
-    <label class="check"><input type="checkbox" id="rep-urgent" ${d.urgent ? 'checked' : ''}> Urgent: safety issue or water running</label>
+    ${d.cat === 'Pet waste' ? '' : `<label class="check"><input type="checkbox" id="rep-urgent" ${d.urgent ? 'checked' : ''}> Urgent: safety issue or water running</label>`}
+    <label class="check"><input type="checkbox" id="rep-email" ${d.email ? 'checked' : ''}> Email me a copy</label>
     <div class="card col" style="gap:8px"><b class="small">Neighbors see it as</b>
       <div class="seg"><button class="${d.anon ? 'on' : ''}" data-act="repanon" data-v="1">A neighbor</button><button class="${!d.anon ? 'on' : ''}" data-act="repanon" data-v="0">${esc(first)} (first name)</button></div>
       <p class="tiny muted">The manager always sees who reported it.</p></div>
@@ -1902,24 +1916,30 @@ act('metoo', (el) => {
 });
 act('repsubmit', () => {
   saveReportDraft(); const d = UI.rep;
-  if (!d['rep-title']) { toast('Add a short title'); return; }
+  if (!d['rep-title'] && d.cat !== 'Pet waste') { toast('Add a short title'); return; }
   if (!UI.pin) { toast('Tap the map or use your location to show where it is'); return; }
   const p = UI.pin; const xy = toXY(p.lat, p.lng);
-  const data = { title: d['rep-title'], cat: d.cat, where: p.gps ? 'GPS pin' : 'Pin on community map', x: xy.x, y: xy.y, lat: p.lat, lng: p.lng, acc: p.acc || null, gps: !!p.gps,
+  if (!d.p5ok && condoSpot(xy)) { condoModal(); return; }
+  const near = amenityNear(xy.x * 10, xy.y * 7.8, 45);
+  const data = { title: d['rep-title'], cat: d.cat, spot: near ? near.name : '', outsider: !!d.outsider, emailCopy: !!d.email,
+    evidence: d.cat === 'Pet waste' && (d.ev || []).length ? { files: d.ev, home: d.evHome || '', use: d.evUse || 'background' } : null, where: p.gps ? 'GPS pin' : 'Pin on community map', x: xy.x, y: xy.y, lat: p.lat, lng: p.lng, acc: p.acc || null, gps: !!p.gps,
     desc: d['rep-desc'] || '', urgent: !!d.urgent, photos: d.photos || [], public: true, anon: d.anon !== false };
+  if (!data.title) data.title = d.cat;
   submitReport(data, '/my-reports');
   UI.rep = null; UI.pin = null;
 });
 
 /* ---------- PRIVATE TIP ---------- */
-const TIPS = [['Weeds / yard', '5.2', 'Design Guidelines'], ['Trash cans out', '7.1', 'Rules & Regulations'], ['Parking / RV', '6.3', 'Rules & Regulations'], ['House exterior', '4.1', 'Design Guidelines'], ['Other', null, null]];
-function saveTipDraft() { const d = UI.tip; d.addr = val('tip-addr'); d.note = val('tip-note'); }
+const TIPS = [['Weeds / yard', '5.2', 'Design Guidelines'], ['Trash cans out', '7.1', 'Rules & Regulations'], ['Parking / RV', '6.3', 'Rules & Regulations'], ['Basketball hoop', null, null], ['House exterior', '4.1', 'Design Guidelines'], ['Other', null, null]];
+function saveTipDraft() { const d = UI.tip; d.addr = val('tip-addr'); d.note = val('tip-note'); d.email = checked('tip-email'); }
 view('/report/tip', () => {
   const d = UI.tip || (UI.tip = { what: 'Weeds / yard', photos: [] });
   const t = TIPS.find((x) => x[0] === d.what); const rule = t && t[1] ? RULES.find((r) => r.sec === t[1] && r.doc === t[2]) : null;
   const body = `
     <p class="small" style="color:#5B21B6;font-weight:600">Only the manager sees this</p>
-    <label class="f">Which home?<input id="tip-addr" class="input" placeholder="e.g. 4733 E Agave Way" value="${esc(d.addr || '')}"></label>
+    <label class="f">Which home?<input id="tip-addr" class="input" placeholder="Street and house number" value="${esc(d.addr || '')}"></label>
+    <div class="col"><p class="label">Or tap the home on the map</p>${mapHtml(UI.tipPin ? [{ x: UI.tipPin.x, y: UI.tipPin.y, color: '#5B21B6' }] : [], { pick: true, pickAct: 'tippick', amen: false })}</div>
+    ${UI.tipPin && parcelAt(UI.tipPin.x * 10, UI.tipPin.y * 7.8) === 'P5' && !DB.settings.masterRulesP5 ? `<div class="card info small"><b>This home is in Parcel 5.</b> Rule issues at Parcel 5 homes go to the ${esc(DB.settings.condoName)}, not the Master HOA. ${condoContact()}</div>` : ''}
     <div class="col"><p class="label">What did you notice?</p><div class="pills">${TIPS.map((x) => `<button class="pill ${d.what === x[0] ? 'on' : ''}" data-act="tipwhat" data-v="${x[0]}" style="${d.what === x[0] ? 'background:#5B21B6;border-color:#5B21B6' : ''}">${x[0]}</button>`).join('')}</div></div>
     ${rule ? `<div class="card small" data-en><b style="color:#0F766E">Rule §${rule.sec}</b> · ${esc(rule.text)}</div>` : ''}
     <label class="f">Anything else?<textarea id="tip-note" class="input" placeholder="What you saw and when">${esc(d.note || '')}</textarea></label>
@@ -1929,6 +1949,7 @@ view('/report/tip', () => {
       <p class="small">✓ The homeowner is never shown your name or that a neighbor sent a tip.</p>
       <p class="small">✓ The manager checks it in person first. If a notice goes out, the manager is the person who observed it, not you.</p>
       <p class="small">✓ Tips never appear on the community map.</p></div>
+    <label class="check"><input type="checkbox" id="tip-email" ${d.email ? 'checked' : ''}> Email me a copy (only you get it)</label>
     <p class="tiny muted">The manager can see who sent each tip, which stops neighbor feuds and repeat tips about the same home.</p>
     ${emergencyLine()}
     <div class="sticky-cta"><div class="inner"><button class="btn primary block" style="background:#5B21B6;border-color:#5B21B6" data-act="tipsend">Send privately to the manager</button></div></div>`;
@@ -1939,8 +1960,9 @@ act('tipphoto', (el) => { saveTipDraft(); const f = el.files && el.files[0]; if 
 act('tipsend', () => {
   saveTipDraft(); const d = UI.tip;
   if (!d.addr) { toast('Add the home\'s address'); return; }
-  submitReport({ title: d.what + ' at ' + d.addr, cat: 'Private tip', where: d.addr, x: null, y: null, lat: null, lng: null, desc: d.note || '', urgent: false, photos: d.photos || [], public: false, anon: true }, '/my-reports');
-  UI.tip = null;
+  const tp = UI.tipPin; const tll = tp ? toLatLng(tp.x, tp.y) : null;
+  submitReport({ title: d.what + ' at ' + d.addr, cat: 'Private tip', what: d.what, where: d.addr, x: tp ? tp.x : null, y: tp ? tp.y : null, lat: tll ? tll.lat : null, lng: tll ? tll.lng : null, emailCopy: !!d.email, tipStatus: 'received', desc: d.note || '', urgent: false, photos: d.photos || [], public: false, anon: true }, '/my-reports');
+  UI.tip = null; UI.tipPin = null;
 });
 
 /* ---------- SUBMIT + OFFLINE OUTBOX ---------- */
@@ -1953,7 +1975,7 @@ function submitReport(data, next) {
     if (next) go(next); return null;
   }
   const w = postReport(data);
-  toast(data.public === false ? 'Sent privately to the manager' : 'Posted. You\'ll get updates as it\'s fixed.');
+  toast((data.public === false ? 'Sent privately to the manager' : 'Posted. You\'ll get updates as it\'s fixed.') + (data.emailCopy ? ' A copy was emailed to you (demo).' : ''));
   if (next) go(next);
   return w;
 }
@@ -2045,7 +2067,11 @@ function dur(ms) { const h = Math.round(ms / 3600000); const d = Math.floor(h / 
 view('/issue/:id', (id) => {
   const w = DB.workOrders.find((x) => x.id === id);
   if (!w || !canSee(w)) return shell('Issue', '<div class="card empty">This issue isn\'t available.</div>', { back: '/issues' });
-  const steps = [
+  const steps = !w.public ? [
+    ['Received', w.at],
+    ['Manager checked it in person', w.tipStatus && w.tipStatus !== 'received' ? (w.checkedAt || w.seen || w.at) : null],
+    [w.tipStatus === 'closed-none' ? 'Closed: no violation found' : w.tipStatus === 'closed-notice' ? 'Closed: notice sent' : 'Closed', /^closed/.test(w.tipStatus || '') ? (w.done || w.closedAt || w.at) : null]
+  ] : [
     ['Reported', w.at],
     ['Seen by the manager', w.seen],
     [w.to ? 'Assigned to ' + user(w.to).name : 'Assigned', w.to ? (w.assignedAt || w.seen || w.at) : null],
@@ -2060,11 +2086,14 @@ view('/issue/:id', (id) => {
     <div class="col" style="gap:6px"><div class="row between" style="align-items:flex-start"><h2>${esc(w.title)}</h2>${statusChip(w.status)}</div>
       <p class="small muted">${w.public ? esc(w.where) + ' · ' : ''}#${w.id} · ${esc(w.cat)}</p>
       ${w.desc ? `<p>"${esc(w.desc)}"</p>` : ''}
+      ${w.spot ? `<p class="small"><b>Near:</b> ${esc(w.spot)}</p>` : ''}
+      ${w.outsider ? '<span class="chip c-amber" style="align-self:flex-start">Not a resident (walked in from outside)</span>' : ''}
       <p class="tiny muted">${w.public ? 'Reported by ' + esc(mine ? 'you' : reporterName(w)) + ' · ' + (w.plus || []).length + ' neighbors +1\'d · ' + (w.followers || []).length + ' following' : 'Private tip · only you and the manager see this'}</p></div>
     ${w.public && w.lat != null ? mapHtml([{ lat: w.lat, lng: w.lng, x: w.x, y: w.y, color: w.status === 'done' ? '#0F766E' : '#C2410C' }]) : ''}
     <div class="card col"><p class="label">Timeline</p><div class="tl">${steps.map(([t, at, extra]) => `<div class="st ${at ? '' : 'off'}"><span class="dot"></span><span><b class="small">${esc(t)}</b><br><span class="tiny muted">${at ? fmtWhen(at) + (extra ? ' · ' + extra : '') : 'Not yet'}</span></span></div>`).join('')}</div>
       ${w.done ? `<p class="small bold" style="color:#115E59">Fixed in ${dur(w.done - w.at)}</p>` : ''}</div>
-    ${(w.log || []).length ? `<div class="col"><p class="label">Updates</p>${w.log.slice().reverse().map((l) => `<div class="card small"><p>${esc(l.text)}</p><p class="tiny muted mt4">${fmtWhen(l.at)}</p></div>`).join('')}<p class="tiny muted">Only the manager and vendors post updates.</p></div>` : ''}
+    ${!w.public ? '<p class="tiny muted">You won\'t see letters, fines or what the homeowner said. That stays between the HOA and the owner.</p>' : ''}
+    ${(w.log || []).length && w.public ? `<div class="col"><p class="label">Updates</p>${w.log.slice().reverse().map((l) => `<div class="card small"><p>${esc(l.text)}</p><p class="tiny muted mt4">${fmtWhen(l.at)}</p></div>`).join('')}<p class="tiny muted">Only the manager and vendors post updates.</p></div>` : ''}
     ${w.public && !mine ? `<div class="grid2"><button class="btn ${following ? '' : 'primary'}" data-act="follow" data-v="${w.id}">${following ? 'Following ✓' : 'Follow'}</button>${w.status !== 'done' ? `<button class="btn" data-act="metoo" data-v="${w.id}" ${(w.plus || []).includes(ME.id) ? 'disabled' : ''}>${(w.plus || []).includes(ME.id) ? 'You +1\'d this' : 'Me too +1'}</button>` : ''}</div>` : ''}`;
   return shell('Issue', body, { back: mine ? '/my-reports' : '/issues' });
 });
@@ -2174,7 +2203,9 @@ view('/', () => {
   const waiting = DB.outbox.filter((o) => o.by === ME.id).length;
   const openPub = DB.workOrders.filter((w) => w.public && w.status !== 'done').length;
   const extra = `${waiting ? `<div class="offline">${waiting} report${waiting > 1 ? 's' : ''} saved on your phone. Sends by itself when you're back in service.</div>` : ''}
-    <div class="grid2"><a class="card link" href="#/quick" style="border:2px solid #C2410C"><b class="small" style="color:#C2410C">Mark issue here</b><p class="tiny muted mt4">One tap with GPS</p></a><a class="card link" href="#/issues"><b class="small">Reported issues</b><p class="tiny muted mt4">${openPub} open on the map</p></a></div>`;
+    <div class="grid2"><a class="card link" href="#/quick" style="border:2px solid #C2410C"><b class="small" style="color:#C2410C">Mark issue here</b><p class="tiny muted mt4">One tap with GPS</p></a><a class="card link" href="#/issues"><b class="small">Reported issues</b><p class="tiny muted mt4">${openPub} open on the map</p></a></div>
+    <a class="card link row" href="#/map" style="gap:12px"><span class="av" style="background:#DCFCE7">${ico('pin', '#15803D')}</span><span style="flex:1"><b>Community map</b><br><span class="tiny muted">Pools, playgrounds, courts, ramadas · who covers what</span></span>${ico('chev', '#9AA19E')}</a>
+    ${ME.parcel === 'P5' ? `<a class="card info link small" href="#/covers"><b>You belong to two HOAs.</b> See what the Master HOA and the Parcel 5 Condo HOA each cover.</a>` : ''}`;
   return h.replace('<div class="grid2">', extra + '<div class="grid2">');
 });
 
@@ -2224,7 +2255,8 @@ view('/b/settings', () => {
       <label class="f">Streets in this community are${opt('streets', [['public', 'Public (owned by the town)'], ['private', 'Private (owned by the HOA)']])}</label>
       ${s.streets === 'public' ? `<label class="check"><input type="checkbox" ${s.streetVote ? 'checked' : ''} data-change="set" data-k="streetVote"> Our HOA voted by June 30, 2025 to keep its street parking rules (A.R.S. § 33-1818)</label>
         <p class="tiny muted">${s.streetVote ? 'HOA street parking rules show in the rules search.' : 'Street parking questions go to police. HOA street parking rules are hidden.'}</p>` : '<p class="tiny muted">Street parking, potholes and streetlights are reported to the HOA.</p>'}
-      <label class="f">HOA after-hours emergency number<input class="input" value="${esc(s.emergency)}" data-change="setsel" data-k="emergency" inputmode="tel"></label>
+      <label class="check"><input type="checkbox" ${s.masterRulesP5 ? 'checked' : ''} data-change="set" data-k="masterRulesP5"> Master rules also apply to Parcel 5 homes (send rule tips about Parcel 5 homes to the Master)</label>
+      <label class="f">Urgent HOA problems: phone number<input class="input" value="${esc(s.emergency)}" data-change="setsel" data-k="emergency" inputmode="tel"></label>
       <p class="tiny muted">Shown on every report screen: "Porchlight isn't watched 24/7." The 911 notice lives in the terms of use.</p></div>
     <div class="card col" style="flex:1 1 320px"><h2>Pickup & landscaping</h2>
       ${s.city === 'gilbert' ? `<label class="f">Gilbert pickup zone${opt('zone', Object.keys(GILBERT_ZONES).map((z) => [z, 'Zone ' + z + ' · ' + DOW[GILBERT_ZONES[z]]]))}</label><p class="tiny muted">Sets trash and recycling day and the bulk trash weeks (from Gilbert's ${GILBERT_BULK.year} bulk schedule). Please verify against gilbertaz.gov/bulktrash.</p>` : ''}
@@ -2320,6 +2352,216 @@ view('/dev/map', () => {
 act('mapprov', (el) => { if (el.dataset.v === 'google' && !DB.settings.googleKey) { toast('Paste a Google key first'); return; } DB.settings.mapProvider = el.dataset.v; save(); render(); });
 act('gkeysave', () => { DB.settings.googleKey = val('gkey'); if (!DB.settings.googleKey) DB.settings.mapProvider = 'drawn'; save(); toast(DB.settings.googleKey ? 'Key saved on this device' : 'Key removed'); render(); });
 act('setcenter', (el) => { const v = parseFloat(el.value); if (isNaN(v)) return; DB.settings.center[el.dataset.k] = v; save(); toast('Saved'); render(); });
+
+/* ===== The Gardens community map (Porchlight's own drawing) =====
+   Drawn from the HOA's Park & Ramada Map. Coordinates are map units (1000 x 780).
+   Shapes are approximate until traced over GPS points from the community outline. */
+const GM = {
+  base: "\n <rect width=\"1000\" height=\"780\" fill=\"#E7EBE3\"/>\n <rect x=\"0\" y=\"14\" width=\"1000\" height=\"34\" fill=\"#C9D3DC\"/><text x=\"20\" y=\"36\" font-size=\"13\" font-weight=\"700\" fill=\"#475569\" font-family=\"Inter\">Loop 202 \u00b7 Santan Fwy</text>\n <rect x=\"0\" y=\"744\" width=\"1000\" height=\"26\" fill=\"#FFFFFF\"/><text x=\"20\" y=\"762\" font-size=\"13\" font-weight=\"700\" fill=\"#475569\" font-family=\"Inter\">E Ray Rd</text>\n <rect x=\"10\" y=\"48\" width=\"22\" height=\"696\" fill=\"#FFFFFF\"/><text x=\"26\" y=\"620\" font-size=\"12\" font-weight=\"700\" fill=\"#475569\" font-family=\"Inter\" transform=\"rotate(-90 26 620)\">S Recker Rd</text>\n <rect x=\"968\" y=\"48\" width=\"22\" height=\"696\" fill=\"#FFFFFF\"/><text x=\"983\" y=\"560\" font-size=\"12\" font-weight=\"700\" fill=\"#475569\" font-family=\"Inter\" transform=\"rotate(90 983 560)\">S Wren Dr</text>\n <rect x=\"40\" y=\"60\" width=\"920\" height=\"680\" rx=\"6\" fill=\"#F5F3EC\" stroke=\"#94A3B8\" stroke-width=\"2\"/>\n",
+  parcels: "\n <path d=\"M40,60 H960 V215 H750 V181 H250 V385 H40 Z\" fill=\"#E9D5FF\" fill-opacity=\"0.85\" stroke=\"#7C3AED\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\"/><path d=\"M327,186 H673 Q738,186 738,251 V380 H262 V251 Q262,186 327,186 Z\" fill=\"#DCFCE7\" fill-opacity=\"0.85\" stroke=\"#15803D\" stroke-width=\"1.5\" stroke-dasharray=\"0\"/><path d=\"M262,380 H738 V511 Q738,576 673,576 H327 Q262,576 262,511 Z\" fill=\"#D1FAE5\" fill-opacity=\"0.85\" stroke=\"#047857\" stroke-width=\"1.5\" stroke-dasharray=\"0\"/><path d=\"M744,215 H960 V515 H744 Z\" fill=\"#E0F2FE\" fill-opacity=\"0.85\" stroke=\"#0369A1\" stroke-width=\"1.5\" stroke-dasharray=\"0\"/><path d=\"M744,515 H960 V605 H744 Z\" fill=\"#FEF3C7\" fill-opacity=\"0.85\" stroke=\"#B45309\" stroke-width=\"1.5\" stroke-dasharray=\"0\"/><path d=\"M490,592 H960 V740 H490 Z\" fill=\"#FFE4E6\" fill-opacity=\"0.85\" stroke=\"#BE123C\" stroke-width=\"1.5\" stroke-dasharray=\"0\"/><path d=\"M40,385 H252 V592 H405 V740 H40 Z\" fill=\"#FFEDD5\" fill-opacity=\"0.85\" stroke=\"#C2410C\" stroke-width=\"1.5\" stroke-dasharray=\"0\"/>\n",
+  greens: "<rect x=\"46\" y=\"64\" width=\"64\" height=\"62\" rx=\"10\" fill=\"#A7E3A0\" stroke=\"#6CC46A\" stroke-width=\"1\"/><rect x=\"140\" y=\"150\" width=\"110\" height=\"150\" rx=\"10\" fill=\"#A7E3A0\" stroke=\"#6CC46A\" stroke-width=\"1\"/><rect x=\"286\" y=\"126\" width=\"72\" height=\"44\" rx=\"10\" fill=\"#A7E3A0\" stroke=\"#6CC46A\" stroke-width=\"1\"/><rect x=\"598\" y=\"64\" width=\"104\" height=\"38\" rx=\"10\" fill=\"#A7E3A0\" stroke=\"#6CC46A\" stroke-width=\"1\"/><rect x=\"44\" y=\"318\" width=\"58\" height=\"62\" rx=\"10\" fill=\"#A7E3A0\" stroke=\"#6CC46A\" stroke-width=\"1\"/><rect x=\"750\" y=\"158\" width=\"112\" height=\"56\" rx=\"10\" fill=\"#A7E3A0\" stroke=\"#6CC46A\" stroke-width=\"1\"/><rect x=\"268\" y=\"190\" width=\"92\" height=\"68\" rx=\"10\" fill=\"#A7E3A0\" stroke=\"#6CC46A\" stroke-width=\"1\"/><rect x=\"640\" y=\"190\" width=\"94\" height=\"68\" rx=\"10\" fill=\"#A7E3A0\" stroke=\"#6CC46A\" stroke-width=\"1\"/><rect x=\"640\" y=\"494\" width=\"94\" height=\"72\" rx=\"10\" fill=\"#A7E3A0\" stroke=\"#6CC46A\" stroke-width=\"1\"/><rect x=\"268\" y=\"494\" width=\"92\" height=\"72\" rx=\"10\" fill=\"#A7E3A0\" stroke=\"#6CC46A\" stroke-width=\"1\"/><rect x=\"238\" y=\"590\" width=\"166\" height=\"62\" rx=\"10\" fill=\"#A7E3A0\" stroke=\"#6CC46A\" stroke-width=\"1\"/><rect x=\"636\" y=\"594\" width=\"86\" height=\"48\" rx=\"10\" fill=\"#A7E3A0\" stroke=\"#6CC46A\" stroke-width=\"1\"/>",
+  houses: [[628,118,9,10,2],[659,118,9,10,1],[628,131,9,10,3],[659,131,9,10,0],[628,144,9,10,0],[659,144,9,10,0],[628,157,9,10,2],[659,157,9,10,0],[131,118,9,10,1],[100,131,9,10,0],[131,131,9,10,0],[100,144,9,10,3],[131,144,9,10,3],[100,157,9,10,0],[131,157,9,10,1],[100,170,9,10,0],[131,170,9,10,3],[100,183,9,10,0],[131,183,9,10,0],[100,196,9,10,1],[131,196,9,10,0],[100,209,9,10,3],[131,209,9,10,0],[100,222,9,10,1],[131,222,9,10,0],[100,235,9,10,1],[131,235,9,10,2],[100,248,9,10,3],[131,248,9,10,1],[100,261,9,10,0],[131,261,9,10,2],[100,274,9,10,1],[131,274,9,10,0],[100,287,9,10,1],[131,287,9,10,2],[100,300,9,10,0],[131,313,9,10,0],[131,326,9,10,0],[131,339,9,10,1],[131,352,9,10,3],[131,365,9,10,3],[152,311,10,9,2],[165,311,10,9,3],[178,311,10,9,3],[191,311,10,9,2],[204,311,10,9,2],[217,311,10,9,1],[230,311,10,9,1],[243,311,10,9,1],[46,396,10,9,0],[59,396,10,9,2],[72,396,10,9,3],[85,396,10,9,2],[98,396,10,9,3],[111,396,10,9,2],[124,396,10,9,0],[137,396,10,9,0],[150,365,10,9,3],[150,396,10,9,1],[163,365,10,9,2],[163,396,10,9,1],[176,365,10,9,3],[176,396,10,9,3],[189,365,10,9,0],[189,396,10,9,0],[202,365,10,9,2],[202,396,10,9,2],[215,365,10,9,2],[215,396,10,9,3],[228,365,10,9,3],[228,396,10,9,0],[241,365,10,9,0],[241,396,10,9,2],[867,180,10,9,3],[867,211,10,9,0],[880,180,10,9,0],[880,211,10,9,2],[893,180,10,9,3],[893,211,10,9,2],[885,118,9,10,3],[916,118,9,10,2],[885,131,9,10,0],[916,131,9,10,3],[885,144,9,10,2],[916,144,9,10,1],[885,157,9,10,0],[916,157,9,10,3],[885,170,9,10,0],[916,170,9,10,1],[916,183,9,10,2],[916,196,9,10,1],[916,209,9,10,1],[885,222,9,10,3],[916,222,9,10,3],[885,235,9,10,3],[916,235,9,10,0],[885,248,9,10,1],[916,248,9,10,3],[885,261,9,10,3],[916,261,9,10,2],[885,274,9,10,1],[916,274,9,10,3],[885,287,9,10,2],[916,287,9,10,3],[916,300,9,10,2],[885,313,9,10,3],[916,313,9,10,1],[885,326,9,10,1],[916,326,9,10,0],[885,339,9,10,1],[916,339,9,10,1],[885,352,9,10,1],[916,352,9,10,1],[885,365,9,10,0],[916,365,9,10,3],[916,378,9,10,1],[885,391,9,10,2],[916,391,9,10,2],[885,404,9,10,0],[916,404,9,10,1],[885,417,9,10,3],[916,417,9,10,2],[885,430,9,10,2],[916,430,9,10,1],[885,443,9,10,0],[916,443,9,10,3],[916,456,9,10,3],[885,469,9,10,3],[916,469,9,10,3],[885,482,9,10,3],[916,482,9,10,0],[885,495,9,10,3],[916,495,9,10,3],[885,508,9,10,0],[916,508,9,10,1],[885,521,9,10,0],[916,521,9,10,1],[885,534,9,10,3],[916,534,9,10,1],[885,547,9,10,0],[916,547,9,10,2],[885,560,9,10,0],[916,560,9,10,0],[885,573,9,10,0],[916,573,9,10,1],[885,586,9,10,0],[916,586,9,10,2],[786,280,10,9,0],[786,311,10,9,0],[799,280,10,9,1],[799,311,10,9,3],[812,280,10,9,1],[812,311,10,9,2],[825,280,10,9,2],[825,311,10,9,2],[838,280,10,9,3],[838,311,10,9,0],[851,280,10,9,0],[851,311,10,9,3],[864,280,10,9,3],[864,311,10,9,3],[750,365,10,9,3],[750,396,10,9,2],[763,365,10,9,0],[763,396,10,9,1],[776,365,10,9,0],[776,396,10,9,2],[789,365,10,9,2],[789,396,10,9,3],[802,365,10,9,1],[802,396,10,9,0],[815,365,10,9,1],[815,396,10,9,2],[828,365,10,9,1],[828,396,10,9,0],[841,365,10,9,2],[841,396,10,9,0],[854,365,10,9,2],[854,396,10,9,2],[867,365,10,9,1],[867,396,10,9,2],[786,440,10,9,1],[786,471,10,9,2],[799,440,10,9,1],[799,471,10,9,1],[812,440,10,9,1],[812,471,10,9,3],[825,440,10,9,1],[825,471,10,9,1],[838,440,10,9,3],[838,471,10,9,2],[851,440,10,9,0],[851,471,10,9,0],[864,440,10,9,2],[864,471,10,9,3],[368,195,10,9,2],[368,226,10,9,1],[381,195,10,9,2],[381,226,10,9,3],[394,195,10,9,2],[394,226,10,9,2],[407,195,10,9,0],[407,226,10,9,1],[420,195,10,9,0],[420,226,10,9,1],[433,195,10,9,3],[433,226,10,9,1],[459,195,10,9,2],[459,226,10,9,1],[472,195,10,9,3],[472,226,10,9,0],[485,195,10,9,3],[485,226,10,9,2],[498,195,10,9,0],[498,226,10,9,0],[511,195,10,9,3],[511,226,10,9,1],[524,195,10,9,3],[524,226,10,9,1],[537,195,10,9,3],[537,226,10,9,2],[563,195,10,9,0],[563,226,10,9,3],[576,195,10,9,3],[576,226,10,9,3],[589,195,10,9,0],[589,226,10,9,1],[602,195,10,9,1],[602,226,10,9,1],[615,195,10,9,0],[615,226,10,9,1],[628,195,10,9,3],[628,226,10,9,1],[306,281,10,9,3],[319,281,10,9,2],[332,281,10,9,1],[345,281,10,9,1],[358,281,10,9,0],[371,250,10,9,0],[371,281,10,9,0],[384,250,10,9,1],[384,281,10,9,3],[397,250,10,9,1],[397,281,10,9,1],[410,250,10,9,0],[410,281,10,9,2],[423,250,10,9,1],[423,281,10,9,2],[449,250,10,9,1],[449,281,10,9,2],[462,250,10,9,2],[462,281,10,9,3],[475,250,10,9,1],[475,281,10,9,0],[488,250,10,9,2],[488,281,10,9,3],[501,250,10,9,3],[501,281,10,9,1],[514,250,10,9,1],[514,281,10,9,0],[527,250,10,9,3],[527,281,10,9,1],[540,250,10,9,0],[540,281,10,9,1],[566,250,10,9,1],[566,281,10,9,1],[579,250,10,9,3],[579,281,10,9,0],[592,250,10,9,0],[592,281,10,9,2],[605,250,10,9,3],[605,281,10,9,0],[618,250,10,9,0],[618,281,10,9,1],[631,281,10,9,1],[644,281,10,9,2],[657,281,10,9,0],[670,281,10,9,0],[683,281,10,9,3],[306,310,10,9,0],[306,341,10,9,0],[319,310,10,9,3],[319,341,10,9,2],[332,310,10,9,1],[332,341,10,9,2],[345,310,10,9,3],[345,341,10,9,3],[358,310,10,9,1],[358,341,10,9,2],[371,310,10,9,1],[371,341,10,9,3],[384,310,10,9,1],[384,341,10,9,3],[397,310,10,9,0],[397,341,10,9,3],[410,310,10,9,3],[410,341,10,9,2],[423,310,10,9,0],[423,341,10,9,1],[449,310,10,9,3],[449,341,10,9,0],[462,310,10,9,1],[462,341,10,9,2],[475,310,10,9,0],[475,341,10,9,1],[488,310,10,9,2],[488,341,10,9,1],[501,310,10,9,2],[501,341,10,9,1],[514,310,10,9,3],[514,341,10,9,1],[527,310,10,9,0],[527,341,10,9,3],[540,310,10,9,3],[540,341,10,9,1],[566,310,10,9,1],[566,341,10,9,1],[579,310,10,9,3],[579,341,10,9,3],[592,310,10,9,2],[592,341,10,9,3],[605,310,10,9,1],[605,341,10,9,2],[618,310,10,9,2],[618,341,10,9,0],[631,310,10,9,2],[631,341,10,9,0],[644,310,10,9,2],[644,341,10,9,3],[657,310,10,9,3],[657,341,10,9,0],[670,310,10,9,3],[670,341,10,9,2],[683,310,10,9,2],[683,341,10,9,0],[306,390,10,9,0],[306,421,10,9,1],[319,390,10,9,0],[319,421,10,9,0],[332,390,10,9,2],[332,421,10,9,2],[345,390,10,9,0],[345,421,10,9,1],[358,390,10,9,2],[358,421,10,9,1],[371,390,10,9,3],[371,421,10,9,2],[384,390,10,9,3],[384,421,10,9,1],[397,390,10,9,3],[397,421,10,9,2],[410,390,10,9,0],[410,421,10,9,2],[423,390,10,9,0],[423,421,10,9,1],[449,390,10,9,3],[449,421,10,9,0],[462,390,10,9,2],[462,421,10,9,0],[475,390,10,9,0],[475,421,10,9,2],[488,390,10,9,0],[488,421,10,9,1],[501,390,10,9,0],[501,421,10,9,2],[514,390,10,9,0],[514,421,10,9,3],[527,390,10,9,0],[527,421,10,9,2],[540,390,10,9,3],[540,421,10,9,2],[566,390,10,9,1],[566,421,10,9,0],[579,390,10,9,1],[579,421,10,9,0],[592,390,10,9,1],[592,421,10,9,2],[605,390,10,9,0],[605,421,10,9,1],[618,390,10,9,1],[618,421,10,9,2],[631,390,10,9,2],[631,421,10,9,1],[644,390,10,9,2],[644,421,10,9,3],[657,390,10,9,1],[657,421,10,9,2],[670,390,10,9,2],[670,421,10,9,0],[683,390,10,9,2],[683,421,10,9,0],[306,450,10,9,0],[306,481,10,9,0],[319,450,10,9,1],[319,481,10,9,3],[332,450,10,9,1],[332,481,10,9,3],[345,450,10,9,0],[345,481,10,9,3],[358,450,10,9,3],[358,481,10,9,3],[371,450,10,9,2],[371,481,10,9,1],[384,450,10,9,1],[384,481,10,9,2],[397,450,10,9,1],[397,481,10,9,1],[410,450,10,9,3],[410,481,10,9,2],[423,450,10,9,0],[423,481,10,9,1],[449,450,10,9,0],[449,481,10,9,0],[462,450,10,9,2],[462,481,10,9,3],[475,450,10,9,1],[475,481,10,9,0],[488,450,10,9,0],[488,481,10,9,3],[501,450,10,9,2],[501,481,10,9,1],[514,450,10,9,2],[514,481,10,9,0],[527,450,10,9,3],[527,481,10,9,1],[540,450,10,9,1],[540,481,10,9,2],[566,450,10,9,3],[566,481,10,9,0],[579,450,10,9,2],[579,481,10,9,2],[592,450,10,9,2],[592,481,10,9,2],[605,450,10,9,1],[605,481,10,9,0],[618,450,10,9,2],[618,481,10,9,1],[631,450,10,9,2],[631,481,10,9,1],[644,450,10,9,0],[644,481,10,9,2],[657,450,10,9,3],[657,481,10,9,0],[670,450,10,9,3],[670,481,10,9,2],[683,450,10,9,1],[683,481,10,9,1],[371,510,10,9,0],[371,541,10,9,0],[384,510,10,9,2],[384,541,10,9,0],[397,510,10,9,1],[397,541,10,9,3],[410,510,10,9,0],[410,541,10,9,3],[423,510,10,9,0],[423,541,10,9,2],[449,510,10,9,2],[449,541,10,9,1],[462,510,10,9,0],[462,541,10,9,1],[475,510,10,9,3],[475,541,10,9,2],[488,510,10,9,3],[488,541,10,9,1],[501,510,10,9,2],[501,541,10,9,1],[514,510,10,9,0],[514,541,10,9,3],[527,510,10,9,1],[527,541,10,9,0],[540,510,10,9,1],[540,541,10,9,0],[566,510,10,9,0],[566,541,10,9,0],[579,510,10,9,1],[579,541,10,9,2],[592,510,10,9,0],[592,541,10,9,3],[605,510,10,9,3],[605,541,10,9,0],[618,510,10,9,0],[618,541,10,9,1],[425,296,9,10,3],[456,296,9,10,2],[425,361,9,10,0],[456,361,9,10,3],[425,374,9,10,0],[456,374,9,10,0],[425,439,9,10,0],[456,439,9,10,3],[425,491,9,10,2],[456,491,9,10,0],[425,556,9,10,2],[456,556,9,10,1],[535,296,9,10,1],[566,296,9,10,1],[535,361,9,10,3],[566,361,9,10,3],[535,374,9,10,3],[566,374,9,10,0],[535,439,9,10,3],[566,439,9,10,2],[535,491,9,10,0],[566,491,9,10,1],[535,556,9,10,0],[566,556,9,10,1],[66,420,10,9,2],[66,451,10,9,2],[79,420,10,9,2],[79,451,10,9,1],[92,420,10,9,0],[92,451,10,9,3],[105,420,10,9,0],[105,451,10,9,3],[118,420,10,9,2],[118,451,10,9,0],[131,420,10,9,1],[131,451,10,9,3],[144,420,10,9,2],[144,451,10,9,2],[157,420,10,9,3],[157,451,10,9,3],[170,420,10,9,3],[170,451,10,9,0],[183,420,10,9,1],[183,451,10,9,2],[196,420,10,9,0],[196,451,10,9,3],[209,420,10,9,0],[209,451,10,9,2],[222,420,10,9,3],[222,451,10,9,0],[66,510,10,9,3],[66,541,10,9,2],[79,510,10,9,3],[79,541,10,9,1],[92,510,10,9,1],[92,541,10,9,0],[105,510,10,9,0],[105,541,10,9,1],[118,510,10,9,2],[118,541,10,9,2],[131,510,10,9,1],[131,541,10,9,2],[144,510,10,9,0],[144,541,10,9,2],[157,510,10,9,1],[157,541,10,9,3],[170,510,10,9,3],[170,541,10,9,3],[183,510,10,9,0],[183,541,10,9,1],[196,510,10,9,0],[196,541,10,9,3],[209,510,10,9,3],[209,541,10,9,3],[222,510,10,9,2],[222,541,10,9,1],[66,625,10,9,3],[66,656,10,9,2],[79,625,10,9,3],[79,656,10,9,2],[92,625,10,9,0],[92,656,10,9,2],[105,625,10,9,0],[105,656,10,9,2],[118,625,10,9,2],[118,656,10,9,3],[131,625,10,9,0],[131,656,10,9,1],[144,625,10,9,0],[144,656,10,9,2],[157,625,10,9,2],[157,656,10,9,2],[183,625,10,9,0],[183,656,10,9,3],[196,625,10,9,3],[196,656,10,9,0],[209,625,10,9,2],[209,656,10,9,3],[222,625,10,9,2],[222,656,10,9,0],[235,656,10,9,2],[248,656,10,9,0],[261,656,10,9,0],[274,656,10,9,2],[287,656,10,9,1],[313,656,10,9,1],[326,656,10,9,2],[155,606,9,10,3],[186,606,9,10,2],[155,671,9,10,1],[186,671,9,10,2],[155,684,9,10,3],[186,684,9,10,0],[155,697,9,10,3],[186,697,9,10,1],[155,710,9,10,0],[186,710,9,10,0],[155,723,9,10,3],[186,723,9,10,3],[280,671,9,10,1],[311,671,9,10,2],[280,684,9,10,3],[311,684,9,10,0],[280,697,9,10,1],[311,697,9,10,1],[280,710,9,10,3],[311,710,9,10,3],[280,723,9,10,2],[311,723,9,10,2],[352,663,9,10,2],[383,663,9,10,2],[352,676,9,10,2],[383,676,9,10,3],[352,689,9,10,1],[383,689,9,10,2],[352,702,9,10,3],[383,702,9,10,3],[352,715,9,10,0],[383,715,9,10,1],[511,587,9,10,1],[511,600,9,10,0],[511,613,9,10,1],[511,639,9,10,3],[511,652,9,10,1],[511,665,9,10,3],[511,678,9,10,2],[511,691,9,10,3],[511,717,9,10,3],[750,610,10,9,1],[750,641,10,9,1],[763,610,10,9,1],[763,641,10,9,0],[776,610,10,9,1],[776,641,10,9,2],[802,610,10,9,0],[802,641,10,9,2],[815,610,10,9,1],[815,641,10,9,2],[828,610,10,9,2],[828,641,10,9,1],[841,610,10,9,0],[841,641,10,9,3],[854,610,10,9,3],[854,641,10,9,3],[867,610,10,9,1],[867,641,10,9,3],[880,610,10,9,2],[880,641,10,9,2],[893,610,10,9,0],[893,641,10,9,3],[906,610,10,9,2],[906,641,10,9,2],[919,610,10,9,1],[919,641,10,9,1],[945,610,10,9,0],[945,641,10,9,2],[526,695,10,9,1],[526,726,10,9,3],[539,695,10,9,3],[539,726,10,9,3],[552,695,10,9,3],[552,726,10,9,2],[565,695,10,9,0],[565,726,10,9,1],[578,695,10,9,0],[578,726,10,9,3],[591,695,10,9,3],[591,726,10,9,3],[604,695,10,9,0],[604,726,10,9,0],[617,695,10,9,3],[617,726,10,9,3],[630,695,10,9,3],[630,726,10,9,1],[643,695,10,9,0],[643,726,10,9,1],[656,695,10,9,1],[656,726,10,9,1],[669,695,10,9,0],[669,726,10,9,3],[682,695,10,9,0],[682,726,10,9,0],[695,695,10,9,0],[695,726,10,9,1],[708,695,10,9,1],[708,726,10,9,0],[721,695,10,9,2],[721,726,10,9,1],[734,695,10,9,2],[734,726,10,9,3],[747,695,10,9,0],[747,726,10,9,0],[760,695,10,9,0],[760,726,10,9,2],[773,695,10,9,1],[773,726,10,9,3],[786,695,10,9,2],[786,726,10,9,1],[799,726,10,9,0],[812,695,10,9,0],[812,726,10,9,2],[825,695,10,9,3],[825,726,10,9,2],[838,695,10,9,2],[838,726,10,9,1],[851,695,10,9,3],[851,726,10,9,1],[864,695,10,9,1],[864,726,10,9,0],[877,695,10,9,3],[877,726,10,9,2],[890,695,10,9,0],[890,726,10,9,0],[903,695,10,9,1],[903,726,10,9,3],[916,695,10,9,3],[916,726,10,9,0],[929,726,10,9,2],[942,695,10,9,1],[942,726,10,9,3],[526,605,10,9,2],[526,636,10,9,1],[539,605,10,9,3],[539,636,10,9,0],[552,605,10,9,2],[552,636,10,9,3],[565,605,10,9,2],[565,636,10,9,3],[578,605,10,9,1],[578,636,10,9,0],[591,605,10,9,2],[591,636,10,9,0],[604,605,10,9,1],[604,636,10,9,3],[617,605,10,9,1],[617,636,10,9,2],[780,526,9,10,1],[811,526,9,10,1],[780,539,9,10,3],[811,539,9,10,1],[780,552,9,10,2],[811,552,9,10,2],[780,565,9,10,0],[811,565,9,10,3],[780,578,9,10,1],[811,578,9,10,1],[780,591,9,10,3],[811,591,9,10,3],[780,656,9,10,0],[811,656,9,10,1],[780,669,9,10,3],[811,669,9,10,0],[780,682,9,10,1],[811,682,9,10,0],[946,526,9,10,1],[946,539,9,10,3],[946,552,9,10,0],[946,565,9,10,0],[946,578,9,10,1],[946,591,9,10,3],[915,656,9,10,3],[946,656,9,10,2],[915,669,9,10,0],[946,669,9,10,0],[915,682,9,10,1],[946,682,9,10,2],[112,82,10,9,1],[125,82,10,9,1],[138,82,10,9,3],[151,82,10,9,0],[151,123,10,9,2],[164,82,10,9,3],[164,123,10,9,2],[177,82,10,9,2],[177,123,10,9,3],[190,82,10,9,1],[190,123,10,9,0],[203,82,10,9,0],[203,123,10,9,0],[216,82,10,9,2],[216,123,10,9,0],[229,82,10,9,2],[229,123,10,9,3],[242,82,10,9,0],[242,123,10,9,1],[255,82,10,9,3],[255,123,10,9,2],[268,82,10,9,2],[268,123,10,9,3],[281,82,10,9,0],[294,82,10,9,0],[307,82,10,9,3],[320,82,10,9,1],[333,82,10,9,2],[346,82,10,9,3],[359,82,10,9,1],[359,123,10,9,2],[372,82,10,9,2],[372,123,10,9,3],[385,82,10,9,0],[385,123,10,9,3],[398,82,10,9,1],[398,123,10,9,3],[411,82,10,9,0],[411,123,10,9,3],[424,82,10,9,0],[424,123,10,9,3],[437,82,10,9,0],[437,123,10,9,0],[450,82,10,9,2],[450,123,10,9,1],[463,82,10,9,0],[463,123,10,9,2],[476,82,10,9,2],[476,123,10,9,2],[489,82,10,9,2],[489,123,10,9,0],[502,82,10,9,2],[502,123,10,9,2],[515,82,10,9,2],[515,123,10,9,2],[528,82,10,9,0],[528,123,10,9,0],[541,82,10,9,0],[541,123,10,9,1],[554,82,10,9,0],[554,123,10,9,3],[567,82,10,9,3],[567,123,10,9,3],[580,82,10,9,2],[580,123,10,9,3],[593,123,10,9,3],[606,123,10,9,1],[671,123,10,9,3],[684,123,10,9,1],[697,123,10,9,0],[710,82,10,9,2],[710,123,10,9,1],[723,82,10,9,1],[723,123,10,9,2],[736,82,10,9,2],[736,123,10,9,3],[749,82,10,9,2],[749,123,10,9,0],[762,82,10,9,1],[762,123,10,9,3],[775,82,10,9,1],[775,123,10,9,1],[788,82,10,9,3],[788,123,10,9,0],[801,82,10,9,0],[801,123,10,9,3],[814,82,10,9,2],[814,123,10,9,1],[827,82,10,9,3],[827,123,10,9,0],[840,82,10,9,0],[840,123,10,9,2],[853,82,10,9,0],[853,123,10,9,1],[866,82,10,9,0],[866,123,10,9,3],[879,82,10,9,3],[892,82,10,9,3],[905,82,10,9,1],[918,82,10,9,1],[931,82,10,9,1],[931,123,10,9,3]],
+  roads: "\n <rect x=\"405\" y=\"590\" width=\"85\" height=\"150\" rx=\"8\" fill=\"#86EFAC\" stroke=\"#16A34A\" stroke-width=\"1.5\"/>\n <rect x=\"46\" y=\"64\" width=\"64\" height=\"62\" rx=\"8\" fill=\"#86EFAC\" stroke=\"#16A34A\" stroke-width=\"1.5\"/>\n <circle cx=\"193\" cy=\"209\" r=\"26\" fill=\"#BBF7D0\"/><circle cx=\"315\" cy=\"237\" r=\"26\" fill=\"#BBF7D0\"/><circle cx=\"648\" cy=\"78\" r=\"26\" fill=\"#BBF7D0\"/><circle cx=\"680\" cy=\"237\" r=\"26\" fill=\"#BBF7D0\"/><circle cx=\"685\" cy=\"526\" r=\"26\" fill=\"#BBF7D0\"/><circle cx=\"315\" cy=\"526\" r=\"26\" fill=\"#BBF7D0\"/><circle cx=\"262\" cy=\"618\" r=\"26\" fill=\"#BBF7D0\"/><circle cx=\"66\" cy=\"349\" r=\"26\" fill=\"#BBF7D0\"/>\n <rect x=\"296\" y=\"134\" width=\"48\" height=\"32\" rx=\"8\" fill=\"#BAE6FD\"/><rect x=\"762\" y=\"170\" width=\"48\" height=\"32\" rx=\"8\" fill=\"#BAE6FD\"/><rect x=\"651\" y=\"598\" width=\"48\" height=\"32\" rx=\"8\" fill=\"#BAE6FD\"/>\n <path d=\"M100,112 C300,104 700,104 900,112\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M100,112 C300,104 700,104 900,112\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M648,112 V181\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M648,112 V181\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M335,112 V181\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M335,112 V181\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M120,112 V385\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M120,112 V385\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M120,300 H257\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M120,300 H257\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M40,385 H257\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M40,385 H257\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M744,200 H905\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M744,200 H905\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M905,112 V600\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M905,112 V600\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M780,300 H905\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M780,300 H905\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M744,385 H905\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M744,385 H905\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M780,460 H905\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M780,460 H905\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M310,215 H690\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M310,215 H690\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M300,270 H700\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M300,270 H700\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M300,330 H700\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M300,330 H700\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M300,410 H700\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M300,410 H700\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M300,470 H700\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M300,470 H700\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M300,530 H700\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M300,530 H700\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M445,186 V576\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M445,186 V576\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M555,186 V576\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M555,186 V576\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M60,440 H235\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M60,440 H235\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M60,530 H235\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M60,530 H235\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M60,645 H335\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M60,645 H335\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M175,600 V735\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M175,600 V735\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M300,600 V735\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M300,600 V735\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M372,592 V735\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M372,592 V735\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M500,581 V772\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M500,581 V772\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M744,630 H960\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M744,630 H960\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M520,715 H950\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M520,715 H950\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M520,625 H640\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M520,625 H640\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M650,632 L744,600\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M650,632 L744,600\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M800,520 V715\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M800,520 V715\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M935,520 V715\" stroke=\"#C3CCC6\" stroke-width=\"10\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M935,520 V715\" stroke=\"#FFFFFF\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\"/>\n <rect x=\"257\" y=\"181\" width=\"486\" height=\"400\" rx=\"70\" fill=\"none\" stroke=\"#CBD5CF\" stroke-width=\"16\"/>\n <rect x=\"257\" y=\"181\" width=\"486\" height=\"400\" rx=\"70\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"12\"/>\n <path d=\"M500,581 V772\" stroke=\"#FFFFFF\" stroke-width=\"10\"/>\n <text x=\"447\" y=\"700\" font-size=\"11\" font-weight=\"700\" fill=\"#14532D\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(-90 447 700)\">Sanders Greenbelt</text>\n <g transform=\"translate(925 690)\"><circle r=\"20\" fill=\"#FFFFFF\" stroke=\"#CBD5CF\"/><path d=\"M0,-13 L6,6 L0,2 L-6,6 Z\" fill=\"#1C2321\"/><text y=\"-23\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" font-family=\"Inter\" fill=\"#1C2321\">N</text></g>\n",
+  courts: "<rect x=\"147\" y=\"165\" width=\"32\" height=\"62\" rx=\"2\" fill=\"#D6D3CB\"/><rect x=\"150\" y=\"168\" width=\"26\" height=\"56\" fill=\"#4F9A98\" stroke=\"#fff\" stroke-width=\"1.2\"/><line x1=\"150\" y1=\"196.0\" x2=\"176\" y2=\"196.0\" stroke=\"#fff\" stroke-width=\"1\"/><circle cx=\"163.0\" cy=\"196.0\" r=\"4.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1\"/><rect x=\"159.0\" y=\"168\" width=\"8\" height=\"12\" fill=\"none\" stroke=\"#fff\" stroke-width=\".9\"/><rect x=\"159.0\" y=\"212\" width=\"8\" height=\"12\" fill=\"none\" stroke=\"#fff\" stroke-width=\".9\"/><path d=\"M152,168 V173 A11.0,12 0 0 0 174,173 V168\" fill=\"none\" stroke=\"#fff\" stroke-width=\".9\"/><path d=\"M152,224 V219 A11.0,12 0 0 1 174,219 V224\" fill=\"none\" stroke=\"#fff\" stroke-width=\".9\"/><circle cx=\"163.0\" cy=\"170.5\" r=\"1.6\" fill=\"#F97316\"/><circle cx=\"163.0\" cy=\"221.5\" r=\"1.6\" fill=\"#F97316\"/><rect x=\"750\" y=\"168\" width=\"26\" height=\"30\" rx=\"2\" fill=\"#D6D3CB\"/><rect x=\"752\" y=\"170\" width=\"22\" height=\"26\" fill=\"#4F9A98\" stroke=\"#fff\" stroke-width=\"1.2\"/><rect x=\"759.0\" y=\"170\" width=\"8\" height=\"11.7\" fill=\"none\" stroke=\"#fff\" stroke-width=\".9\"/><path d=\"M754,170 V177.8 A9.0,13.0 0 0 0 772,177.8 V170\" fill=\"none\" stroke=\"#fff\" stroke-width=\".9\"/><circle cx=\"763.0\" cy=\"173\" r=\"1.6\" fill=\"#F97316\"/><rect x=\"58\" y=\"70\" width=\"26\" height=\"32\" rx=\"2\" fill=\"#D6D3CB\"/><rect x=\"60\" y=\"72\" width=\"22\" height=\"28\" fill=\"#4F9A98\" stroke=\"#fff\" stroke-width=\"1.2\"/><rect x=\"67.0\" y=\"72\" width=\"8\" height=\"12.6\" fill=\"none\" stroke=\"#fff\" stroke-width=\".9\"/><path d=\"M62,72 V80.4 A9.0,14.0 0 0 0 80,80.4 V72\" fill=\"none\" stroke=\"#fff\" stroke-width=\".9\"/><circle cx=\"71.0\" cy=\"75\" r=\"1.6\" fill=\"#F97316\"/><rect x=\"338\" y=\"606\" width=\"30\" height=\"36\" rx=\"2\" fill=\"#D6D3CB\"/><rect x=\"340\" y=\"608\" width=\"26\" height=\"32\" fill=\"#4F9A98\" stroke=\"#fff\" stroke-width=\"1.2\"/><rect x=\"349.0\" y=\"608\" width=\"8\" height=\"14.4\" fill=\"none\" stroke=\"#fff\" stroke-width=\".9\"/><path d=\"M342,608 V617.6 A11.0,16.0 0 0 0 364,617.6 V608\" fill=\"none\" stroke=\"#fff\" stroke-width=\".9\"/><circle cx=\"353.0\" cy=\"611\" r=\"1.6\" fill=\"#F97316\"/><rect x=\"292\" y=\"598\" width=\"34\" height=\"46\" rx=\"2\" fill=\"#E7D7B1\" stroke=\"#fff\" stroke-width=\"1.2\"/><line x1=\"292\" y1=\"621\" x2=\"326\" y2=\"621\" stroke=\"#5B4A33\" stroke-width=\"1.2\" stroke-dasharray=\"2 1.5\"/><circle cx=\"753.6\" cy=\"413.8\" r=\"4.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"728.8\" cy=\"476.2\" r=\"4.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"707.7\" cy=\"504.3\" r=\"4.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"650.9\" cy=\"550.7\" r=\"4.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"616.6\" cy=\"567.9\" r=\"4.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"383.4\" cy=\"567.9\" r=\"4.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"349.1\" cy=\"550.7\" r=\"4.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"292.3\" cy=\"504.3\" r=\"4.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"271.2\" cy=\"476.2\" r=\"4.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"246.4\" cy=\"413.8\" r=\"4.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"246.4\" cy=\"348.2\" r=\"4.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"271.2\" cy=\"285.8\" r=\"4.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"292.3\" cy=\"257.7\" r=\"4.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"318.4\" cy=\"232.7\" r=\"4.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"383.4\" cy=\"194.1\" r=\"4.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"500.0\" cy=\"171.3\" r=\"4.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"616.6\" cy=\"194.1\" r=\"4.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"681.6\" cy=\"232.7\" r=\"4.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"707.7\" cy=\"257.7\" r=\"4.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"728.8\" cy=\"285.8\" r=\"4.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"753.6\" cy=\"348.2\" r=\"4.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"76.0\" cy=\"114.6\" r=\"4.1\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"80.0\" cy=\"108.7\" r=\"5.1\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"92.5\" cy=\"84.7\" r=\"4.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"65.9\" cy=\"82.7\" r=\"4.1\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"189.1\" cy=\"181.6\" r=\"4.1\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"173.6\" cy=\"281.2\" r=\"4.0\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"152.4\" cy=\"190.7\" r=\"4.1\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"197.6\" cy=\"245.7\" r=\"3.8\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"191.5\" cy=\"161.1\" r=\"3.6\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"232.5\" cy=\"187.9\" r=\"4.5\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"182.6\" cy=\"277.0\" r=\"4.1\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"150.9\" cy=\"238.9\" r=\"5.3\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"165.0\" cy=\"166.4\" r=\"4.6\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"163.4\" cy=\"239.2\" r=\"5.1\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"211.1\" cy=\"156.9\" r=\"4.9\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"215.6\" cy=\"204.3\" r=\"3.7\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"179.3\" cy=\"162.1\" r=\"5.6\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"149.7\" cy=\"257.0\" r=\"5.4\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"225.8\" cy=\"269.0\" r=\"4.4\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"182.4\" cy=\"241.7\" r=\"3.8\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"149.1\" cy=\"224.4\" r=\"4.6\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"186.0\" cy=\"265.8\" r=\"4.9\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"301.3\" cy=\"149.1\" r=\"4.9\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"315.9\" cy=\"140.7\" r=\"5.6\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"332.1\" cy=\"145.4\" r=\"3.7\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"672.6\" cy=\"93.0\" r=\"4.4\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"605.7\" cy=\"89.9\" r=\"5.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"663.3\" cy=\"80.2\" r=\"4.4\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"690.7\" cy=\"81.3\" r=\"3.9\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"55.2\" cy=\"328.5\" r=\"4.8\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"66.8\" cy=\"362.7\" r=\"3.9\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"52.4\" cy=\"331.1\" r=\"5.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"795.7\" cy=\"189.2\" r=\"5.5\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"829.7\" cy=\"171.6\" r=\"4.3\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"772.2\" cy=\"171.6\" r=\"3.7\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"794.4\" cy=\"197.2\" r=\"5.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"836.5\" cy=\"177.3\" r=\"5.3\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"760.3\" cy=\"204.2\" r=\"4.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"322.6\" cy=\"231.6\" r=\"3.8\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"331.0\" cy=\"234.5\" r=\"5.4\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"325.2\" cy=\"244.0\" r=\"4.8\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"323.2\" cy=\"207.0\" r=\"4.5\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"319.2\" cy=\"198.3\" r=\"5.5\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"286.5\" cy=\"216.1\" r=\"3.9\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"725.6\" cy=\"241.7\" r=\"4.0\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"718.5\" cy=\"243.2\" r=\"4.9\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"700.8\" cy=\"214.2\" r=\"4.4\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"683.4\" cy=\"243.5\" r=\"5.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"699.2\" cy=\"213.3\" r=\"4.1\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"677.9\" cy=\"216.6\" r=\"4.6\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"660.7\" cy=\"196.2\" r=\"5.6\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"684.2\" cy=\"526.8\" r=\"4.8\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"713.2\" cy=\"550.2\" r=\"5.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"678.8\" cy=\"504.0\" r=\"4.3\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"676.0\" cy=\"548.1\" r=\"4.6\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"699.9\" cy=\"502.4\" r=\"3.9\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"721.6\" cy=\"518.8\" r=\"5.0\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"652.6\" cy=\"545.1\" r=\"5.4\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"326.2\" cy=\"547.1\" r=\"3.7\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"279.3\" cy=\"536.8\" r=\"5.0\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"282.8\" cy=\"507.9\" r=\"5.4\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"297.0\" cy=\"548.7\" r=\"5.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"328.9\" cy=\"543.3\" r=\"4.0\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"340.6\" cy=\"536.6\" r=\"4.1\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"299.9\" cy=\"536.8\" r=\"5.4\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"314.3\" cy=\"608.7\" r=\"5.5\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"317.9\" cy=\"625.6\" r=\"4.8\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"280.6\" cy=\"614.6\" r=\"4.0\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"306.1\" cy=\"627.8\" r=\"4.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"294.5\" cy=\"614.8\" r=\"5.2\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"284.7\" cy=\"634.4\" r=\"3.7\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"376.2\" cy=\"644.3\" r=\"4.5\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"324.3\" cy=\"630.4\" r=\"5.4\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"282.8\" cy=\"622.8\" r=\"5.3\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"357.6\" cy=\"614.6\" r=\"4.4\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"300.8\" cy=\"603.3\" r=\"4.3\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"648.0\" cy=\"608.3\" r=\"4.8\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"712.9\" cy=\"610.7\" r=\"4.6\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"664.9\" cy=\"634.8\" r=\"5.3\" fill=\"#4D9A4A\" fill-opacity=\".85\"/><circle cx=\"710.7\" cy=\"632.2\" r=\"5.1\" fill=\"#4D9A4A\" fill-opacity=\".85\"/>",
+  labels: "\n <text x=\"500\" y=\"100\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(0 500 100)\">E Jasper Dr</text><text x=\"500\" y=\"174\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(0 500 174)\">N Garden Circle</text><text x=\"500\" y=\"598\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(0 500 598)\">Garden Circle</text><text x=\"248\" y=\"390\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(-90 248 390)\">W Garden Circle</text><text x=\"758\" y=\"390\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(90 758 390)\">E Garden Circle</text><text x=\"110\" y=\"250\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(-90 110 250)\">S Sabino Dr</text><text x=\"185\" y=\"293\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(0 185 293)\">E Windsor Dr</text><text x=\"150\" y=\"378\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(0 150 378)\">E Orchid Ln</text><text x=\"880\" y=\"193\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(0 825 193)\">E Sheffield Ave</text><text x=\"918\" y=\"420\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(90 918 420)\">S Owl Dr</text><text x=\"842\" y=\"293\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(0 842 293)\">E Windsor Ct</text><text x=\"825\" y=\"378\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(0 825 378)\">E Orchid Ln</text><text x=\"842\" y=\"453\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(0 842 453)\">S Gail Ct</text><text x=\"370\" y=\"263\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(0 370 263)\">E Windsor Dr</text><text x=\"370\" y=\"323\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(0 370 323)\">E Baylor Ln</text><text x=\"370\" y=\"403\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(0 370 403)\">E Orchid Ln</text><text x=\"370\" y=\"463\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(0 370 463)\">E Gail Dr</text><text x=\"370\" y=\"523\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(0 370 523)\">E Betsy Ln</text><text x=\"436\" y=\"300\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(-90 436 300)\">S Pheasant Dr</text><text x=\"566\" y=\"470\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(90 566 470)\">S Longspur Ln</text><text x=\"140\" y=\"433\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(0 140 433)\">E Gail Ct</text><text x=\"140\" y=\"523\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(0 140 523)\">E Betsy Ct</text><text x=\"190\" y=\"638\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(0 190 638)\">E Constitution Dr</text><text x=\"511\" y=\"690\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(90 511 690)\">S Sanders Dr</text><text x=\"850\" y=\"623\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(0 850 623)\">E Constitution Dr</text><text x=\"700\" y=\"708\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(0 700 708)\">E Spawn Ln</text><text x=\"580\" y=\"618\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(0 580 618)\">E Cannon Ln</text><text x=\"811\" y=\"600\" font-size=\"10\" font-weight=\"600\" fill=\"#64748B\" font-family=\"Inter\" text-anchor=\"middle\" transform=\"rotate(90 811 600)\">S Jacana Ln</text>\n"
+};
+
+/* ---------- amenities (map units) ---------- */
+const AMEN = [
+  { id: 'R1', type: 'ramada', name: 'Ramada 1 · NW P5', x: 193, y: 209, p: 'P5' }, { id: 'R2', type: 'ramada', name: 'Ramada 2 · NW P6', x: 315, y: 237, p: 'P6' },
+  { id: 'R3', type: 'ramada', name: 'Ramada 3 · N P5', x: 648, y: 78, p: 'P5' }, { id: 'R4', type: 'ramada', name: 'Ramada 4 · NE P6 (NE Park)', x: 680, y: 237, p: 'P6' },
+  { id: 'R5', type: 'ramada', name: 'Ramada 5 · SE P4', x: 685, y: 526, p: 'P4' }, { id: 'R6', type: 'ramada', name: 'Ramada 6 · SW P4', x: 315, y: 526, p: 'P4' },
+  { id: 'R7', type: 'ramada', name: 'Ramada 7 · SW P1', x: 262, y: 618, p: 'P1' }, { id: 'R8', type: 'ramada', name: 'Ramada 8 · West P5', x: 66, y: 349, p: 'P5' },
+  { id: 'QA', type: 'pool', name: 'Pool A · NW pool', x: 320, y: 150, p: 'P5', addr: 'S Swallow Ln & E Jasper Dr' },
+  { id: 'QB', type: 'pool', name: 'Pool B · NE pool', x: 786, y: 186, p: 'P5', addr: 'E Sheffield Ave' },
+  { id: 'QC', type: 'pool', name: 'Pool C · SE pool', x: 675, y: 614, p: 'P2', addr: 'E Liberty Ln' },
+  { id: 'PG4', type: 'play', name: 'Playground · Ramada 4 (NE Park)', x: 650, y: 268, p: 'P6', addr: '1349 S Avocet St' },
+  { id: 'PG2', type: 'play', name: 'Playground · Ramada 2', x: 345, y: 262, p: 'P6', addr: '1346 S Swallow Ln' },
+  { id: 'PG5', type: 'play', name: 'Playground · Ramada 5', x: 655, y: 500, p: 'P4', addr: '1497 S Avocet St' },
+  { id: 'PG3', type: 'play', name: 'Playground · Ramada 3', x: 690, y: 92, p: 'P5', addr: '4262 E Jasper Dr' },
+  { id: 'PG6', type: 'play', name: 'Playground · Ramada 6', x: 345, y: 500, p: 'P4', addr: '1490 S Swallow Ln' },
+  { id: 'CNW', type: 'court', name: 'Full basketball court · NW Court', x: 163, y: 196, p: 'P5', addr: 'Field by Pool A' },
+  { id: 'CNE', type: 'court', name: 'Basketball half court · NE Court', x: 763, y: 183, p: 'P5', addr: 'Next to Pool B' },
+  { id: 'CNP', type: 'court', name: 'Basketball half court · NW Park', x: 72, y: 86, p: 'P5', addr: 'Far NW corner by Recker Rd' },
+  { id: 'CSW', type: 'court', name: 'Basketball half court · SW Court', x: 353, y: 624, p: 'P1', addr: 'Off E Constitution Dr' },
+  { id: 'VSW', type: 'vball', name: 'Sand volleyball · SW Court', x: 309, y: 621, p: 'P1', addr: 'Next to the SW half court' },
+  { id: 'GB', type: 'park', name: 'Sanders Greenbelt', x: 447, y: 665, p: 'G', addr: 'Off S Sanders Dr' },
+  { id: 'NWP', type: 'park', name: 'NW Park', x: 78, y: 95, p: 'P5', addr: 'Far NW corner by Recker Rd' }
+];
+const AMEN_STYLE = { ramada: ['#DC2626', 'Ramada'], pool: ['#7C3AED', 'Pool'], play: ['#0891B2', 'Playground'], court: ['#EA580C', 'Basketball'], vball: ['#B45309', 'Volleyball'], park: ['#16A34A', 'Park'] };
+const PARCEL_POLY = {
+  P5: [[40, 60], [960, 60], [960, 215], [750, 215], [750, 181], [250, 181], [250, 385], [40, 385]],
+  P6: [[262, 186], [738, 186], [738, 380], [262, 380]], P4: [[262, 380], [738, 380], [738, 576], [262, 576]],
+  P7: [[744, 215], [960, 215], [960, 515], [744, 515]], P3: [[744, 515], [960, 515], [960, 605], [744, 605]],
+  P2: [[490, 592], [960, 592], [960, 740], [490, 740]], G: [[405, 590], [490, 590], [490, 740], [405, 740]],
+  P1: [[40, 385], [252, 385], [252, 592], [405, 592], [405, 740], [40, 740]]
+};
+function inPoly(x, y, poly) { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) c = !c; } return c; }
+function parcelAt(x, y) { for (const k of ['G', 'P5', 'P6', 'P4', 'P7', 'P3', 'P2', 'P1']) if (inPoly(x, y, PARCEL_POLY[k])) return k; return null; }
+function amenityNear(x, y, r) { let best = null, bd = r; AMEN.forEach((a) => { const d = Math.hypot(a.x - x, a.y - y); if (d <= bd) { bd = d; best = a; } }); return best; }
+function condoSpot(xy) { const x = xy.x * 10, y = xy.y * 7.8; return parcelAt(x, y) === 'P5' && !amenityNear(x, y, 45); }
+function condoContact() { return 'Their manager may also be Focus HOA (same phone in listings): <a href="tel:6026359777">(602) 635-9777</a>. Please confirm.'; }
+function condoBox() {
+  return `<div class="townbox" style="background:#F5F3FF;border-color:#DDD6FE"><span class="label" style="color:#5B21B6">Your condo association handles this</span>
+    <p class="small"><b>${esc(DB.settings.condoName)}</b> runs Parcel 5's buildings, roofs, condo streets and parking, condo landscaping and condo rules. Porchlight reports go to the Master HOA, which doesn't run Parcel 5.</p>
+    <p class="small">${condoContact()}</p><a class="btn block" href="#/covers">What each HOA covers</a></div>`;
+}
+function condoModal() {
+  modal(`<h2>This spot is in Parcel 5</h2><p class="small">This area is run by the <b>${esc(DB.settings.condoName)}</b>. Leaks, trash or damage at condo buildings, condo streets and condo landscaping go to them, not the Master HOA.</p>
+    <p class="small">${condoContact()}</p>
+    <button class="btn primary block" data-act="close">OK, I'll contact Parcel 5</button>
+    <button class="btn block" data-act="p5override">It's at a pool, park, court or ramada</button>`);
+}
+act('p5override', () => { if (UI.rep) UI.rep.p5ok = true; closeModal(); ACT.repsubmit(); });
+function spotNote(pin) {
+  const xy = toXY(pin.lat, pin.lng); const x = xy.x * 10, y = xy.y * 7.8;
+  const a = amenityNear(x, y, 45); const par = parcelAt(x, y);
+  if (a) return `<div class="card ok small"><b>Near ${esc(a.name)}</b> · run by the Master HOA${a.p === 'P5' ? ', even though it sits in Parcel 5' : ''}.</div>`;
+  if (par === 'P5') return `<div class="card info small"><b>This spot is in Parcel 5.</b> Condo buildings, streets and landscaping here are run by the ${esc(DB.settings.condoName)}, not the Master HOA. Pools, parks, courts and ramadas are still Master.</div>`;
+  return par ? `<div class="card small" style="background:#F6F5F1">In ${esc(par === 'G' ? 'Sanders Greenbelt' : parcelLabel(par))} · Master HOA</div>` : '';
+}
+function petWasteFields(d) {
+  d.ev = d.ev || [];
+  return `<div class="card col" style="gap:8px"><label class="check"><input type="checkbox" id="pw-out" ${d.outsider ? 'checked' : ''}> The dog walker wasn't a resident (came in from outside)</label></div>
+    <div class="card col" style="gap:10px;background:#F5F3FF;border-color:#DDD6FE"><b style="color:#5B21B6">Private evidence (manager only)</b>
+      <div class="row wrap">${d.ev.map((f) => f.img ? `<img src="${f.img}" alt="Evidence photo" style="width:64px;height:56px;object-fit:cover;border-radius:10px">` : `<span class="chip c-indigo">Video · ${esc(f.name)}</span>`).join('')}
+        <label class="btn sm" style="border-style:dashed">+ Photo or video<input type="file" accept="image/*,video/*" class="hidden" data-change="pwev"></label></div>
+      <p class="small" style="color:#4C1D95">Photos and videos of a person go only to the manager. They never appear on the map or to other neighbors.</p>
+      <label class="f">Do you know which home? (optional)<input id="pw-home" class="input" value="${esc(d.evHome || '')}" placeholder="Street and house number"></label>
+      <div class="col" style="gap:6px"><b class="small">How can the manager use your evidence?</b>
+        <label class="check"><input type="radio" name="pwuse" data-change="pwuse" value="background" ${d.evUse !== 'notice' ? 'checked' : ''}> Background only. Your name is never shared.</label>
+        <label class="check"><input type="radio" name="pwuse" data-change="pwuse" value="notice" ${d.evUse === 'notice' ? 'checked' : ''}> OK to use for a violation notice. If the owner disputes it, Arizona law may require the HOA to share your name as the person who saw it.</label></div></div>`;
+}
+act('pwev', (el) => { saveReportDraft(); const f = el.files && el.files[0]; if (!f) return; if (/^video/.test(f.type)) { UI.rep.ev.push({ name: f.name, video: true }); render(); } else shrinkImage(f, 640, (u) => { UI.rep.ev.push({ img: u, name: f.name }); render(); }); });
+act('pwuse', (el) => { saveReportDraft(); UI.rep.evUse = el.value; });
+act('tippick', (el, e) => { const r = el.getBoundingClientRect(); UI.tipPin = { x: Math.round((e.clientX - r.left) / r.width * 1000) / 10, y: Math.round((e.clientY - r.top) / r.height * 1000) / 10 }; if (typeof saveTipDraft === 'function' && UI.tip) saveTipDraft(); render(); });
+
+/* ---------- drawing the Gardens map ---------- */
+let HOUSES_SVG = null;
+function housesSvg() { if (!HOUSES_SVG) { const roofs = ['#D9C9B4', '#CDBBA4', '#E2D5C3', '#C9B79F']; HOUSES_SVG = GM.houses.map(([x, y, w, h, c]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.2" fill="${roofs[c]}" stroke="#B8A58C" stroke-width=".5"/>`).join(''); } return HOUSES_SVG; }
+const HOT_ZONES = [{ id: 'wall', name: 'Garden Circle wall (north)', r: [300, 186, 400, 30], lx: 500, ly: 165 }, { id: 'wren', name: 'Wren Dr edge', r: [925, 215, 40, 525], lx: 900, ly: 440 }];
+function hotStats() {
+  const now = Date.now(), m = 30 * DAY;
+  return HOT_ZONES.map((z) => {
+    const inZ = (w) => { const x = w.x * 10, y = w.y * 7.8; return w.cat === 'Pet waste' && x >= z.r[0] - 20 && x <= z.r[0] + z.r[2] + 20 && y >= z.r[1] - 20 && y <= z.r[1] + z.r[3] + 20; };
+    const all = DB.workOrders.filter(inZ); const cur = all.filter((w) => now - w.at < m), prev = all.filter((w) => now - w.at >= m && now - w.at < 2 * m);
+    return Object.assign({}, z, { count: cur.length, prev: prev.length, reporters: new Set(cur.map((w) => w.by)).size, outsiders: cur.filter((w) => w.outsider).length, evidence: cur.filter((w) => w.evidence), list: cur, note: (DB.hotNotes || {})[z.id] });
+  });
+}
+function gardensDraw(pins, opts) {
+  const o = Object.assign({ parcels: true, amen: true, labels: false, hot: false, focus: 'all' }, opts);
+  const dimOver = (keys) => `<svg viewBox="0 0 1000 780" width="100%" height="100%" style="position:absolute;inset:0;pointer-events:none">${keys.map((k) => `<path d="M${PARCEL_POLY[k].map((p) => p.join(',')).join(' L')} Z" fill="#F6F5F1" fill-opacity=".78"/>`).join('')}</svg>`;
+  const amen = o.amen ? AMEN.filter((a) => !o.types || o.types.includes(a.type)).map((a) => { const [c, l] = AMEN_STYLE[a.type]; const lab = a.type === 'ramada' ? a.id.slice(1) : a.type === 'pool' ? a.id.slice(1) : a.type === 'court' && a.id === 'CNW' ? 'Full' : ''; const tag = o.clickable ? 'button' : 'span';
+    return `<${tag} ${o.clickable ? `data-act="amen" data-v="${a.id}"` : ''} class="amk" title="${esc(a.name)}" aria-label="${esc(a.name)}" style="left:${a.x / 10}%;top:${a.y / 7.8}%;background:${c};${o.focus === 'p5' ? 'opacity:.35;' : ''}">${lab || l[0]}</${tag}>`; }).join('') : '';
+  const hot = o.hot ? hotStats().filter((z) => z.count >= 3).map((z) => `<span class="hotz" style="left:${z.r[0] / 10}%;top:${z.r[1] / 7.8}%;width:${z.r[2] / 10}%;height:${z.r[3] / 7.8}%"></span><span class="hotl" style="left:${z.lx / 10}%;top:${z.ly / 7.8}%">Pet waste · ${esc(z.name)} · ${z.count} this month${z.count > z.prev ? ' ↑' : ''}</span>`).join('') : '';
+  const you = o.you ? toXY(o.you.lat, o.you.lng) : null;
+  const vis = (p) => p.x >= 0 && p.x <= 100 && p.y >= 0 && p.y <= 100;
+  return `<div class="map gdraw ${o.pick ? 'pick' : ''}" ${o.pick ? `data-act="${o.pickAct || 'mappick'}" role="button" aria-label="Tap the map to drop a pin"` : (o.clickable ? '' : 'aria-hidden="true"')}>
+    <svg viewBox="0 0 1000 780" width="100%" height="100%" style="position:absolute;inset:0" aria-hidden="true">${GM.base}${o.parcels ? GM.parcels : ''}${GM.greens}${housesSvg()}${GM.roads}${GM.courts}${o.labels ? GM.labels : ''}</svg>
+    ${o.focus === 'master' ? dimOver(['P5']) : o.focus === 'p5' ? dimOver(['P6', 'P4', 'P7', 'P3', 'P2', 'P1', 'G']) : ''}
+    ${hot}${amen}
+    ${you && vis(you) ? `<span class="you" style="left:${you.x}%;top:${you.y}%"></span>` : ''}
+    ${o.home ? `<span class="homek" style="left:${o.home.x / 10}%;top:${o.home.y / 7.8}%">My home</span>` : ''}
+    ${pins.filter(vis).map((p) => `<span class="pin" style="left:${p.x}%;top:${p.y}%;background:${p.color || '#C2410C'}">${p.label || ''}</span>`).join('')}
+    ${o.note ? `<span class="mapnote">${o.note}</span>` : ''}
+  </div>`;
+}
+
+/* ---------- Community map screen ---------- */
+function walkMin(a) { if (ME.hx == null) return null; const ft = Math.hypot(a.x - ME.hx, a.y - ME.hy) * 2; return Math.max(1, Math.round(ft / 270)); }
+const TYPE_ORDER = [['court', 'Courts'], ['vball', 'Courts'], ['pool', 'Pools'], ['play', 'Playgrounds'], ['park', 'Parks'], ['ramada', 'Ramadas']];
+view('/map', () => {
+  const st = UI.mp || (UI.mp = { parcels: true, amen: true, hot: true, labels: false, focus: 'all', types: null });
+  const types = st.types;
+  const chip = (k, l) => `<button class="pill ${st[k] ? 'on' : ''}" style="min-height:34px" data-act="mpt" data-v="${k}">${l}</button>`;
+  const tchip = (t, l) => `<button class="pill ${types && types.includes(t) ? 'on' : ''}" style="min-height:34px" data-act="mptype" data-v="${t}">${l}</button>`;
+  const openPins = DB.workOrders.filter((w) => w.public && w.status !== 'done' && w.cat !== 'Pet waste' && w.x != null).map((w) => ({ x: w.x, y: w.y, color: '#EA580C', label: '!' }));
+  const groups = {}; AMEN.forEach((a) => { const g = TYPE_ORDER.find((t) => t[0] === a.type)[1]; (groups[g] = groups[g] || []).push(a); });
+  const finder = Object.keys(groups).map((g) => `<p class="label mt8">${g}</p>` + groups[g].map((a) => ({ a, m: walkMin(a) })).sort((p, q) => (p.m || 0) - (q.m || 0)).map(({ a, m }) => `<button class="card link row" style="text-align:left;padding:10px 14px" data-act="amen" data-v="${a.id}"><span style="width:10px;height:10px;border-radius:5px;background:${AMEN_STYLE[a.type][0]};flex:none"></span><span style="flex:1;min-width:0"><b class="small">${esc(a.name)}</b><br><span class="tiny muted">${esc(a.addr || (a.p === 'P5' ? 'In Parcel 5, run by the Master HOA' : 'Run by the Master HOA'))}</span></span>${m ? `<span class="tiny bold" style="color:#0F766E;white-space:nowrap">≈ ${m} min walk</span>` : ''}</button>`).join('')).join('');
+  const focusMsg = st.focus === 'master' ? 'Master HOA covers Parcels 1, 2, 3, 4, 6 and 7, plus every park, ramada, pool, playground and court, including the ones inside Parcel 5.' : st.focus === 'p5' ? `The ${esc(DB.settings.condoName)} covers Parcel 5's condo homes, buildings, roofs, condo streets, parking and landscaping. The faded pools, courts and ramadas inside it belong to the Master HOA.` : '';
+  const body = `
+    <div class="seg"><button class="${st.focus === 'all' ? 'on' : ''}" data-act="mpfocus" data-v="all">Everything</button><button class="${st.focus === 'master' ? 'on' : ''}" data-act="mpfocus" data-v="master">Master HOA</button><button class="${st.focus === 'p5' ? 'on' : ''}" data-act="mpfocus" data-v="p5">Parcel 5 Condo HOA</button></div>
+    ${gardensDraw(st.amen ? openPins : [], { parcels: st.parcels, amen: st.amen, hot: st.hot, labels: st.labels, focus: st.focus, clickable: true, types: types, home: ME.hx != null ? { x: ME.hx, y: ME.hy } : null })}
+    ${focusMsg ? `<div class="card info small">${focusMsg} <a href="#/covers">What each HOA covers</a></div>` : ''}
+    <div class="row wrap" style="gap:6px">${chip('parcels', 'Parcels')}${chip('amen', 'Amenities')}${chip('hot', 'Hot spots')}${chip('labels', 'Street names')}</div>
+    <div class="row wrap" style="gap:6px">${tchip('court', 'Basketball')}${tchip('vball', 'Volleyball')}${tchip('pool', 'Pools')}${tchip('play', 'Playgrounds')}${tchip('ramada', 'Ramadas')}</div>
+    <h2 class="mt8">Things to do in ${esc(hoaShort())}</h2><p class="tiny muted">${ME.hx != null ? 'Walking time from your home, approximate.' : ''} Tap one to see it on the map.</p>
+    ${finder}
+    <p class="tiny muted center">Map drawn by Porchlight from the HOA's Park & Ramada Map. Shapes are approximate until lined up with GPS.</p>`;
+  return shell('Community map', body, { back: '/' });
+});
+act('mpt', (el) => { UI.mp[el.dataset.v] = !UI.mp[el.dataset.v]; render(); });
+act('mpfocus', (el) => { UI.mp.focus = el.dataset.v; render(); });
+act('mptype', (el) => { const t = el.dataset.v; const cur = UI.mp.types || []; const next = cur.includes(t) ? cur.filter((x) => x !== t) : cur.concat(t, t === 'court' ? [] : []); UI.mp.types = next.length ? next : null; UI.mp.amen = true; render(); });
+act('amen', (el) => {
+  const a = AMEN.find((x) => x.id === el.dataset.v); if (!a) return; const ll = toLatLng(a.x / 10, a.y / 7.8); const m = walkMin(a);
+  const note = a.p === 'P5' ? 'It sits inside Parcel 5, but the Master HOA runs it, not the condo association.' : 'Run by the Master HOA.';
+  modal(`<span class="chip" style="background:${AMEN_STYLE[a.type][0]};color:#fff;align-self:flex-start">${AMEN_STYLE[a.type][1]}</span><h2>${esc(a.name)}</h2>
+    <p class="small muted">${esc(a.addr || '')}${a.addr ? ' · ' : ''}${a.p === 'G' ? 'Sanders Greenbelt' : parcelLabel(a.p)}${m ? ' · ≈ ' + m + ' min walk' : ''}</p><p class="small">${note}</p>
+    ${a.type === 'ramada' ? '<button class="btn block" data-act="toast" data-v="Ramada booking request sent (demo)">Book this ramada</button>' : ''}
+    <button class="btn primary block" data-act="amenreport" data-v="${a.id}">Report a problem here</button>
+    <a class="btn block" href="https://www.google.com/maps/dir/?api=1&destination=${ll.lat},${ll.lng}" target="_blank" rel="noopener">Navigate here</a>
+    <button class="btn" data-act="close">Close</button>`);
+});
+act('amenreport', (el) => { const a = AMEN.find((x) => x.id === el.dataset.v); closeModal(); const x = a.x / 10, y = a.y / 7.8; UI.rep = { cat: a.type === 'pool' ? 'Pool / gate' : 'Damage', photos: [], 'rep-title': '' }; UI.pin = Object.assign({ x, y, gps: false }, toLatLng(x, y)); go('/report/common'); });
+
+/* ---------- What each HOA covers ---------- */
+view('/covers', () => {
+  const body = `
+    <div class="card col" style="border:2px solid #0F766E"><span class="chip c-teal" style="align-self:flex-start">Master HOA</span><h2>${esc(DB.settings.hoaName)}</h2>
+      <ul class="small" style="margin:0;padding-left:18px;line-height:1.7"><li>Parcels 1, 2, 3, 4, 6 and 7</li><li>Every park, ramada, pool, playground and court in the community, including the ones inside Parcel 5 (Pools A and B, Ramadas 1, 3 and 8, the NW Court and NW Park)</li><li>Sanders Greenbelt and common landscaping</li><li>Master dues, Master rules and Master meetings</li></ul>
+      <p class="tiny muted">Managed by ${esc(DB.settings.mgmtName)}.</p></div>
+    <div class="card col" style="border:2px solid #7C3AED"><span class="chip" style="background:#EDE9FE;color:#5B21B6;align-self:flex-start">Parcel 5 Condo HOA</span><h2>${esc(DB.settings.condoName)}</h2>
+      <ul class="small" style="margin:0;padding-left:18px;line-height:1.7"><li>Parcel 5 condo homes and buildings, roofs and exteriors</li><li>Condo streets, parking and condo landscaping</li><li>Condo rules, condo dues and condo board meetings</li></ul>
+      <p class="tiny muted">${condoContact()}</p></div>
+    <div class="card info small"><b>Parcel 5 owners belong to both.</b> They pay Master dues and can attend and speak at Master meetings on Master topics. Condo building and condo rule issues go to the Parcel 5 board's meetings.</div>
+    <a class="btn block" href="#/map">See it on the map</a>`;
+  return shell('What each HOA covers', body, { back: '/' });
+});
+
+/* ---------- board: hot spots ---------- */
+view('/b/hotspots', () => {
+  const z = hotStats();
+  const body = z.map((h) => `<div class="card col" style="gap:10px"><div class="row between"><h2>Pet waste · ${esc(h.name)}</h2>${h.count >= 3 ? '<span class="chip c-red">Hot spot</span>' : '<span class="chip c-gray">Quiet</span>'}</div>
+      <p class="small">${h.count} reports in the last 30 days (${h.prev} the month before) · ${h.reporters} different neighbors${h.outsiders ? ' · ' + h.outsiders + ' say the walker wasn\'t a resident' : ''}</p>
+      ${h.reporters <= 1 && h.count > 2 ? '<p class="small" style="color:#9A3412">Most reports come from one neighbor. Check before acting.</p>' : ''}
+      ${h.evidence.length ? `<div class="card small" style="background:#F5F3FF;border-color:#DDD6FE"><b style="color:#5B21B6">Private evidence · ${h.evidence.length} report${h.evidence.length > 1 ? 's' : ''}</b>${h.evidence.map((w) => `<p class="mt4">${esc(user(w.by) ? user(w.by).name : '?')} · ${w.evidence.files.length} file(s)${w.evidence.home ? ' · says: ' + esc(w.evidence.home) : ''} · <b>${w.evidence.use === 'notice' ? 'OK to use for a notice' : 'Background only, don\'t share name'}</b></p>`).join('')}</div>` : ''}
+      ${h.note ? `<p class="small"><b>What the HOA is doing:</b> ${esc(h.note.text)} <span class="tiny muted">· ${fmtShort(isoDayOf(h.note.at))}</span></p>` : ''}
+      <label class="f">Next step<select class="input" id="hs-${h.id}"><option>Courtesy letter to the home (no reporter named)</option><option>Manager will watch the area first</option><option>Add signs and a waste-bag station</option><option>Contact the apartment complex's management office</option></select></label>
+      <button class="btn primary" data-act="hotsave" data-v="${h.id}">Save &amp; update neighbors</button></div>`).join('') + '<p class="tiny muted center">Closing a report removes its pin from the map. It stays in the history for repeat problems.</p>';
+  return shell('Pet waste hot spots', body, { wide: true, sub: hoaShort() + ' · Board' });
+});
+function isoDayOf(t) { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+act('hotsave', (el) => {
+  const id = el.dataset.v; const text = val('hs-' + id); DB.hotNotes = DB.hotNotes || {}; DB.hotNotes[id] = { text, at: Date.now() };
+  const h = hotStats().find((x) => x.id === id); new Set(h.list.map((w) => w.by)).forEach((u) => notify(u, 'Update on pet waste at ' + h.name + ': ' + text, '/map'));
+  save(); toast('Saved. Neighbors who reported it were updated.'); render();
+});
+
+/* ---------- board: private tips in the order window ---------- */
+(function () {
+  const f = ACT.orderopen;
+  act('orderopen', (el, e) => {
+    f(el, e); const w = DB.workOrders.find((x) => x.id === el.dataset.v); const sh = document.querySelector('#modal .sheet'); if (!w || !sh) return;
+    let extra = '';
+    if (w.public === false) {
+      const same = DB.workOrders.filter((x) => x.public === false && x.where && w.where && x.where.toLowerCase() === w.where.toLowerCase() && Date.now() - x.at < 183 * DAY);
+      const st = w.tipStatus || 'received';
+      extra += `<div class="card small" style="background:#F5F3FF;border-color:#DDD6FE"><b style="color:#5B21B6">Private tip · only managers see this</b><p class="mt4">${same.length} tip${same.length === 1 ? '' : 's'} about this home in the last 6 months${new Set(same.map((x) => x.by)).size < same.length ? ' (some from the same neighbor)' : ''}.</p>
+        <p class="mt4">Status: <b>${{ received: 'Received', checked: 'Checked in person', 'closed-notice': 'Closed · notice sent', 'closed-none': 'Closed · no violation found' }[st]}</b></p>
+        <div class="row wrap mt8"><button class="btn sm" data-act="tipstat" data-v="${w.id}|checked">Checked in person</button><button class="btn sm" data-act="tipstat" data-v="${w.id}|closed-notice">Close: notice sent</button><button class="btn sm" data-act="tipstat" data-v="${w.id}|closed-none">Close: no violation</button></div></div>`;
+    }
+    if (w.evidence) extra += `<div class="card small" style="background:#F5F3FF;border-color:#DDD6FE"><b style="color:#5B21B6">Private evidence</b><div class="row wrap mt4">${w.evidence.files.map((x) => x.img ? `<img src="${x.img}" alt="" style="width:80px;height:64px;object-fit:cover;border-radius:8px">` : `<span class="chip c-indigo">Video · ${esc(x.name)}</span>`).join('')}</div>${w.evidence.home ? `<p class="mt4">Reporter says: ${esc(w.evidence.home)}</p>` : ''}<p class="mt4"><b>${w.evidence.use === 'notice' ? 'OK to use for a notice (name may be shared if disputed)' : 'Background only · don\'t share the reporter\'s name'}</b></p></div>`;
+    if (w.outsider) extra += '<p class="small"><span class="chip c-amber">Reporter says the walker wasn\'t a resident</span></p>';
+    if (extra) sh.insertAdjacentHTML('beforeend', extra);
+  });
+})();
+act('tipstat', (el) => {
+  const [id, st] = el.dataset.v.split('|'); const w = DB.workOrders.find((x) => x.id === id); w.tipStatus = st;
+  if (st === 'checked') w.checkedAt = Date.now(); else { w.status = 'done'; w.done = Date.now(); }
+  notify(w.by, 'Update on your private tip: ' + ({ checked: 'the manager checked it in person.', 'closed-notice': 'closed, a notice was sent.', 'closed-none': 'closed, no violation was found.' }[st]), '/issue/' + w.id);
+  save(); closeModal(); toast('Tip updated. The neighbor who sent it was notified.'); render();
+});
 
 /* ===== Porchlight: English / Español =====
    Resident and renter screens switch to Spanish. HOA rules, CC&Rs and
