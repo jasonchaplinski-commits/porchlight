@@ -179,6 +179,31 @@ table.t tbody th{font-weight:600}
 .mt4{margin-top:4px}.mt8{margin-top:8px}
 .right{text-align:right}
 .center{text-align:center}
+.map .you{position:absolute;width:18px;height:18px;border-radius:9px;background:#2563EB;border:3px solid #fff;box-shadow:0 0 0 10px rgba(37,99,235,.18);transform:translate(-50%,-50%)}
+.map .mapnote{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.92);border-radius:8px;padding:4px 8px;font-size:11px;font-weight:600;max-width:calc(100% - 16px)}
+.map.gmap{height:240px}
+.bigbtn{min-height:64px;font-size:18px;border-radius:16px}
+.who{font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;white-space:nowrap}
+.w-hoa{background:var(--teal-l);color:var(--teal-d)}.w-police{background:var(--indigo-l);color:var(--indigo)}.w-town{background:var(--orange-l);color:var(--orange-d)}.w-tip{background:#EDE9FE;color:#5B21B6}
+.routebtn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;min-height:56px;padding:12px 14px;border-radius:14px;border:1px solid #E6E3DC;background:#fff;font:600 15px Inter,sans-serif;color:var(--ink)}
+.routebtn.on{border:2px solid var(--indigo)}
+.policebox{background:#312E81;color:#fff;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.policebox .btn{background:#fff;color:#312E81;border-color:#fff}
+.policebox .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.townbox{background:#EEF2FF;border:1px solid #C7D2FE;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.townbox .btn.primary{background:#3730A3;border-color:#3730A3}
+.tl{display:flex;flex-direction:column;gap:0;padding-left:4px}
+.tl .st{display:flex;gap:12px;position:relative;padding-bottom:14px}
+.tl .st:before{content:"";position:absolute;left:6px;top:14px;bottom:0;width:2px;background:#D6E9E5}
+.tl .st:last-child:before{display:none}
+.tl .dot{width:14px;height:14px;border-radius:7px;background:var(--teal);flex:none;margin-top:3px;z-index:1}
+.tl .st.off .dot{background:#fff;border:2px solid #C9CFCC}
+.tl .st.off b{color:#8A948F}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ba div{position:relative;height:120px;border-radius:12px;background:#DCE7DE;overflow:hidden}
+.ba img{width:100%;height:100%;object-fit:cover}
+.ba span{position:absolute;left:8px;bottom:8px;background:rgba(28,35,33,.85);color:#fff;font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px}
+.offline{background:#1C2321;color:#fff;border-radius:14px;padding:12px 14px;font-size:14px}
 
 </style>
 </head>
@@ -198,9 +223,9 @@ function ts(offsetMin) { return Date.now() + (offsetMin || 0) * 60000; }
 
 const RULES = [
   { doc: 'Rules & Regulations', sec: '6.1', title: 'Parking: garages and driveways', text: 'Park in your garage or driveway first. Vehicles may not block sidewalks or mailboxes.', tags: 'parking car garage driveway' },
-  { doc: 'Rules & Regulations', sec: '6.2', title: 'Parking: street parking', text: 'No overnight street parking between 2 AM and 6 AM. Guest spots by the park may be used for up to 24 hours.', tags: 'parking street overnight guest' },
+  { doc: 'Rules & Regulations', sec: '6.2', title: 'Parking: street parking', text: 'No overnight street parking between 2 AM and 6 AM. Guest spots by the park may be used for up to 24 hours.', tags: 'parking street overnight guest', street: true },
   { doc: 'Rules & Regulations', sec: '6.3', title: 'Parking: RVs, boats and trailers', text: 'RVs, boats and trailers may park in a driveway for up to 48 hours to load and unload. Longer stays need written approval from the board.', tags: 'parking rv trailer boat camper' },
-  { doc: 'Rules & Regulations', sec: '7.1', title: 'Trash and recycling cans', text: 'Cans must be stored out of sight from the street except on pickup day. Put them out no earlier than 6 PM the night before.', tags: 'trash garbage recycling cans bins' },
+  { doc: 'Rules & Regulations', sec: '7.1', title: 'Trash and recycling cans', text: 'Cans may go to the curb the evening before pickup and must be put away within 24 hours after trash day, out of sight from the street.', tags: 'trash garbage recycling cans bins pickup' },
   { doc: 'Rules & Regulations', sec: '8.1', title: 'Pets', text: 'Pets must be leashed in common areas. Owners must pick up after their pets. No more than 3 pets per household.', tags: 'pets dogs cats leash' },
   { doc: 'Rules & Regulations', sec: '9.1', title: 'Quiet hours', text: 'Quiet hours are 10 PM to 7 AM every day. Construction noise is allowed 7 AM to 6 PM on weekdays and 8 AM to 5 PM on Saturdays.', tags: 'noise quiet hours music construction' },
   { doc: 'Pool & Amenity Rules', sec: '2.1', title: 'Pool hours', text: 'The pool is open 6 AM to 10 PM. No lifeguard on duty. Children under 14 must be with an adult.', tags: 'pool hours swim kids' },
@@ -213,6 +238,42 @@ const RULES = [
   { doc: 'Bylaws', sec: '3.2', title: 'Voting', text: 'Each lot has one vote, cast by the owner of record. Tenants do not vote.', tags: 'vote voting election owner' },
   { doc: 'Bylaws', sec: '4.5', title: 'Open meetings and executive session', text: 'Board meetings are open to members. The board may meet in closed executive session for legal advice, pending litigation, and individual member matters such as delinquencies and violations.', tags: 'meeting executive session open closed' }
 ];
+
+/* Town and city info. Links and phone numbers come from each city's own website. */
+const CITIES = {
+  gilbert: { key: 'gilbert', name: 'Town of Gilbert', short: 'Gilbert', app: 'Gilbert 311', appUrl: 'https://gilbertaz.gov/311',
+    police: '(480) 503-6500', policeTel: '4805036500', trashUrl: 'https://gilbertaz.gov/how-do-i/view/trash-recycling-pickup-schedules',
+    codeUrl: 'https://library.municode.com/az/gilbert/codes/code_of_ordinances',
+    trashNote: 'Holidays never change Gilbert pickup days. Cans out by 5 AM.' },
+  scottsdale: { key: 'scottsdale', name: 'City of Scottsdale', short: 'Scottsdale', app: 'ScottsdaleEZ', appUrl: 'https://ScottsdaleAZ.gov/EZ',
+    police: '(480) 312-5000', policeTel: '4803125000', trashUrl: 'https://www.scottsdaleaz.gov/solid-waste/my-services',
+    codeUrl: 'https://www.scottsdaleaz.gov/your-city',
+    trashNote: 'Pickup only shifts around Thanksgiving, Christmas and New Year\'s Day. Cans out by 5 AM.' }
+};
+/* Gilbert pickup zones and 2026 bulk trash weeks, from the town's 2026 bulk collection flyer (10/2025).
+   Each date is the Monday collection week begins; bulk may go out no sooner than the Saturday before. */
+const GILBERT_ZONES = { A: 1, B: 2, C: 3, D: 4, E: 5 };
+const GILBERT_BULK = {
+  year: 2026, source: 'gilbertaz.gov/bulktrash',
+  A: ['01-19', '02-23', '03-30', '05-04', '06-08', '07-13', '08-17', '09-21', '10-26', '12-07'],
+  B: ['01-26', '03-02', '04-06', '05-11', '06-15', '07-20', '08-24', '09-28', '11-02', '12-14'],
+  C: ['02-02', '03-09', '04-13', '05-18', '06-22', '07-27', '08-31', '10-05', '11-09', '12-28'],
+  D: ['01-05', '02-09', '03-16', '04-20', '05-25', '06-29', '08-03', '09-07', '10-12', '11-16'],
+  E: ['01-12', '02-16', '03-23', '04-27', '06-01', '07-06', '08-10', '09-14', '10-19', '11-30']
+};
+function nextBulk() {
+  const s = DB.settings; if (s.city !== 'gilbert' || !GILBERT_BULK[s.zone]) return null;
+  const today = isoDay(0);
+  for (const md of GILBERT_BULK[s.zone]) {
+    const mon = GILBERT_BULK.year + '-' + md; const d = new Date(mon + 'T12:00:00');
+    const sat = new Date(d.getTime() - 2 * DAY); const satIso = sat.getFullYear() + '-' + String(sat.getMonth() + 1).padStart(2, '0') + '-' + String(sat.getDate()).padStart(2, '0');
+    const end = new Date(d.getTime() + 4 * DAY); const endIso = end.getFullYear() + '-' + String(end.getMonth() + 1).padStart(2, '0') + '-' + String(end.getDate()).padStart(2, '0');
+    if (endIso >= today) return { placeOut: satIso, week: mon, weekEnd: endIso };
+  }
+  return { none: true };
+}
+const ANIMAL = { name: 'Maricopa County Animal Care & Control', phone: '(602) 506-7387', tel: '6025067387' };
+const DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 const SCHEMES = [
   { id: 'A', body: '#D9C8A9', trim: '#F2EDE3', door: '#6B4E31', bn: 'Desert Sand', tn: 'Adobe White', dn: 'Mesquite Brown' },
@@ -321,7 +382,56 @@ let DB;
 function load() {
   try { DB = JSON.parse(localStorage.getItem(KEY)); } catch (e) { DB = null; }
   if (!DB || DB.v !== 1) { DB = seed(); save(); }
+  if (migrate()) save();
 }
+/* Adds newer fields to demo data saved by older versions of the app. */
+function migrate() {
+  let ch = false; const s = DB.settings;
+  const defs = { zone: 'B', city: 'gilbert', streets: 'public', streetVote: false, emergency: '(480) 555-0199', trashDow: 2, recycleDow: 2,
+    payMode: 'portal', mgmtName: 'Desert Peak Management (sample)', mgmtUrl: '', mapProvider: 'drawn', googleKey: '',
+    center: { lat: 33.3021, lng: -111.7389 }, spanLat: 0.006, spanLng: 0.008 };
+  for (const k in defs) if (s[k] === undefined) { s[k] = defs[k]; ch = true; }
+  if (!DB.landscape) {
+    DB.landscape = [{ id: 'L1', area: 'Front entry, park & common areas', dow: 3, every: 1, time: '7 AM–12 PM', note: 'Leaf blowers in use.' },
+      { id: 'L2', area: 'Back walls & retention basins', dow: 3, every: 2, time: '7 AM–12 PM', note: '' }];
+    DB.schedule = DB.schedule.filter((x) => x.kind === 'pool'); ch = true;
+  }
+  if (!DB.outbox) { DB.outbox = []; ch = true; }
+  if (DB.mapLoads === undefined) { DB.mapLoads = 0; ch = true; }
+  if (!DB.communities) {
+    DB.communities = [
+      { id: 'C1', name: 'My community', city: 'gilbert', homes: 830, status: 'setup', steps: [true, false, false, false, false], created: isoDay(0), mine: true },
+      { id: 'C2', name: 'Mesa Vista HOA', city: 'gilbert', homes: 212, status: 'demo', steps: [true, true, true, true, true], created: isoDay(-30), live: true },
+      { id: 'C3', name: 'Scottsdale community (trial)', city: 'scottsdale', homes: 360, status: 'trial', steps: [true, true, true, false, false], created: isoDay(-6) }];
+    ch = true;
+  }
+  if (!DB.users.find((u) => u.id === 'DEV-01')) { DB.users.push({ id: 'DEV-01', name: 'Jason Chaplinski', role: 'developer', status: 'active' }); ch = true; }
+  DB.workOrders.forEach((w) => {
+    if (w.public === undefined) {
+      w.public = w.cat !== 'Private tip'; w.anon = true; w.plus = w.plus || []; w.followers = w.followers || [];
+      if (w.lat == null && w.x != null) { const ll = toLatLng(w.x, w.y); w.lat = ll.lat; w.lng = ll.lng; w.gps = false; }
+      if (w.status !== 'new' && !w.seen) w.seen = w.at + 7200000;
+      if (w.to && !w.assignedAt) w.assignedAt = w.at + 3 * 3600000;
+      ch = true;
+    }
+  });
+  return ch;
+}
+/* Community map math: percent position on the drawn map <-> GPS */
+function toXY(lat, lng) {
+  const s = DB.settings, c = s.center;
+  const x = (lng - (c.lng - s.spanLng / 2)) / s.spanLng * 100, y = ((c.lat + s.spanLat / 2) - lat) / s.spanLat * 100;
+  return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, inside: x >= 0 && x <= 100 && y >= 0 && y <= 100 };
+}
+function toLatLng(x, y) {
+  const s = DB.settings, c = s.center;
+  return { lat: +(c.lat + s.spanLat / 2 - y / 100 * s.spanLat).toFixed(6), lng: +(c.lng - s.spanLng / 2 + x / 100 * s.spanLng).toFixed(6) };
+}
+function city() { return CITIES[DB.settings.city] || CITIES.gilbert; }
+function streetRulesApply() { return DB.settings.streets === 'private' || !!DB.settings.streetVote; }
+function distM(a, b) { const R = 6371000, r = Math.PI / 180; const dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r; const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
+function telHref(p) { return 'tel:' + String(p).replace(/[^0-9+]/g, ''); }
+function LOC() { return (typeof LANG !== 'undefined' && LANG === 'es' && typeof i18nOn === 'function' && i18nOn()) ? 'es-US' : 'en-US'; }
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { console.warn('save failed', e); }
 }
@@ -333,16 +443,16 @@ function setSession(id) { try { id ? localStorage.setItem(SKEY, id) : localStora
 /* ---------- helpers ---------- */
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function money(n) { const neg = n < 0; n = Math.abs(n); return (neg ? '-' : '') + '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
-function fmtDate(iso) { const d = new Date(iso + 'T12:00:00'); return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); }
-function fmtShort(iso) { const d = new Date(iso + 'T12:00:00'); return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
-function fmtTime(t) { return new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
-function fmtWhen(t) { return new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' · ' + fmtTime(t); }
+function fmtDate(iso) { const d = new Date(iso + 'T12:00:00'); return d.toLocaleDateString(LOC(), { weekday: 'short', month: 'short', day: 'numeric' }); }
+function fmtShort(iso) { const d = new Date(iso + 'T12:00:00'); return d.toLocaleDateString(LOC(), { month: 'short', day: 'numeric' }); }
+function fmtTime(t) { return new Date(t).toLocaleTimeString(LOC(), { hour: 'numeric', minute: '2-digit' }); }
+function fmtWhen(t) { return new Date(t).toLocaleDateString(LOC(), { month: 'short', day: 'numeric' }) + ' · ' + fmtTime(t); }
 function ago(t) { const m = Math.round((Date.now() - t) / 60000); if (m < 60) return m + ' min ago'; const h = Math.round(m / 60); if (h < 24) return h + ' hr ago'; return Math.round(h / 24) + ' days ago'; }
 function mmss(sec) { sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
 function uid(p) { return p + Math.random().toString(36).slice(2, 8).toUpperCase(); }
 function user(id) { return DB.users.find((u) => u.id === id); }
 function shortName(u) { if (!u) return ''; if (u.role === 'vendor') return u.name; const p = u.name.split(' '); return p[0] + (p[1] ? ' ' + p[1][0] + '.' : ''); }
-function roleLabel(u) { return { owner: 'Owner', coowner: 'Co-owner', renter: 'Renter', vendor: 'Vendor' }[u.role] || u.role; }
+function roleLabel(u) { return { owner: 'Owner', coowner: 'Co-owner', renter: 'Renter', vendor: 'Vendor', developer: 'Developer' }[u.role] || u.role; }
 function isOwner(u) { return u && (u.role === 'owner' || u.role === 'coowner'); }
 function isBoard(u) { return u && !!u.board; }
 function fullAccess(u) { return isOwner(u); }
@@ -432,7 +542,7 @@ let toastTimer;
 function toast(msg) {
   let t = document.getElementById('toast');
   if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
-  t.textContent = msg; t.classList.remove('hidden');
+  t.textContent = typeof T === 'function' ? T(msg) : msg; t.classList.remove('hidden');
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
 }
 function modal(html) {
@@ -441,6 +551,7 @@ function modal(html) {
   m.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">${html}</div>`;
   m.addEventListener('click', (e) => { if (e.target === m) closeModal(); });
   document.body.appendChild(m);
+  if (typeof i18nApply === 'function') i18nApply(m);
   const f = m.querySelector('input,select,textarea,button'); if (f) setTimeout(() => f.focus(), 30);
 }
 function closeModal() { const m = document.getElementById('modal'); if (m) m.remove(); }
@@ -448,6 +559,10 @@ function closeModal() { const m = document.getElementById('modal'); if (m) m.rem
 /* ---------- navigation per role ---------- */
 function navFor(u) {
   if (!u) return { tabs: [], side: [] };
+  if (u.role === 'developer') {
+    const items = [['/dev', 'Communities', 'chart'], ['/dev/new', 'New community', 'plus'], ['/dev/map', 'Maps & Google key', 'pin']];
+    return { tabs: items.concat([['/more', 'More', 'more']]), side: [['Developer', items], ['Account', [['/more', 'Account', 'user']]]] };
+  }
   if (u.role === 'vendor') {
     const items = [['/jobs', 'Jobs', 'wrench']];
     if (u.id === 'V-BW-01') items.push(['/pool-log', 'Pool log', 'wave']);
@@ -460,13 +575,13 @@ function navFor(u) {
     return { tabs, side };
   }
   if (u.role === 'renter') {
-    const tabs = [['/', 'Home', 'home'], ['/report', 'Report', 'alert'], ['/schedule', 'Schedule', 'cal'], ['/rules', 'Rules', 'doc'], ['/more', 'More', 'more']];
-    const extra = [['/meetings', 'Meetings', 'mic'], ['/id', 'My HOA ID', 'user']];
+    const tabs = [['/', 'Home', 'home'], ['/report', 'Report', 'alert'], ['/schedule', 'This week', 'cal'], ['/rules', 'Rules', 'doc'], ['/more', 'More', 'more']];
+    const extra = [['/issues', 'Reported issues', 'pin'], ['/meetings', 'Meetings', 'mic'], ['/id', 'My HOA ID', 'user']];
     if (DB.settings.renterAmenities) extra.unshift(['/amenities', 'Amenities', 'key']);
     return { tabs, side: [['Resident', tabs.filter((t) => t[0] !== '/more').concat(extra)], ['Account', [['/more', 'More', 'more']]]] };
   }
   const tabs = [['/', 'Home', 'home'], ['/report', 'Report', 'alert'], ['/pay', 'Pay', 'card'], ['/meetings', 'Meetings', 'mic'], ['/more', 'More', 'more']];
-  const side = [['Resident', [['/', 'Home', 'home'], ['/report', 'Report a problem', 'alert'], ['/schedule', 'Service schedule', 'cal'], ['/pay', 'Dues & billing', 'card'], ['/meetings', 'Meetings', 'mic'], ['/amenities', 'Amenities', 'key'], ['/guests', 'Guests', 'guest'], ['/arc', 'Approval requests', 'paint'], ['/rules', 'Rules & documents', 'doc'], ['/renter', 'My rental', 'house'], ['/id', 'My HOA ID', 'user']]], ['Account', [['/more', 'More', 'more']]]];
+  const side = [['Resident', [['/', 'Home', 'home'], ['/report', 'Report a problem', 'alert'], ['/issues', 'Reported issues', 'pin'], ['/schedule', 'This week', 'cal'], ['/pay', 'Dues & billing', 'card'], ['/meetings', 'Meetings', 'mic'], ['/amenities', 'Amenities', 'key'], ['/guests', 'Guests', 'guest'], ['/arc', 'Approval requests', 'paint'], ['/rules', 'Rules & answers', 'doc'], ['/renter', 'My rental', 'house'], ['/id', 'My HOA ID', 'user']]], ['Account', [['/more', 'More', 'more']]]];
   return { tabs, side };
 }
 
@@ -507,7 +622,8 @@ const DEMO_ROLES = [
   { key: 'landlord', id: 'O-4790-01', label: 'Owner who rents out', sub: 'Grace Lin · owns Lot 133', letter: 'L', bg: '#CCFBF1', fg: '#115E59' },
   { key: 'vendor-pool', id: 'V-BW-01', label: 'Vendor · pool', sub: 'BlueWave Pools', letter: 'V', bg: '#FFEDD5', fg: '#9A3412' },
   { key: 'vendor-land', id: 'V-GL-01', label: 'Vendor · landscaping', sub: 'GreenLine Landscape', letter: 'V', bg: '#FFEDD5', fg: '#9A3412' },
-  { key: 'board', id: 'O-4701-01', label: 'Board or manager', sub: 'Dana Brooks · President', letter: 'B', bg: '#1C2321', fg: '#FFFFFF' }
+  { key: 'board', id: 'O-4701-01', label: 'Board or manager', sub: 'Dana Brooks · President', letter: 'B', bg: '#1C2321', fg: '#FFFFFF' },
+  { key: 'dev', id: 'DEV-01', label: 'Developer', sub: 'Jason · all communities', letter: 'D', bg: '#FEF3C7', fg: '#92400E' }
 ];
 function viewLogin() {
   const sel = UI.loginRole || 'owner';
@@ -519,6 +635,7 @@ function viewLogin() {
       <span><b>${r.label}</b><br><span class="small muted">${r.sub}</span></span></button>`).join('')}
     <button class="btn primary block" data-act="login">Continue as ${esc(DEMO_ROLES.find((r) => r.key === sel).label.toLowerCase())}</button>
     <a class="btn" href="#/signup">New here? Request access</a>
+    <div class="seg" aria-label="Language"><button data-act="lang" data-v="en" class="${LANG === 'en' ? 'on' : ''}">English</button><button data-act="lang" data-v="es" class="${LANG === 'es' ? 'on' : ''}">Español</button></div>
     <div class="row between tiny muted"><span>Demo data is saved on this device.</span><button class="btn sm" data-act="reset">Reset demo</button></div>
     <p class="tiny muted center">Created by Jason Chaplinski</p>
   </div></div>`;
@@ -531,7 +648,7 @@ let RENDERING = false, PENDING = false;
 function render() {
   if (RENDERING) { PENDING = true; return; }
   RENDERING = true;
-  try { renderNow(); } finally { RENDERING = false; }
+  try { renderNow(); if (typeof i18nApply === 'function') i18nApply(document.getElementById('app')); } finally { RENDERING = false; }
   if (PENDING) { PENDING = false; setTimeout(render, 0); }
 }
 function renderNow() {
@@ -556,17 +673,20 @@ function renderNow() {
   if (UI.afterRender) { const f = UI.afterRender; UI.afterRender = null; f(); }
 }
 function defaultView() {
+  if (ME.role === 'developer') return VIEWS['/dev'];
   if (ME.role === 'vendor') return VIEWS['/jobs'];
   if (isBoard(ME) && MODE === 'board') return VIEWS['/b'];
   return VIEWS['/'];
 }
 function allowed(p) {
+  if (ME.role === 'developer') return p === '/more' || p === '/inbox' || p === '/dev' || p.startsWith('/dev/');
+  if (p.startsWith('/dev')) return false;
   if (p === '/' || p === '/more' || p === '/inbox' || p === '/id') return ME.role !== 'vendor' || p !== '/';
   if (p.startsWith('/b')) return isBoard(ME);
   if (ME.role === 'vendor') return ['/jobs', '/pool-log', '/vendor-pass', '/more', '/inbox'].some((x) => p === x || p.startsWith(x + '/')) || p.startsWith('/job/');
   if (['/jobs', '/pool-log', '/vendor-pass'].includes(p) || p.startsWith('/job/')) return false;
   if (ME.role === 'renter') {
-    const ok = ['/report', '/schedule', '/rules', '/meetings', '/speak', '/welcome', '/my-reports'];
+    const ok = ['/report', '/schedule', '/rules', '/meetings', '/speak', '/welcome', '/my-reports', '/issues', '/issue', '/quick'];
     if (DB.settings.renterAmenities) ok.push('/amenities');
     return ok.some((x) => p === x || p.startsWith(x + '/'));
   }
@@ -613,8 +733,18 @@ window.addEventListener('storage', (e) => {
 });
 
 /* ===== Porchlight: resident & renter screens ===== */
+/* ---------- MAP: one entry point, two providers ----------
+   Every screen calls mapHtml(). It draws Porchlight's own map unless the
+   developer console turns on Google Maps with a key. Pins carry GPS
+   (lat/lng) so switching providers, or later to OpenStreetMap, only
+   changes this one module. */
+let MAPSEQ = 0;
 function mapHtml(pins, opts) {
   opts = opts || {};
+  pins = pins.map((p) => { const q = Object.assign({}, p); if (q.lat == null && q.x != null) Object.assign(q, toLatLng(q.x, q.y)); if (q.x == null && q.lat != null) Object.assign(q, toXY(q.lat, q.lng)); return q; });
+  if (DB.settings.mapProvider === 'google' && DB.settings.googleKey) return googleMapHtml(pins, opts);
+  const you = opts.you ? Object.assign({}, opts.you, toXY(opts.you.lat, opts.you.lng)) : null;
+  const vis = (p) => p.x >= 0 && p.x <= 100 && p.y >= 0 && p.y <= 100;
   return `<div class="map ${opts.pick ? 'pick' : ''}" ${opts.pick ? 'data-act="mappick" role="button" aria-label="Tap the map to drop a pin"' : 'aria-hidden="true"'}>
     <div class="road" style="left:0;right:0;top:44%;height:18px"></div>
     <div class="road" style="top:0;bottom:0;left:45%;width:18px"></div>
@@ -623,12 +753,48 @@ function mapHtml(pins, opts) {
     <div class="zone" style="left:53%;top:7%;width:24%;height:30%;background:#BFE3F2;color:#155E75">Pool</div>
     <div class="zone" style="left:4%;top:60%;width:34%;height:32%;background:#C9DDBF;color:#3F6212">Park</div>
     <div class="zone" style="left:53%;top:62%;width:24%;height:30%;background:#E9E0F5;color:#5B21B6">Courts</div>
-    ${pins.map((p) => `<span class="pin" style="left:${p.x}%;top:${p.y}%;background:${p.color || '#C2410C'}">${p.label || ''}</span>`).join('')}
+    ${you && vis(you) ? `<span class="you" style="left:${you.x}%;top:${you.y}%"></span>` : ''}
+    ${pins.filter(vis).map((p) => `<span class="pin" style="left:${p.x}%;top:${p.y}%;background:${p.color || '#C2410C'}">${p.label || ''}</span>`).join('')}
+    ${opts.note ? `<span class="mapnote">${opts.note}</span>` : ''}
   </div>`;
+}
+function googleMapHtml(pins, opts) {
+  const id = 'gm' + (++MAPSEQ);
+  const data = { pins: pins.map((p) => ({ lat: p.lat, lng: p.lng, label: String(p.label || ''), color: p.color || '#C2410C' })), pick: !!opts.pick, you: opts.you || null };
+  const prev = UI.afterRender;
+  UI.afterRender = () => { if (prev) prev(); drawGoogle(id, data); };
+  return `<div class="map gmap" id="${id}" role="${opts.pick ? 'button' : 'img'}" aria-label="${opts.pick ? 'Tap the map to drop a pin' : 'Community map'}"><span class="mapnote">Loading Google map…</span></div>`;
+}
+let GLOAD = null;
+function loadGoogle(key) {
+  if (window.google && window.google.maps) return Promise.resolve();
+  if (GLOAD) return GLOAD;
+  GLOAD = new Promise((res, rej) => {
+    window.__plGoogleReady = res;
+    const sc = document.createElement('script');
+    sc.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(key) + '&callback=__plGoogleReady';
+    sc.async = true; sc.onerror = () => { GLOAD = null; rej(new Error('Google Maps did not load')); };
+    window.gm_authFailure = () => { DB.settings.mapProvider = 'drawn'; save(); toast('Google key was refused. Back on the Porchlight map.'); render(); };
+    document.head.appendChild(sc);
+  });
+  return GLOAD;
+}
+function drawGoogle(id, data) {
+  const el = document.getElementById(id); if (!el) return;
+  loadGoogle(DB.settings.googleKey).then(() => {
+    const el2 = document.getElementById(id); if (!el2) return;
+    DB.mapLoads = (DB.mapLoads || 0) + 1; save();
+    const g = window.google.maps; const c = DB.settings.center;
+    const m = new g.Map(el2, { center: data.you || (data.pins[0] ? { lat: data.pins[0].lat, lng: data.pins[0].lng } : c), zoom: 17, mapTypeId: 'hybrid', disableDefaultUI: true, zoomControl: true, gestureHandling: 'cooperative' });
+    data.pins.forEach((p) => new g.Marker({ map: m, position: { lat: p.lat, lng: p.lng }, label: p.label ? { text: p.label, color: '#fff', fontWeight: '700' } : undefined }));
+    if (data.you) new g.Marker({ map: m, position: data.you, icon: { path: g.SymbolPath.CIRCLE, scale: 8, fillColor: '#2563EB', fillOpacity: 1, strokeColor: '#fff', strokeWeight: 3 } });
+    if (data.pick) m.addListener('click', (e) => { const ll = { lat: +e.latLng.lat().toFixed(6), lng: +e.latLng.lng().toFixed(6) }; UI.pin = Object.assign(ll, toXY(ll.lat, ll.lng), { gps: false }); if (typeof saveReportDraft === 'function') saveReportDraft(); render(); });
+  }).catch(() => { DB.settings.mapProvider = 'drawn'; save(); render(); });
 }
 act('mappick', (el, e) => {
   const r = el.getBoundingClientRect();
-  UI.pin = { x: Math.round((e.clientX - r.left) / r.width * 100), y: Math.round((e.clientY - r.top) / r.height * 100) };
+  const x = Math.round((e.clientX - r.left) / r.width * 100), y = Math.round((e.clientY - r.top) / r.height * 100);
+  UI.pin = Object.assign({ x, y, gps: false }, toLatLng(x, y));
   saveReportDraft(); render();
 });
 
@@ -957,11 +1123,11 @@ act('rentsave', () => {
 
 /* ---------- RENTER WELCOME ---------- */
 view('/welcome', () => {
-  const top = RULES.filter((r) => ['6.1', '6.2', '6.3'].includes(r.sec) && r.doc === 'Rules & Regulations');
+  const top = RULES.filter((r) => ['6.1', '6.2', '6.3'].includes(r.sec) && r.doc === 'Rules & Regulations' && (!r.street || streetRulesApply()));
   const body = `
     <div class="card teal"><p class="small" style="color:#CCFBF1">Your landlord invited you</p><h2 style="color:#fff;font-size:22px">Welcome to ${esc(DB.settings.hoaName.replace(' HOA', ''))}</h2><p class="small mt4">Here are the rules neighbors ask about most. Read them now and avoid a violation notice later.</p></div>
-    <div class="card col" style="gap:8px"><div class="row">${ico('pin', '#9A3412')}<h2>Parking</h2></div><ul style="margin:0;padding-left:18px" class="small">${top.map((r) => `<li style="margin:4px 0">${esc(r.text)}</li>`).join('')}</ul><a class="small" href="#/rules">All rules</a></div>
-    <div class="grid2">${[['7.1', 'Trash cans'], ['8.1', 'Pets'], ['9.1', 'Quiet hours'], ['4.1', 'Changes to the home']].map(([s, t]) => { const r = RULES.find((x) => x.sec === s); return `<div class="card"><b class="small">${t}</b><p class="tiny muted mt4">${s === '4.1' ? 'Your landlord must request approval for any changes.' : esc(r.text.split('. ')[0]) + '.'}</p></div>`; }).join('')}</div>
+    <div class="card col" style="gap:8px"><div class="row">${ico('pin', '#9A3412')}<h2>Parking</h2></div><ul style="margin:0;padding-left:18px" class="small" data-en>${top.map((r) => `<li style="margin:4px 0">${esc(r.text)}</li>`).join('')}</ul><a class="small" href="#/rules">All rules</a></div>
+    <div class="grid2">${[['7.1', 'Trash cans'], ['8.1', 'Pets'], ['9.1', 'Quiet hours'], ['4.1', 'Changes to the home']].map(([s, t]) => { const r = RULES.find((x) => x.sec === s); return `<div class="card"><b class="small">${t}</b><p class="tiny muted mt4" ${s === '4.1' ? '' : 'data-en'}>${s === '4.1' ? 'Your landlord must request approval for any changes.' : esc(r.text.split('. ')[0].replace(/\.$/, '')) + '.'}</p></div>`; }).join('')}</div>
     <div class="card info small"><b>Have an idea for parking or the parks?</b> Send it to your landlord. Owners can bring it to the board.</div>
     <button class="btn primary block" data-act="renterack">${ME.rulesAck ? 'Read on ' + fmtShort(ME.rulesAck) + ' ✓' : 'I\'ve read the community rules'}</button>`;
   return shell('Welcome', body, { back: '/' });
@@ -1600,6 +1766,828 @@ act('cilookup', () => { UI.ci.addr = val('ci-addr'); render(); });
 act('cidone', (el) => { const c = UI.ciCount || (UI.ciCount = { o: 0, r: 0, w: 0 }); c[el.dataset.v]++; UI.ci = null; toast('Checked in'); render(); });
 act('ciask', (el) => { const c = UI.ciCount || (UI.ciCount = { o: 0, r: 0, w: 0 }); c.w++; notify(el.dataset.v, 'Someone at the meeting door says they live at your home. Approve them as your representative?', '/meetings'); save(); UI.ci = null; toast('Request sent to the owner'); render(); });
 
+/* ===== Porchlight v2: who-handles-this reporting, GPS pins, offline saving,
+   this week, answers, management-company payments, developer console ===== */
+
+function emergencyLine() {
+  const n = DB.settings.emergency;
+  return `<p class="tiny muted center">Porchlight isn't watched 24/7. HOA after-hours emergency: <a href="${telHref(n)}">${esc(n)}</a></p>`;
+}
+function reporterName(w) {
+  const u = user(w.by);
+  if (!u) return 'a neighbor';
+  if (u.role === 'vendor') return u.name;
+  return w.anon === false ? u.name.split(' ')[0] : 'a neighbor';
+}
+function canSee(w) { return w.public || w.by === ME.id || isBoard(ME); }
+
+/* ---------- WHO HANDLES THIS ---------- */
+function routes() {
+  const priv = DB.settings.streets === 'private';
+  return [
+    { k: 'common', cat: 'Irrigation leak', t: 'Sprinkler, leak or landscaping in a common area', who: 'HOA' },
+    { k: 'common', cat: 'Pool / gate', t: 'Pool, gate, clubhouse or court problem', who: 'HOA' },
+    { k: 'common', cat: 'Lighting', t: 'Light out or damage in a common area', who: 'HOA' },
+    priv ? { k: 'common', cat: 'Parking', t: 'Car parked illegally on our private street', who: 'HOA' } : { k: 'police', id: 'park', t: 'Car parked illegally on the street', who: 'Police' },
+    { k: 'police', id: 'dog', t: 'Barking dog or noise from a neighbor', who: 'Police' },
+    priv ? { k: 'common', cat: 'Damage', t: 'Pothole or sign on our private street', who: 'HOA' } : { k: 'town', id: 'street', t: 'Pothole or street sign on a public street', who: 'Town' },
+    { k: 'town', id: 'trash', t: 'Missed trash or recycling pickup', who: 'Town' },
+    priv ? { k: 'common', cat: 'Lighting', t: 'Streetlight out on our private street', who: 'HOA' } : { k: 'town', id: 'light', t: 'Streetlight out on a public street', who: 'Town' },
+    { k: 'tip', t: "Neighbor's weeds, trash cans or RV", who: 'HOA · private' }
+  ];
+}
+function whoChip(who) { const c = { HOA: 'w-hoa', Police: 'w-police', Town: 'w-town', 'HOA · private': 'w-tip' }[who]; return `<span class="who ${c}">${who === 'Town' ? 'Town' : who}</span>`; }
+function policeBox(id) {
+  const c = city();
+  const head = id === 'dog' ? 'Barking dogs and neighbor noise go to police' : 'Street parking is a police issue, not an HOA issue';
+  const why = id === 'dog' ? `${c.name} handles barking dogs through the police department. The HOA can't cite a neighbor's dog.` : `Your streets belong to the ${c.name}, so the town's parking rules apply. The HOA can't ticket or tow on public streets.`;
+  return `<div class="policebox"><span class="label" style="color:#C7D2FE">Police handle this</span><h2 style="color:#fff">${head}</h2><p class="small">${why}</p>
+    <a class="btn block" href="${telHref(c.police)}">Call ${esc(c.police)}</a><p class="tiny" style="color:#C7D2FE;margin-top:-4px;text-align:center">${esc(c.short)} police non-emergency line</p>
+    <a class="btn ghost block" href="${c.appUrl}" target="_blank" rel="noopener">Report it in ${esc(c.app)}</a>
+    <a class="btn ghost block" href="${c.codeUrl}" target="_blank" rel="noopener">Look up the ${esc(c.short)} town code</a>
+    <p class="tiny" style="color:#C7D2FE">Car blocking a fire hydrant or your driveway: call the non-emergency number.</p></div>`;
+}
+function bulkLine() {
+  const b = nextBulk(); if (!b) return '';
+  if (b.none) return `<p class="small"><b>Bulk trash:</b> Gilbert's ${GILBERT_BULK.year + 1} bulk dates aren't loaded in Porchlight yet. Check the town's bulk trash page.</p>`;
+  if (isoDay(0) >= b.week) return `<p class="small"><b>It's bulk trash week (Zone ${esc(DB.settings.zone)}):</b> pickup can happen any day through ${fmtDate(b.weekEnd)}.</p>`;
+  return `<p class="small"><b>Next bulk trash (Zone ${esc(DB.settings.zone)}):</b> put items out no sooner than ${fmtDate(b.placeOut)} and by 5 AM ${fmtDate(b.week)}. Pickup can happen any day that week.</p><p class="tiny muted">In the street against the curb, 5 ft from cans and cars, no bigger than 10 × 5 × 5 ft.</p>`;
+}
+function townBox(id) {
+  const c = city();
+  const what = { street: 'Potholes and street signs on public streets', trash: 'Trash and recycling pickup', light: 'Streetlights on public streets' }[id] || 'This';
+  return `<div class="townbox"><span class="label" style="color:#3730A3">${esc(c.name)} handles this</span><p class="small"><b>${what} ${id === 'trash' ? 'is' : 'are'} run by the ${esc(c.name)}, not the HOA.</b> Report it to the town and they'll fix it.</p>
+    <a class="btn primary block" href="${c.appUrl}" target="_blank" rel="noopener">Report it in ${esc(c.app)}</a>
+    ${id === 'trash' ? `${bulkLine()}<a class="btn block" href="${c.trashUrl}" target="_blank" rel="noopener">Town pickup schedule</a><p class="tiny muted">${esc(c.trashNote)}</p>` : ''}</div>`;
+}
+
+view('/report', () => {
+  const sel = UI.route;
+  const r = sel != null ? routes()[sel] : null;
+  const pending = DB.outbox.filter((o) => o.by === ME.id).length;
+  const body = `
+    ${pending ? `<div class="offline">${pending} report${pending > 1 ? 's' : ''} saved on your phone. ${pending > 1 ? 'They send' : 'It sends'} by itself when you're back in service.</div>` : ''}
+    <a class="card link row" href="#/quick" style="border:2px solid #C2410C"><span class="av" style="background:#FFEDD5">${ico('pin', '#C2410C')}</span><span style="flex:1"><b>Mark an issue at my location</b><br><span class="small muted">One tap with GPS. Stand at the problem.</span></span>${ico('chev', '#9AA19E')}</a>
+    <div><h2>What's the problem?</h2><p class="small muted mt4">Porchlight sends you to whoever can actually fix it.</p></div>
+    <div class="col" style="gap:8px">${routes().map((x, i) => `<button class="routebtn ${sel === i ? 'on' : ''}" data-act="route" data-v="${i}"><span>${esc(x.t)}</span>${whoChip(x.who)}</button>`).join('')}</div>
+    ${r && r.k === 'police' ? policeBox(r.id) : ''}
+    ${r && r.k === 'town' ? townBox(r.id) : ''}
+    ${emergencyLine()}`;
+  return shell('Report a problem', body, { back: '/' });
+});
+act('route', (el) => {
+  const i = +el.dataset.v; const r = routes()[i];
+  if (r.k === 'common') { UI.rep = { cat: r.cat, photos: [] }; UI.pin = null; UI.route = null; go('/report/common'); return; }
+  if (r.k === 'tip') { UI.tip = { what: 'Weeds / yard', photos: [] }; UI.route = null; go('/report/tip'); return; }
+  UI.route = UI.route === i ? null : i; render();
+  if (UI.route != null) setTimeout(() => { const b = document.querySelector('.policebox,.townbox'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 30);
+});
+
+/* ---------- SHARED-AREA PROBLEM (public on the map) ---------- */
+const CCATS = ['Irrigation leak', 'Landscaping', 'Pool / gate', 'Lighting', 'Damage', 'Parking', 'Other'];
+function nearbyOpen(cat, pin) {
+  if (!pin) return null;
+  return DB.workOrders.filter((w) => w.public && w.status !== 'done' && w.by !== ME.id && w.lat != null)
+    .map((w) => ({ w, d: distM(pin, w) })).filter((x) => x.d < (x.w.cat === cat ? 120 : 45)).sort((a, b) => a.d - b.d).map((x) => x.w)[0] || null;
+}
+function saveReportDraft() {
+  const d = UI.rep || (UI.rep = {});
+  ['rep-title', 'rep-desc'].forEach((id) => { const el = document.getElementById(id); if (el) d[id] = el.value; });
+  const u = document.getElementById('rep-urgent'); if (u) d.urgent = u.checked;
+}
+view('/report/common', () => {
+  const d = UI.rep || (UI.rep = { cat: 'Irrigation leak', photos: [] });
+  if (d.anon === undefined) d.anon = true;
+  const pin = UI.pin;
+  const near = !d.diff && nearbyOpen(d.cat, pin);
+  const first = ME.name.split(' ')[0];
+  const body = `
+    <div class="col"><p class="label">What's wrong?</p>
+      <div class="pills">${CCATS.map((c) => `<button class="pill ${d.cat === c ? 'on' : ''}" data-act="repcat" data-v="${c}">${c}</button>`).join('')}</div></div>
+    <label class="f">Short title<input id="rep-title" class="input" placeholder="e.g. Sprinkler spraying the sidewalk" value="${esc(d['rep-title'] || '')}"></label>
+    <div class="col"><div class="row between"><p class="label">Where is it?</p><button class="btn sm" data-act="usegps">${ico('pin', '#0F766E')} Use my location</button></div>
+      ${mapHtml(pin ? [{ lat: pin.lat, lng: pin.lng, x: pin.x, y: pin.y, color: '#C2410C' }] : [], { pick: true, note: pin && pin.gps ? 'GPS · accurate to about ' + Math.round(pin.acc || 5) + ' m' : '' })}
+      <p class="tiny muted">${pin ? (pin.gps ? 'Pinned with GPS. Tap the map to move it.' : 'Pin dropped. Tap again to move it.') : 'Tap the map, or use your location.'}</p></div>
+    ${near ? `<div class="card warn col" style="gap:8px"><b style="color:#9A3412">Already reported nearby</b><p class="small"><b>${esc(near.title)}</b><br><span class="tiny muted">${fmtWhen(near.at)} · by ${esc(reporterName(near))} · ${(near.plus || []).length} neighbor${(near.plus || []).length === 1 ? '' : 's'} saw it too</span></p>
+      <div class="grid2"><button class="btn primary" data-act="metoo" data-v="${near.id}">Me too, add my +1</button><button class="btn" data-act="repdiff">It's a different problem</button></div></div>` : ''}
+    <div class="col"><p class="label">Photos</p>
+      <div class="row wrap">${(d.photos || []).map((p, i) => `<img src="${p}" alt="Photo ${i + 1}" style="width:84px;height:84px;object-fit:cover;border-radius:12px">`).join('')}
+        <label class="btn" style="width:84px;height:84px;border-style:dashed" aria-label="Add photo">${ico('plus')}<input type="file" accept="image/*" capture="environment" class="hidden" data-change="repphoto"></label></div></div>
+    <label class="f">Describe it<textarea id="rep-desc" class="input" placeholder="What's wrong, and when did you notice it?">${esc(d['rep-desc'] || '')}</textarea></label>
+    <div class="row wrap"><span class="chip c-gray">${fmtWhen(Date.now())} (auto)</span></div>
+    <label class="check"><input type="checkbox" id="rep-urgent" ${d.urgent ? 'checked' : ''}> Urgent: safety issue or water running</label>
+    <div class="card col" style="gap:8px"><b class="small">Neighbors see it as</b>
+      <div class="seg"><button class="${d.anon ? 'on' : ''}" data-act="repanon" data-v="1">A neighbor</button><button class="${!d.anon ? 'on' : ''}" data-act="repanon" data-v="0">${esc(first)} (first name)</button></div>
+      <p class="tiny muted">The manager always sees who reported it.</p></div>
+    ${emergencyLine()}
+    <div class="sticky-cta"><div class="inner"><button class="btn primary block" data-act="repsubmit">Post to the community map</button></div></div>`;
+  return shell('Shared-area problem', body, { back: '/report' });
+});
+act('repanon', (el) => { saveReportDraft(); UI.rep.anon = el.dataset.v === '1'; render(); });
+act('repdiff', () => { saveReportDraft(); UI.rep.diff = true; render(); });
+act('repcat', (el) => { saveReportDraft(); UI.rep.cat = el.dataset.v; UI.rep.diff = false; render(); });
+act('usegps', () => {
+  saveReportDraft();
+  getGps((pos) => { UI.pin = Object.assign({ lat: pos.lat, lng: pos.lng, acc: pos.acc, gps: true }, toXY(pos.lat, pos.lng)); UI.rep.diff = false; render(); if (!toXY(pos.lat, pos.lng).inside) toast('You look outside the community map. The pin keeps your exact GPS spot.'); });
+});
+act('metoo', (el) => {
+  const w = DB.workOrders.find((x) => x.id === el.dataset.v); if (!w) return;
+  w.plus = w.plus || []; w.followers = w.followers || [];
+  if (!w.plus.includes(ME.id)) w.plus.push(ME.id);
+  if (!w.followers.includes(ME.id)) w.followers.push(ME.id);
+  save(); UI.rep = null; UI.pin = null; toast('Added your +1. You\'ll get updates on it.'); go('/issue/' + w.id);
+});
+act('repsubmit', () => {
+  saveReportDraft(); const d = UI.rep;
+  if (!d['rep-title']) { toast('Add a short title'); return; }
+  if (!UI.pin) { toast('Tap the map or use your location to show where it is'); return; }
+  const p = UI.pin; const xy = toXY(p.lat, p.lng);
+  const data = { title: d['rep-title'], cat: d.cat, where: p.gps ? 'GPS pin' : 'Pin on community map', x: xy.x, y: xy.y, lat: p.lat, lng: p.lng, acc: p.acc || null, gps: !!p.gps,
+    desc: d['rep-desc'] || '', urgent: !!d.urgent, photos: d.photos || [], public: true, anon: d.anon !== false };
+  submitReport(data, '/my-reports');
+  UI.rep = null; UI.pin = null;
+});
+
+/* ---------- PRIVATE TIP ---------- */
+const TIPS = [['Weeds / yard', '5.2', 'Design Guidelines'], ['Trash cans out', '7.1', 'Rules & Regulations'], ['Parking / RV', '6.3', 'Rules & Regulations'], ['House exterior', '4.1', 'Design Guidelines'], ['Other', null, null]];
+function saveTipDraft() { const d = UI.tip; d.addr = val('tip-addr'); d.note = val('tip-note'); }
+view('/report/tip', () => {
+  const d = UI.tip || (UI.tip = { what: 'Weeds / yard', photos: [] });
+  const t = TIPS.find((x) => x[0] === d.what); const rule = t && t[1] ? RULES.find((r) => r.sec === t[1] && r.doc === t[2]) : null;
+  const body = `
+    <p class="small" style="color:#5B21B6;font-weight:600">Only the manager sees this</p>
+    <label class="f">Which home?<input id="tip-addr" class="input" placeholder="e.g. 4733 E Agave Way" value="${esc(d.addr || '')}"></label>
+    <div class="col"><p class="label">What did you notice?</p><div class="pills">${TIPS.map((x) => `<button class="pill ${d.what === x[0] ? 'on' : ''}" data-act="tipwhat" data-v="${x[0]}" style="${d.what === x[0] ? 'background:#5B21B6;border-color:#5B21B6' : ''}">${x[0]}</button>`).join('')}</div></div>
+    ${rule ? `<div class="card small" data-en><b style="color:#0F766E">Rule §${rule.sec}</b> · ${esc(rule.text)}</div>` : ''}
+    <label class="f">Anything else?<textarea id="tip-note" class="input" placeholder="What you saw and when">${esc(d.note || '')}</textarea></label>
+    <div class="row wrap"><span class="chip c-gray">${fmtWhen(Date.now())} (auto)</span>${(d.photos || []).map((p) => `<img src="${p}" alt="" style="width:64px;height:56px;object-fit:cover;border-radius:10px">`).join('')}
+      <label class="btn sm" style="border-style:dashed">+ Photo from the street<input type="file" accept="image/*" capture="environment" class="hidden" data-change="tipphoto"></label></div>
+    <div class="card info col" style="gap:6px"><b>How your privacy works</b>
+      <p class="small">✓ The homeowner is never shown your name or that a neighbor sent a tip.</p>
+      <p class="small">✓ The manager checks it in person first. If a notice goes out, the manager is the person who observed it, not you.</p>
+      <p class="small">✓ Tips never appear on the community map.</p></div>
+    <p class="tiny muted">The manager can see who sent each tip, which stops neighbor feuds and repeat tips about the same home.</p>
+    ${emergencyLine()}
+    <div class="sticky-cta"><div class="inner"><button class="btn primary block" style="background:#5B21B6;border-color:#5B21B6" data-act="tipsend">Send privately to the manager</button></div></div>`;
+  return shell('Private tip', body, { back: '/report' });
+});
+act('tipwhat', (el) => { saveTipDraft(); UI.tip.what = el.dataset.v; render(); });
+act('tipphoto', (el) => { saveTipDraft(); const f = el.files && el.files[0]; if (f) shrinkImage(f, 640, (u) => { UI.tip.photos = (UI.tip.photos || []).concat(u).slice(-3); render(); }); });
+act('tipsend', () => {
+  saveTipDraft(); const d = UI.tip;
+  if (!d.addr) { toast('Add the home\'s address'); return; }
+  submitReport({ title: d.what + ' at ' + d.addr, cat: 'Private tip', where: d.addr, x: null, y: null, lat: null, lng: null, desc: d.note || '', urgent: false, photos: d.photos || [], public: false, anon: true }, '/my-reports');
+  UI.tip = null;
+});
+
+/* ---------- SUBMIT + OFFLINE OUTBOX ---------- */
+function online() { return navigator.onLine !== false && !UI.forceOffline; }
+function submitReport(data, next) {
+  data.by = ME.id; data.at = Date.now();
+  if (!online()) {
+    DB.outbox.push(data); save();
+    modal(`<h2>Saved on your phone</h2><p class="small">No service right now. Your report, pin and photos are saved and will send by themselves when you're back in service.</p><p class="tiny muted">${DB.outbox.length} report${DB.outbox.length > 1 ? 's' : ''} waiting</p><button class="btn primary block" data-act="close">OK</button>`);
+    if (next) go(next); return null;
+  }
+  const w = postReport(data);
+  toast(data.public === false ? 'Sent privately to the manager' : 'Posted. You\'ll get updates as it\'s fixed.');
+  if (next) go(next);
+  return w;
+}
+function postReport(data) {
+  const id = 'WO-' + (2234 + DB.workOrders.length);
+  const w = Object.assign({ id, to: null, status: 'new', log: [], plus: [], followers: [data.by] }, data);
+  DB.workOrders.unshift(w);
+  const u = user(data.by);
+  notify('board', (data.urgent ? 'URGENT: ' : '') + (data.public === false ? 'Private tip' : 'New report') + ' from Lot ' + (u ? u.lot : '?') + ': ' + data.title, '/b/orders');
+  save(); return w;
+}
+function flushOutbox() {
+  if (!DB || !DB.outbox || !DB.outbox.length || !online()) return;
+  const n = DB.outbox.length; DB.outbox.splice(0).forEach((d) => postReport(d)); save();
+  toast(n + ' saved report' + (n > 1 ? 's' : '') + ' sent'); if (ME) render();
+}
+window.addEventListener('online', () => setTimeout(flushOutbox, 400));
+
+/* ---------- GPS ---------- */
+function getGps(ok, fail) {
+  if (!navigator.geolocation) { toast('This device has no GPS'); if (fail) fail('none'); return; }
+  toast('Finding your location…');
+  navigator.geolocation.getCurrentPosition(
+    (p) => ok({ lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6), acc: Math.round(p.coords.accuracy) }),
+    (e) => { toast(e.code === 1 ? 'Location is off. Turn it on for this site in your phone settings.' : 'Couldn\'t get a GPS fix. Try again outside.'); if (fail) fail(e.code === 1 ? 'denied' : 'error'); },
+    { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 });
+}
+
+/* ---------- QUICK PIN: mark issue at my location ---------- */
+view('/quick', () => {
+  const q = UI.qp || (UI.qp = { state: 'idle', cat: 'Irrigation leak', anon: true });
+  const off = !online();
+  if (q.state === 'idle') { q.state = 'locating'; UI.afterRender = () => getGps((p) => { q.pos = p; q.state = 'ready'; render(); }, (why) => { q.state = why === 'denied' ? 'denied' : 'error'; render(); }); }
+  const pos = q.pinned || q.pos;
+  const status = q.state === 'denied' ? ['GPS off', 'c-red'] : q.state === 'error' ? ['No GPS fix', 'c-amber'] : q.state === 'locating' ? ['Finding you…', 'c-gray'] : q.pinned ? ['Pinned', 'c-teal'] : ['Ready', 'c-teal'];
+  const xy = pos ? toXY(pos.lat, pos.lng) : null;
+  const body = `
+    <div class="row wrap"><span class="chip ${status[1]}">${status[0]}</span>${pos ? `<span class="chip c-gray">GPS accuracy ±${pos.acc} m</span>` : ''}${off ? '<span class="chip c-dark">No service · GPS still works</span>' : ''}</div>
+    ${mapHtml(q.pinned ? [{ lat: q.pinned.lat, lng: q.pinned.lng, color: '#C2410C' }] : [], { you: !q.pinned && q.pos ? q.pos : null, note: xy && !xy.inside ? 'You\'re outside the community map. Your exact GPS spot still saves.' : '' })}
+    ${q.state === 'denied' ? `<div class="card bad small"><b>Location is turned off for Porchlight.</b> Turn on location for this site in your phone's settings, then try again. Or drop the pin by hand.</div>` : ''}
+    ${!q.pinned ? `<button class="btn primary block bigbtn" style="background:#C2410C;border-color:#C2410C" data-act="qpmark" ${q.state !== 'ready' ? 'disabled' : ''}>Mark issue at my location</button>
+      <p class="small muted">Stand at the problem and tap the button. <a href="#/report/common">Not there anymore? Drop the pin by hand.</a></p>
+      ${q.state === 'denied' || q.state === 'error' ? '<button class="btn" data-act="qpretry">Try GPS again</button>' : ''}` : `
+      <div class="card ok small"><b>Pinned where you're standing</b><br>${q.pinned.lat}, ${q.pinned.lng} · ${fmtWhen(q.pinned.at)}</div>
+      <div class="col"><p class="label">What's wrong?</p><div class="pills">${CCATS.map((c) => `<button class="pill ${q.cat === c ? 'on' : ''}" data-act="qpcat" data-v="${c}">${c}</button>`).join('')}</div></div>
+      <label class="f">Note (optional)<input id="qp-note" class="input" value="${esc(q.note || '')}" placeholder="e.g. Water running onto the path"></label>
+      <div class="row wrap">${q.photo ? `<img src="${q.photo}" alt="" style="width:72px;height:60px;object-fit:cover;border-radius:10px">` : ''}<label class="btn sm" style="border-style:dashed">+ Photo<input type="file" accept="image/*" capture="environment" class="hidden" data-change="qpphoto"></label></div>
+      <div class="seg"><button class="${q.anon ? 'on' : ''}" data-act="qpanon" data-v="1">A neighbor</button><button class="${!q.anon ? 'on' : ''}" data-act="qpanon" data-v="0">${esc(ME.name.split(' ')[0])} (first name)</button></div>
+      ${off ? '<div class="offline">No service. It will save on your phone and send when you\'re back in service.</div>' : ''}
+      <div class="grid2"><button class="btn" data-act="qpredo">Re-pin</button><button class="btn primary" data-act="qpsend">${off ? 'Save to send later' : 'Send report'}</button></div>`}
+    ${emergencyLine()}`;
+  return shell('Quick report', body, { back: '/report' });
+});
+act('qpmark', () => { const q = UI.qp; if (!q.pos) return; q.pinned = Object.assign({}, q.pos, { at: Date.now() }); render(); });
+act('qpretry', () => { UI.qp.state = 'idle'; render(); });
+act('qpredo', () => { UI.qp.note = val('qp-note'); UI.qp.pinned = null; UI.qp.state = 'idle'; render(); });
+act('qpcat', (el) => { UI.qp.note = val('qp-note'); UI.qp.cat = el.dataset.v; render(); });
+act('qpanon', (el) => { UI.qp.note = val('qp-note'); UI.qp.anon = el.dataset.v === '1'; render(); });
+act('qpphoto', (el) => { UI.qp.note = val('qp-note'); const f = el.files && el.files[0]; if (f) shrinkImage(f, 640, (u) => { UI.qp.photo = u; render(); }); });
+act('qpsend', () => {
+  const q = UI.qp; q.note = val('qp-note'); const p = q.pinned; const xy = toXY(p.lat, p.lng);
+  submitReport({ title: q.cat + (q.note ? ': ' + q.note : ''), cat: q.cat, where: 'GPS pin', x: xy.x, y: xy.y, lat: p.lat, lng: p.lng, acc: p.acc, gps: true, desc: q.note || '', urgent: false, photos: q.photo ? [q.photo] : [], public: true, anon: q.anon }, '/issues');
+  UI.qp = null;
+});
+
+/* ---------- COMMUNITY ISSUES MAP ---------- */
+view('/issues', () => {
+  const tab = UI.it || 'open';
+  const yearStart = new Date(new Date().getFullYear(), 0, 1).getTime(); const monthAgo = Date.now() - 30 * DAY;
+  const pub = DB.workOrders.filter((w) => w.public);
+  const open = pub.filter((w) => w.status !== 'done');
+  const fixed = pub.filter((w) => w.status === 'done' && (w.done || 0) > monthAgo);
+  const list = tab === 'open' ? open : fixed;
+  const fixedYear = pub.filter((w) => w.status === 'done' && (w.done || 0) >= yearStart).length;
+  const body = `
+    <div class="seg"><button class="${tab === 'open' ? 'on' : ''}" data-act="it" data-v="open">Open (${open.length})</button><button class="${tab === 'fixed' ? 'on' : ''}" data-act="it" data-v="fixed">Fixed this month (${fixed.length})</button></div>
+    ${mapHtml(list.filter((w) => w.lat != null).map((w, i) => ({ lat: w.lat, lng: w.lng, x: w.x, y: w.y, label: i + 1, color: tab === 'fixed' ? '#0F766E' : w.urgent ? '#C2410C' : '#B45309' })))}
+    ${list.length ? list.map((w, i) => `<a class="card link row" href="#/issue/${w.id}" style="align-items:flex-start"><span class="av" style="width:30px;height:30px;border-radius:15px;background:${tab === 'fixed' ? '#0F766E' : w.urgent ? '#C2410C' : '#B45309'};color:#fff;font-size:13px">${i + 1}</span>
+      <span style="flex:1;min-width:0"><b>${esc(w.title)}</b><br><span class="tiny muted">Reported ${fmtWhen(w.at)} · by ${esc(reporterName(w))}${(w.plus || []).length ? ' · +' + w.plus.length + ' neighbor' + (w.plus.length > 1 ? 's' : '') : ''}</span>${w.to ? `<br><span class="tiny muted">${esc(user(w.to).name)}</span>` : ''}</span>${statusChip(w.status)}</a>`).join('') : `<div class="card empty small">${tab === 'open' ? 'Nothing open right now.' : 'Nothing fixed in the last 30 days.'}</div>`}
+    <div class="card ok row between"><span class="small"><b>Issues fixed this year</b></span><b class="stat" style="font-size:22px;color:#115E59">${fixedYear}</b></div>
+    <p class="tiny muted center">Private tips about homes never appear on this map.</p>
+    <a class="btn primary block" href="#/report">Report a problem</a>`;
+  return shell('Reported issues', body, { back: '/' });
+});
+act('it', (el) => { UI.it = el.dataset.v; render(); });
+
+/* ---------- ISSUE DETAIL: timeline & updates ---------- */
+function dur(ms) { const h = Math.round(ms / 3600000); const d = Math.floor(h / 24); return (d ? d + ' day' + (d > 1 ? 's' : '') + ', ' : '') + (h % 24) + ' hour' + (h % 24 === 1 ? '' : 's'); }
+view('/issue/:id', (id) => {
+  const w = DB.workOrders.find((x) => x.id === id);
+  if (!w || !canSee(w)) return shell('Issue', '<div class="card empty">This issue isn\'t available.</div>', { back: '/issues' });
+  const steps = [
+    ['Reported', w.at],
+    ['Seen by the manager', w.seen],
+    [w.to ? 'Assigned to ' + user(w.to).name : 'Assigned', w.to ? (w.assignedAt || w.seen || w.at) : null],
+    ['Vendor on site', w.checkIn, w.checkGps ? 'GPS check-in' : ''],
+    ['Fixed', w.done, w.after && w.after.length ? 'after photo added' : '']
+  ];
+  const following = (w.followers || []).includes(ME.id);
+  const mine = w.by === ME.id;
+  const before = (w.photos || [])[0], after = (w.after || [])[0];
+  const body = `
+    ${before || after ? `<div class="ba"><div>${before ? `<img src="${before}" alt="Before">` : ''}<span>Before · resident</span></div><div>${after ? `<img src="${after}" alt="After">` : ''}<span>After · vendor</span></div></div>` : ''}
+    <div class="col" style="gap:6px"><div class="row between" style="align-items:flex-start"><h2>${esc(w.title)}</h2>${statusChip(w.status)}</div>
+      <p class="small muted">${w.public ? esc(w.where) + ' · ' : ''}#${w.id} · ${esc(w.cat)}</p>
+      ${w.desc ? `<p>"${esc(w.desc)}"</p>` : ''}
+      <p class="tiny muted">${w.public ? 'Reported by ' + esc(mine ? 'you' : reporterName(w)) + ' · ' + (w.plus || []).length + ' neighbors +1\'d · ' + (w.followers || []).length + ' following' : 'Private tip · only you and the manager see this'}</p></div>
+    ${w.public && w.lat != null ? mapHtml([{ lat: w.lat, lng: w.lng, x: w.x, y: w.y, color: w.status === 'done' ? '#0F766E' : '#C2410C' }]) : ''}
+    <div class="card col"><p class="label">Timeline</p><div class="tl">${steps.map(([t, at, extra]) => `<div class="st ${at ? '' : 'off'}"><span class="dot"></span><span><b class="small">${esc(t)}</b><br><span class="tiny muted">${at ? fmtWhen(at) + (extra ? ' · ' + extra : '') : 'Not yet'}</span></span></div>`).join('')}</div>
+      ${w.done ? `<p class="small bold" style="color:#115E59">Fixed in ${dur(w.done - w.at)}</p>` : ''}</div>
+    ${(w.log || []).length ? `<div class="col"><p class="label">Updates</p>${w.log.slice().reverse().map((l) => `<div class="card small"><p>${esc(l.text)}</p><p class="tiny muted mt4">${fmtWhen(l.at)}</p></div>`).join('')}<p class="tiny muted">Only the manager and vendors post updates.</p></div>` : ''}
+    ${w.public && !mine ? `<div class="grid2"><button class="btn ${following ? '' : 'primary'}" data-act="follow" data-v="${w.id}">${following ? 'Following ✓' : 'Follow'}</button>${w.status !== 'done' ? `<button class="btn" data-act="metoo" data-v="${w.id}" ${(w.plus || []).includes(ME.id) ? 'disabled' : ''}>${(w.plus || []).includes(ME.id) ? 'You +1\'d this' : 'Me too +1'}</button>` : ''}</div>` : ''}`;
+  return shell('Issue', body, { back: mine ? '/my-reports' : '/issues' });
+});
+act('follow', (el) => { const w = DB.workOrders.find((x) => x.id === el.dataset.v); w.followers = w.followers || []; const i = w.followers.indexOf(ME.id); if (i >= 0) w.followers.splice(i, 1); else w.followers.push(ME.id); save(); toast(i >= 0 ? 'Stopped following' : 'You\'ll get updates'); render(); });
+
+view('/my-reports', () => {
+  const mine = DB.workOrders.filter((w) => w.by === ME.id);
+  const waiting = DB.outbox.filter((o) => o.by === ME.id);
+  const body = (waiting.length ? `<div class="offline">${waiting.length} saved on your phone, waiting for service: ${waiting.map((o) => esc(o.title)).join(', ')}</div>` : '')
+    + (mine.length ? mine.map((w) => `<a class="card link col" href="#/issue/${w.id}" style="gap:6px">
+    <div class="row between"><b>${esc(w.title)}</b>${statusChip(w.status)}</div>
+    <p class="tiny muted">${w.public ? 'Public on the map' : 'Private tip'} · ${w.id} · reported ${ago(w.at)}</p>
+    <p class="small ${w.to ? '' : 'muted'}">${w.to ? 'Assigned to ' + esc(user(w.to).name) : w.seen ? 'Seen by the manager' : 'Waiting for the manager'}</p></a>`).join('') : '<div class="card empty">You haven\'t reported anything yet.</div>');
+  return shell('My reports', body + '<a class="btn primary block" href="#/report">Report a problem</a>', { back: '/' });
+});
+
+/* ---------- THIS WEEK ---------- */
+function weekParity(t) { return Math.floor((t / DAY + 4) / 7) % 2; }
+view('/schedule', () => {
+  const s = DB.settings, c = city();
+  const kinds = { pool: ['wave', '#CFFAFE', '#155E75'], land: ['leaf', '#DCFCE7', '#3F6212'], trash: ['trash', '#E0E7FF', '#3730A3'] };
+  const ps = poolStatus();
+  const days = [];
+  for (let i = 0; i < 7; i++) {
+    const t = Date.now() + i * DAY; const dow = new Date(t).getDay(); const items = [];
+    const tr = +s.trashDow === dow, rc = +s.recycleDow === dow;
+    if (tr || rc) items.push({ kind: 'trash', what: tr && rc ? 'Trash & recycling pickup' : tr ? 'Trash pickup' : 'Recycling pickup', time: 'Out by 5 AM', sub: 'Put cans away within 24 hours after pickup', tag: c.name });
+    DB.landscape.filter((l) => +l.dow === dow && (+l.every === 1 || weekParity(t) === 0)).forEach((l) => items.push({ kind: 'land', what: 'Landscaping: ' + l.area, time: l.time, sub: l.note, tag: 'Set by your HOA' }));
+    const bk = nextBulk();
+    if (bk && !bk.none) { const iso = isoDay(i); if (iso === bk.placeOut) items.push({ kind: 'trash', what: 'Bulk trash: you can put it out today', time: 'Zone ' + s.zone, sub: 'Out by 5 AM Monday. Pickup any day this week.', tag: c.name }); if (iso === bk.week) items.push({ kind: 'trash', what: 'Bulk trash collection week starts', time: 'By 5 AM', sub: 'Pickup can happen any day this week.', tag: c.name }); }
+    DB.schedule.filter((x) => x.day === i).forEach((x) => items.push({ kind: x.kind, what: x.what, time: x.time, sub: x.who ? user(x.who).name : '', pool: x.kind === 'pool' && i === 0 }));
+    if (items.length) days.push({ i, iso: isoDay(i), items });
+  }
+  const rows = days.map((d) => `<p class="label mt8">${d.i === 0 ? 'Today · ' : ''}${fmtDate(d.iso)}</p>` + d.items.map((x) => { const k = kinds[x.kind] || kinds.land;
+    return `<div class="card row" style="align-items:flex-start"><span class="av" style="background:${k[1]}">${ico(k[0], k[2])}</span><div style="flex:1;min-width:0"><div class="row between"><b>${esc(x.what)}</b><span class="tiny bold" style="color:#9A3412;white-space:nowrap">${esc(x.time)}</span></div>${x.sub ? `<p class="small muted">${esc(x.sub)}</p>` : ''}
+      ${x.tag ? `<span class="chip ${x.kind === 'trash' ? 'c-indigo' : 'c-teal'} mt4">${esc(x.tag)}</span>` : ''}
+      ${x.pool && ps.last ? `<div class="row wrap mt8"><span class="chip c-gray">Cl ${ps.last.fc} ppm</span><span class="chip c-gray">pH ${ps.last.ph}</span><span class="chip ${ps.open ? 'c-teal' : 'c-red'}">${ps.open ? 'Done ' + fmtTime(ps.last.at) : ps.flags.join(', ')}</span></div>` : ''}</div></div>`; }).join('')).join('');
+  const body = `${rows}
+    <div class="townbox"><p class="small"><b>Trash and recycling are run by the ${esc(c.name)}, not the HOA.</b> Missed pickup, broken can or bulk pickup? The town handles it.</p>
+      ${bulkLine()}
+      <a class="btn primary block" href="${c.trashUrl}" target="_blank" rel="noopener">Town pickup schedule</a>
+      <a class="btn block" href="${c.appUrl}" target="_blank" rel="noopener">Report a missed pickup in ${esc(c.app)}</a>
+      <p class="tiny muted">${esc(c.trashNote)}</p></div>
+    <div class="card dark row between"><p class="small">Get a heads-up the night before landscaping.</p><button class="btn sm" data-act="toast" data-v="Reminders turned on">Turn on</button></div>`;
+  return shell('This week', body, { back: '/' });
+});
+
+/* ---------- RULES & ANSWERS ---------- */
+function answers(q) {
+  const c = city(); const out = [];
+  if (/(street|curb|road).*(park|car)|(park|car).*(street|curb|road)|abandon|hydrant|blocking (my )?driveway/.test(q)) {
+    if (streetRulesApply()) out.push({ html: `<div class="card col" style="gap:6px;border:2px solid #0F766E"><span class="chip c-teal" style="align-self:flex-start">Your HOA</span><b>Your HOA's street parking rules apply</b><p class="small">Your community's streets are covered by the HOA rules below. For a car blocking a driveway or hydrant, call ${esc(c.short)} police non-emergency at <a href="${telHref(c.police)}">${esc(c.police)}</a>.</p></div>` });
+    else out.push({ html: policeBox('park') + `<div class="card small"><b>Still the HOA's job:</b> parking in driveways, on lawns and RVs on the lot. See the parking rules below.</div>` });
+  }
+  if (/bark|dog.*(noise|loud|all day|night)|noisy dog/.test(q)) out.push({ html: policeBox('dog') + `<div class="card col" style="gap:6px"><b class="small">Before you call</b><p class="small">Write down dates, times and how long it lasted. A short phone video helps.</p></div>` });
+  if (/loose dog|stray|aggressive dog|dog bite|animal control/.test(q)) out.push({ html: `<div class="townbox"><b>Loose or aggressive dogs</b><p class="small">${esc(ANIMAL.name)} handles loose and stray animals.</p><a class="btn primary block" href="${telHref(ANIMAL.phone)}">Call ${esc(ANIMAL.phone)}</a></div>` });
+  if (/trash|recycl|garbage|pickup|pick up|bulk/.test(q)) out.push({ html: townBox('trash') });
+  if (/pothole|street ?light|stop sign|street sign/.test(q) && DB.settings.streets !== 'private') out.push({ html: townBox(/light/.test(q) ? 'light' : 'street') });
+  return out;
+}
+view('/rules', () => {
+  const q = (UI.q || '').toLowerCase().trim();
+  const rules = RULES.filter((r) => !r.street || streetRulesApply());
+  const STOP = ['can', 'the', 'and', 'for', 'my', 'how', 'what', 'are', 'you', 'an', 'in', 'to', 'do', 'is', 'it', 'of', 'on', 'at', 'be', 'or', 'me', 'we', 'if', 'a', 'i', 'there', 'any', 'have', 'our', 'allowed', 'who', 'tell', 'all', 'day', 'neighbor', 'neighbors'];
+  const words = q.replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length >= 2 && !STOP.includes(w));
+  const hits = q ? rules.map((r) => ({ r, s: words.reduce((a, w) => { const st = w.replace(/s$/, ''); return a + (r.tags.split(' ').includes(st) || r.tags.split(' ').includes(w) ? 3 : 0) + (r.title.toLowerCase().includes(st) ? 2 : 0) + (r.text.toLowerCase().includes(st) ? 1 : 0); }, 0) })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).map((x) => x.r) : [];
+  const ans = q ? answers(q) : [];
+  const docs = [...new Set(rules.map((r) => r.doc))];
+  const chips = [['Parking', 'parking'], ['Street parking', 'can I park on the street'], ['Trash cans', 'trash cans'], ['Pets', 'pets'], ['Barking dog', 'barking dog'], ['Noise', 'noise']];
+  const body = `
+    <label class="row card" style="padding:4px 12px">${ico('search', '#5B6461')}<input id="rules-q" class="input" style="border:0;padding-left:0" placeholder="Ask a question or search the rules" value="${esc(UI.q || '')}" aria-label="Ask a question or search the rules" enterkeyhint="search"></label>
+    <div class="row wrap" style="gap:6px">${chips.map(([l, v]) => `<button class="pill ${UI.q === v ? 'on' : ''}" style="min-height:36px" data-act="rulechip" data-v="${v}">${l}</button>`).join('')}</div>
+    <button class="btn" data-act="rulessearch">Search</button>
+    ${ans.map((a) => a.html).join('')}
+    ${q ? (hits.length ? `<p class="small muted">${hits.length} match${hits.length > 1 ? 'es' : ''} in your HOA's rules</p>` + hits.slice(0, 4).map((r, i) => `<div class="card" ${i === 0 ? 'style="border:2px solid #0F766E"' : ''}><p class="label" style="color:#0F766E">${i === 0 ? 'Best match · ' : ''}<span data-en>${esc(r.doc)} · §${r.sec}</span></p><b class="mt4" style="display:block" data-en>${esc(r.title)}</b><p class="small mt4" data-en>${esc(r.text)}</p></div>`).join('') : (ans.length ? '' : '<div class="card empty small">No matching rule. Try other words, or ask the manager.</div>')) : ''}
+    ${!q ? docs.map((d) => `<div class="card col" style="gap:6px"><div class="row between"><b data-en>${esc(d)}</b>${DB.rulesChanged.doc === d ? `<span class="chip c-orange">Updated ${fmtShort(DB.rulesChanged.date)}</span>` : ''}</div>${rules.filter((r) => r.doc === d).map((r) => `<p class="small" data-en><span class="muted">§${r.sec}</span> ${esc(r.title)}</p>`).join('')}</div>`).join('') : ''}
+    ${LANG === 'es' ? '<p class="small muted center">Las reglas oficiales de la HOA están solo en inglés.</p>' : ''}
+    <p class="tiny muted center">Answers come from your HOA's documents and town links your manager set up. Meeting minutes and recordings are under Meetings.</p>`;
+  return shell('Rules & answers', body, { back: '/' });
+});
+act('rulechip', (el) => { UI.q = UI.q === el.dataset.v ? '' : el.dataset.v; render(); });
+
+/* ---------- PAY: link out to the management company ---------- */
+const _payView = VIEWS['/pay'];
+view('/pay', () => {
+  const s = DB.settings;
+  if (s.payMode !== 'portal') return _payView();
+  const body = `
+    <div class="card dark col" style="gap:8px"><p class="small" style="color:#C9CFCC">Dues are handled by</p><p class="disp" style="font-size:22px;font-weight:700">${esc(s.mgmtName || 'your management company')}</p>
+      <p class="small" style="color:#C9CFCC">Check your balance, pay, set up autopay and see statements on their secure site.</p></div>
+    ${s.mgmtUrl ? `<a class="btn primary block bigbtn" href="${esc(s.mgmtUrl)}" target="_blank" rel="noopener">Check balance & pay at ${esc(s.mgmtName)}</a>` : `<button class="btn primary block bigbtn" data-act="noportal">Check balance & pay at ${esc(s.mgmtName || 'management company')}</button>`}
+    <p class="tiny muted center">You sign in on their site. Porchlight never sees your card or bank details.</p>
+    ${s.waterBilling && DB.water[ME.lot] ? '<p class="small muted center">Water usage and charges are on your statement there.</p>' : ''}`;
+  return shell('Dues & billing', body, { back: '/' });
+});
+act('noportal', () => modal(`<h2>Portal link not set yet</h2><p class="small">Your HOA manager adds the management company's payment link in Settings. Once it's there, this button opens their site.</p><button class="btn primary block" data-act="close">OK</button>`));
+
+/* ---------- HOME additions ---------- */
+const _homeView = VIEWS['/'];
+view('/', () => {
+  let h = _homeView();
+  const s = DB.settings;
+  if (s.payMode === 'portal') {
+    h = h.replace(/(<span class="t">Pay dues<\/span><span class="tiny muted">)[^<]*(<)/, '$1At ' + esc((s.mgmtName || 'management company').replace(/ \(sample\)$/, '')) + '$2');
+    h = h.replace(/<a class="card warn link" href="#\/pay">[\s\S]*?<\/a>/, '');
+  }
+  const waiting = DB.outbox.filter((o) => o.by === ME.id).length;
+  const openPub = DB.workOrders.filter((w) => w.public && w.status !== 'done').length;
+  const extra = `${waiting ? `<div class="offline">${waiting} report${waiting > 1 ? 's' : ''} saved on your phone. Sends by itself when you're back in service.</div>` : ''}
+    <div class="grid2"><a class="card link" href="#/quick" style="border:2px solid #C2410C"><b class="small" style="color:#C2410C">Mark issue here</b><p class="tiny muted mt4">One tap with GPS</p></a><a class="card link" href="#/issues"><b class="small">Reported issues</b><p class="tiny muted mt4">${openPub} open on the map</p></a></div>`;
+  return h.replace('<div class="grid2">', extra + '<div class="grid2">');
+});
+
+/* ---------- VENDOR: navigate to the exact pin ---------- */
+const _jobView = VIEWS['/job/:id'];
+view('/job/:id', (id) => {
+  let h = _jobView(id);
+  const w = DB.workOrders.find((x) => x.id === id); if (!w || w.to !== ME.id) return h;
+  const ll = w.lat != null ? w.lat + ',' + w.lng : null;
+  const nav = ll ? `<div class="card small" style="background:#F6F5F1"><b>${w.gps ? 'Pinned by GPS where the resident stood' : 'Pinned on the community map'}</b><br><span class="tiny muted">${ll}${w.acc ? ' · accurate to about ' + w.acc + ' m' : ''}</span></div>
+      <a class="btn primary block" href="https://www.google.com/maps/dir/?api=1&destination=${ll}" target="_blank" rel="noopener">${ico('pin')} Navigate to this spot</a>
+      <div class="grid2"><a class="btn" href="https://maps.apple.com/?daddr=${ll}" target="_blank" rel="noopener">Open in Apple Maps</a><button class="btn" data-act="copyll" data-v="${ll}">Copy coordinates</button></div>
+      ${w.checkIn ? '' : `<button class="btn" data-act="gpscheckin" data-v="${w.id}">I'm here: GPS check-in</button>`}
+      <p class="tiny muted">Opens Google Maps with the exact pin, not just the street address. GPS check-in works within 100 ft of the pin.</p>`
+    : `<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(w.where + ' ' + DB.settings.hoaName)}" target="_blank" rel="noopener">${ico('pin', '#0F766E')} Directions</a>`;
+  return h.replace(/<a class="btn" href="https:\/\/maps\.google\.com\/\?q=[^"]*"[^>]*>[\s\S]*?Directions<\/a>/, nav);
+});
+act('copyll', (el) => { const v = el.dataset.v; try { navigator.clipboard.writeText(v).then(() => toast('Copied ' + v), () => toast(v)); } catch (e) { toast(v); } });
+act('gpscheckin', (el) => {
+  const w = DB.workOrders.find((x) => x.id === el.dataset.v);
+  getGps((p) => {
+    const d = distM(p, w);
+    if (d <= 31) { if (UI.job) jobDraft(); w.checkIn = Date.now(); w.checkGps = true; w.status = 'progress'; w.log.push({ at: Date.now(), text: ME.name + ' checked in on site (GPS).' }); notify(w.by, 'Update on "' + w.title + '": the vendor is on site.', '/issue/' + w.id); notifyFollowers(w, 'Update on "' + w.title + '": the vendor is on site.'); save(); toast('Checked in by GPS'); render(); }
+    else toast('You\'re about ' + (d > 1609 ? (d / 1609).toFixed(1) + ' mi' : Math.round(d * 3.28) + ' ft') + ' from the pin. Check in when you get there.');
+  });
+});
+
+/* ---------- followers get updates ---------- */
+function notifyFollowers(w, text) { (w.followers || []).forEach((f) => { if (f !== w.by && f !== ME.id) notify(f, text, '/issue/' + w.id); }); }
+function wrapAct(name, before, after) { const f = ACT[name]; act(name, (el, e) => { const ctx = before ? before(el) : null; f(el, e); if (after) { after(ctx, el); save(); } }); }
+wrapAct('jobcheckin', () => curJob(), (w) => { if (w && w.checkIn) notifyFollowers(w, 'Update on "' + w.title + '": the vendor is on site.'); });
+wrapAct('jobdone', () => curJob(), (w) => { if (w && w.status === 'done') (w.followers || []).forEach((f) => { if (f !== w.by) notify(f, '"' + w.title + '" was fixed.', '/issue/' + w.id); }); });
+wrapAct('orderopen', (el) => { const w = DB.workOrders.find((x) => x.id === el.dataset.v); if (w && !w.seen) { w.seen = Date.now(); save(); } return w; });
+wrapAct('orderassign', (el) => { const w = DB.workOrders.find((x) => x.id === el.dataset.v); return { w, to: w.to }; }, (c) => { if (c.w.to && c.w.to !== c.to) { c.w.assignedAt = Date.now(); save(); (c.w.followers || []).forEach((f) => { if (f !== c.w.by) notify(f, 'Update on "' + c.w.title + '": assigned to ' + user(c.w.to).name + '.', '/issue/' + c.w.id); }); } });
+wrapAct('orderclose', (el) => DB.workOrders.find((x) => x.id === el.dataset.v), (w) => { if (w) (w.followers || []).forEach((f) => { if (f !== w.by) notify(f, '"' + w.title + '" was marked done.', '/issue/' + w.id); }); });
+
+/* ---------- BOARD SETTINGS additions ---------- */
+const _setView = VIEWS['/b/settings'];
+view('/b/settings', () => {
+  const s = DB.settings; const c = city();
+  const opt = (k, list) => `<select class="input" data-change="setsel" data-k="${k}">${list.map(([v, l]) => `<option value="${v}" ${String(s[k]) === String(v) ? 'selected' : ''}>${l}</option>`).join('')}</select>`;
+  const dows = DOW.map((d, i) => [i, d]);
+  const extra = `<div class="row" style="align-items:flex-start;flex-wrap:wrap;gap:16px">
+    <div class="card col" style="flex:1 1 320px"><h2>Who handles what</h2>
+      <label class="f">City or town${opt('city', [['gilbert', 'Town of Gilbert'], ['scottsdale', 'City of Scottsdale']])}</label>
+      <p class="tiny muted">Police non-emergency ${esc(c.police)} · ${esc(c.app)} · trash schedule and town code links. Confirm these with the city before going live.</p>
+      <label class="f">Streets in this community are${opt('streets', [['public', 'Public (owned by the town)'], ['private', 'Private (owned by the HOA)']])}</label>
+      ${s.streets === 'public' ? `<label class="check"><input type="checkbox" ${s.streetVote ? 'checked' : ''} data-change="set" data-k="streetVote"> Our HOA voted by June 30, 2025 to keep its street parking rules (A.R.S. § 33-1818)</label>
+        <p class="tiny muted">${s.streetVote ? 'HOA street parking rules show in the rules search.' : 'Street parking questions go to police. HOA street parking rules are hidden.'}</p>` : '<p class="tiny muted">Street parking, potholes and streetlights are reported to the HOA.</p>'}
+      <label class="f">HOA after-hours emergency number<input class="input" value="${esc(s.emergency)}" data-change="setsel" data-k="emergency" inputmode="tel"></label>
+      <p class="tiny muted">Shown on every report screen: "Porchlight isn't watched 24/7." The 911 notice lives in the terms of use.</p></div>
+    <div class="card col" style="flex:1 1 320px"><h2>Pickup & landscaping</h2>
+      ${s.city === 'gilbert' ? `<label class="f">Gilbert pickup zone${opt('zone', Object.keys(GILBERT_ZONES).map((z) => [z, 'Zone ' + z + ' · ' + DOW[GILBERT_ZONES[z]]]))}</label><p class="tiny muted">Sets trash and recycling day and the bulk trash weeks (from Gilbert's ${GILBERT_BULK.year} bulk schedule). Please verify against gilbertaz.gov/bulktrash.</p>` : ''}
+      <div class="grid2"><label class="f">Trash day${opt('trashDow', dows)}</label><label class="f">Recycling day${opt('recycleDow', dows)}</label></div>
+      <p class="tiny muted">${esc(c.trashNote)}</p>
+      <p class="label mt8">Landscaping days (HOA enters)</p>
+      ${DB.landscape.map((l) => `<div class="row between small"><span><b>${esc(l.area)}</b><br><span class="tiny muted">${+l.every === 1 ? 'Weekly' : 'Every 2 weeks'} · ${DOW[l.dow]} · ${esc(l.time)}</span></span><button class="btn sm" data-act="landdel" data-v="${l.id}">Remove</button></div>`).join('')}
+      <div class="grid2"><input id="ld-area" class="input" placeholder="Area, e.g. Back walls" aria-label="Area"><input id="ld-time" class="input" placeholder="7 AM–12 PM" aria-label="Time"></div>
+      <div class="grid2"><select id="ld-dow" class="input" aria-label="Day">${dows.map(([v, l]) => `<option value="${v}" ${v === 3 ? 'selected' : ''}>${l}</option>`).join('')}</select><select id="ld-every" class="input" aria-label="How often"><option value="1">Weekly</option><option value="2">Every 2 weeks</option></select></div>
+      <button class="btn sm" data-act="landadd">+ Add landscaping day</button></div>
+    <div class="card col" style="flex:1 1 320px"><h2>Payments</h2>
+      <label class="f">Residents pay${opt('payMode', [['portal', 'At the management company\'s site'], ['app', 'In Porchlight (card or bank)']])}</label>
+      ${s.payMode === 'portal' ? `<label class="f">Management company<input class="input" value="${esc(s.mgmtName)}" data-change="setsel" data-k="mgmtName"></label>
+        <label class="f">Payment portal link<input class="input" value="${esc(s.mgmtUrl)}" placeholder="https://…" data-change="setsel" data-k="mgmtUrl" inputmode="url"></label>
+        <p class="tiny muted">The Pay button opens this link. Porchlight never handles card or bank details.</p>` : ''}</div>
+    </div>`;
+  return _setView().replace('<label class="f" style="max-width:420px">HOA name', extra + '<label class="f" style="max-width:420px">HOA name');
+});
+act('landadd', () => { const area = val('ld-area'); if (!area) { toast('Add the area'); return; } DB.landscape.push({ id: uid('L'), area, dow: +val('ld-dow'), every: +val('ld-every'), time: val('ld-time') || 'Morning', note: '' }); save(); toast('Added'); render(); });
+act('landdel', (el) => { DB.landscape = DB.landscape.filter((l) => l.id !== el.dataset.v); save(); render(); });
+const _setsel = ACT.setsel;
+act('setsel', (el) => { if (el.dataset.k === 'zone' && GILBERT_ZONES[el.value]) { DB.settings.trashDow = DB.settings.recycleDow = GILBERT_ZONES[el.value]; } if (el.dataset.k === 'mgmtUrl' && el.value && !/^https:\/\//i.test(el.value)) { toast('Use a link that starts with https://'); return; } _setsel(el); });
+
+/* ---------- DEVELOPER CONSOLE ---------- */
+function stepNames() { return ['Basics: name, city, time zone', 'Draw the community map', 'Import homes & owner roster', 'Invite board & manager', 'Pick features & go live']; }
+function commChip(st) { return { setup: '<span class="chip c-amber">Setting up</span>', demo: '<span class="chip c-indigo">Demo</span>', trial: '<span class="chip c-teal">Active · trial</span>', active: '<span class="chip c-teal">Active</span>', paused: '<span class="chip c-gray">Paused</span>' }[st] || st; }
+view('/dev', () => {
+  const cs = DB.communities; const homes = cs.reduce((a, c) => a + (+c.homes || 0), 0);
+  const s = DB.settings; const loads = DB.mapLoads || 0;
+  const body = `
+    <div class="row wrap"><a class="btn primary" href="#/dev/new">${ico('plus')} New community</a><a class="btn" href="#/dev/map">${ico('pin', '#0F766E')} Maps & Google key</a></div>
+    <div class="gridauto">
+      <div class="card"><p class="small muted">Communities</p><p class="stat mt4">${cs.length}</p></div>
+      <div class="card"><p class="small muted">Homes covered</p><p class="stat mt4">${homes.toLocaleString('en-US')}</p></div>
+      <div class="card"><p class="small muted">Map provider</p><p class="stat mt4" style="font-size:20px">${s.mapProvider === 'google' && s.googleKey ? 'Google Maps' : 'Porchlight map'}</p></div>
+      <div class="card"><p class="small muted">Google map loads this month</p><p class="stat mt4">${loads.toLocaleString('en-US')} <span class="small muted">of 10,000 free</span></p></div>
+    </div>
+    <div class="tblwrap"><table class="t"><thead><tr><th scope="col" style="width:34%">Community</th><th scope="col">Homes</th><th scope="col">Status</th><th scope="col">Setup</th><th scope="col"><span class="hidden">Open</span></th></tr></thead><tbody>
+      ${cs.map((c) => { const done = c.steps.filter(Boolean).length; return `<tr><th scope="row">${esc(c.name)}${c.mine ? ' <span class="chip c-amber">Yours</span>' : ''}<br><span class="tiny muted">${esc((CITIES[c.city] || {}).name || c.city)} · created ${fmtShort(c.created)}</span></th><td>${c.homes}</td><td>${commChip(c.status)}</td><td><span class="tiny">${done} of 5</span><div style="height:6px;background:#E9E6DF;border-radius:3px;margin-top:4px;width:90px"><div style="height:6px;border-radius:3px;background:${done === 5 ? '#0F766E' : '#F59E0B'};width:${done * 20}%"></div></div></td><td><a class="btn sm" href="#/dev/c/${c.id}">Open</a></td></tr>`; }).join('')}
+    </tbody></table></div>
+    <div class="card row small">${ico('shield', '#0F766E')} You see each community's setup, usage and admins. Residents' private details open only when an HOA admin asks you for help.</div>`;
+  return shell('All communities', body, { wide: true, sub: 'Porchlight · Developer' });
+});
+view('/dev/c/:id', (id) => {
+  const c = DB.communities.find((x) => x.id === id);
+  if (!c) return shell('Community', '<div class="card empty">Not found.</div>', { back: '/dev' });
+  const body = `
+    <div class="row wrap">${commChip(c.status)}<span class="small muted">${esc((CITIES[c.city] || {}).name || c.city)} · ${c.homes} homes</span></div>
+    <div class="row" style="align-items:flex-start;flex-wrap:wrap;gap:16px">
+    <div class="card list" style="flex:1 1 360px"><h2>Setup checklist</h2>
+      ${stepNames().map((n, i) => `<label class="item"><span class="row"><input type="checkbox" ${c.steps[i] ? 'checked' : ''} data-change="devstep" data-c="${c.id}" data-i="${i}" style="width:22px;height:22px;accent-color:#0F766E"><span class="small">${n}</span></span>${i === 1 ? '<a class="small" href="#/dev/map">Map setup</a>' : ''}</label>`).join('')}</div>
+    <div class="card col" style="flex:1 1 320px"><h2>Details</h2>
+      <label class="f">Name<input class="input" value="${esc(c.name)}" data-change="devfield" data-c="${c.id}" data-k="name"></label>
+      <div class="grid2"><label class="f">Homes<input class="input" type="number" value="${c.homes}" data-change="devfield" data-c="${c.id}" data-k="homes"></label>
+      <label class="f">Status<select class="input" data-change="devfield" data-c="${c.id}" data-k="status">${['setup', 'trial', 'active', 'paused', 'demo'].map((s) => `<option ${c.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></label></div>
+      ${c.live ? '<button class="btn primary" data-act="devopen">Open as HOA admin (demo)</button>' : '<p class="tiny muted">Each community gets its own data once Porchlight has a real server. In this demo, Mesa Vista HOA is the community you can open.</p>'}</div></div>`;
+  return shell(esc(c.name), body, { wide: true, back: '/dev', sub: 'Porchlight · Developer' });
+});
+act('devstep', (el) => { const c = DB.communities.find((x) => x.id === el.dataset.c); c.steps[+el.dataset.i] = el.checked; save(); render(); });
+act('devfield', (el) => { const c = DB.communities.find((x) => x.id === el.dataset.c); c[el.dataset.k] = el.dataset.k === 'homes' ? +el.value : el.value; save(); toast('Saved'); render(); });
+act('devopen', () => { ME = user('O-4701-01'); setSession(ME.id); MODE = 'board'; try { localStorage.setItem('porchlight.mode', MODE); } catch (e) {} go('/b'); toast('Opened Mesa Vista HOA as admin'); });
+view('/dev/new', () => {
+  const body = `<div class="card col" style="max-width:520px">
+    <label class="f">Community name<input id="nc-name" class="input" placeholder="e.g. Agave Ranch HOA"></label>
+    <div class="grid2"><label class="f">City<select id="nc-city" class="input"><option value="gilbert">Gilbert</option><option value="scottsdale">Scottsdale</option></select></label>
+    <label class="f">Homes<input id="nc-homes" class="input" type="number" placeholder="830"></label></div>
+    <label class="f">HOA admin email<input id="nc-email" class="input" type="email" placeholder="manager@example.com"></label>
+    <button class="btn primary" data-act="devcreate">Create community</button>
+    <p class="tiny muted">Next steps: draw the map, import the owner roster, invite the board and manager.</p></div>`;
+  return shell('New community', body, { wide: true, back: '/dev', sub: 'Porchlight · Developer' });
+});
+act('devcreate', () => { const name = val('nc-name'); if (!name) { toast('Add a name'); return; } const id = uid('C'); DB.communities.push({ id, name, city: val('nc-city'), homes: +val('nc-homes') || 0, status: 'setup', steps: [true, false, false, false, false], created: isoDay(0), admin: val('nc-email') }); save(); toast('Community created'); go('/dev/c/' + id); });
+view('/dev/map', () => {
+  const s = DB.settings;
+  const body = `<div class="row" style="align-items:flex-start;flex-wrap:wrap;gap:16px">
+    <div class="card col" style="flex:1 1 360px"><h2>Map provider</h2>
+      <div class="seg"><button class="${s.mapProvider !== 'google' ? 'on' : ''}" data-act="mapprov" data-v="drawn">Porchlight map</button><button class="${s.mapProvider === 'google' ? 'on' : ''}" data-act="mapprov" data-v="google">Google Maps</button></div>
+      <label class="f">Google Maps API key<input id="gkey" class="input" value="${esc(s.googleKey)}" placeholder="Paste your key" autocomplete="off"></label>
+      <button class="btn primary" data-act="gkeysave">Save key</button>
+      <p class="tiny muted">The key is saved on this device only. In Google Cloud, limit the key to your Porchlight web address and set a daily cap so there's no surprise bill. Without a key, Porchlight's own map is used.</p>
+      <p class="small">Google map loads this month: <b>${(DB.mapLoads || 0).toLocaleString('en-US')}</b> of 10,000 free</p></div>
+    <div class="card col" style="flex:1 1 360px"><h2>Community location</h2>
+      <div class="grid2"><label class="f">Center latitude<input class="input" type="number" step="0.0001" value="${s.center.lat}" data-change="setcenter" data-k="lat"></label><label class="f">Center longitude<input class="input" type="number" step="0.0001" value="${s.center.lng}" data-change="setcenter" data-k="lng"></label></div>
+      <p class="tiny muted">GPS pins outside this area still keep their exact spot, so vendors can always navigate to them.</p>
+      ${mapHtml(DB.workOrders.filter((w) => w.public && w.status !== 'done' && w.lat != null).map((w) => ({ lat: w.lat, lng: w.lng, color: '#C2410C' })))}
+      <p class="tiny muted">Shapes and pins are stored as GPS points, so the map can switch between Porchlight, Google and OpenStreetMap later.</p></div></div>`;
+  return shell('Maps & Google key', body, { wide: true, back: '/dev', sub: 'Porchlight · Developer' });
+});
+act('mapprov', (el) => { if (el.dataset.v === 'google' && !DB.settings.googleKey) { toast('Paste a Google key first'); return; } DB.settings.mapProvider = el.dataset.v; save(); render(); });
+act('gkeysave', () => { DB.settings.googleKey = val('gkey'); if (!DB.settings.googleKey) DB.settings.mapProvider = 'drawn'; save(); toast(DB.settings.googleKey ? 'Key saved on this device' : 'Key removed'); render(); });
+act('setcenter', (el) => { const v = parseFloat(el.value); if (isNaN(v)) return; DB.settings.center[el.dataset.k] = v; save(); toast('Saved'); render(); });
+
+/* ===== Porchlight: English / Español =====
+   Resident and renter screens switch to Spanish. HOA rules, CC&Rs and
+   bylaws stay in English (marked data-en) because they are legal text.
+   Board, vendor and developer screens stay in English for now. */
+let LANG = 'en';
+try { LANG = localStorage.getItem('porchlight.lang') || 'en'; } catch (e) {}
+function i18nOn() {
+  if (LANG !== 'es') return false;
+  if (!ME) return true;
+  if (ME.role === 'vendor' || ME.role === 'developer') return false;
+  if (isBoard(ME) && MODE === 'board') return false;
+  if (route().startsWith('/display')) return false;
+  return true;
+}
+const ES = {};
+const ES_RX = [];
+function T(s) {
+  if (!i18nOn() || s == null) return s;
+  const k = String(s).trim(); if (!k) return s;
+  if (ES[k]) return String(s).replace(k, ES[k]);
+  for (const [rx, to] of ES_RX) { if (rx.test(k)) return String(s).replace(k, k.replace(rx, to)); }
+  return s;
+}
+function i18nApply(root) {
+  document.documentElement.lang = i18nOn() ? 'es' : 'en';
+  if (!root || !i18nOn()) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentElement && n.parentElement.closest('[data-en],script,style')) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach((n) => { const v = n.nodeValue; if (v.trim()) { const t = T(v); if (t !== v) n.nodeValue = t; } });
+  root.querySelectorAll('[placeholder],[aria-label]').forEach((el) => {
+    if (el.closest('[data-en]')) return;
+    ['placeholder', 'aria-label'].forEach((a) => { const v = el.getAttribute(a); if (v) { const t = T(v); if (t !== v) el.setAttribute(a, t); } });
+  });
+}
+act('lang', (el) => { LANG = el.dataset.v; try { localStorage.setItem('porchlight.lang', LANG); } catch (e) {} render(); });
+const _moreView = VIEWS['/more'];
+view('/more', () => {
+  const h = _moreView();
+  if (ME.role === 'vendor' || ME.role === 'developer') return h;
+  const seg = `<div class="card col" style="gap:8px"><b class="small">Language</b><div class="seg" aria-label="Language"><button data-act="lang" data-v="en" class="${LANG === 'en' ? 'on' : ''}">English</button><button data-act="lang" data-v="es" class="${LANG === 'es' ? 'on' : ''}">Español</button></div>${LANG === 'es' ? '<p class="tiny muted">Las reglas oficiales de la HOA están solo en inglés.</p>' : ''}</div>`;
+  return h.replace('<div class="card list">', seg + '<div class="card list">');
+});
+
+/* ---------- Spanish phrases (app text only, never rule text) ---------- */
+Object.assign(ES, {
+  // navigation & shell
+  'Home': 'Inicio', 'Report': 'Reportar', 'Pay': 'Pagar', 'Meetings': 'Reuniones', 'More': 'Más', 'Rules': 'Reglas', 'This week': 'Esta semana',
+  'Resident': 'Residente', 'Account': 'Cuenta', 'Main': 'Principal', 'Tabs': 'Pestañas', 'Back': 'Atrás', 'Notifications': 'Notificaciones',
+  'Report a problem': 'Reportar un problema', 'Reported issues': 'Problemas reportados', 'Dues & billing': 'Cuotas y pagos', 'Amenities': 'Amenidades',
+  'Guests': 'Invitados', 'Approval requests': 'Solicitudes de aprobación', 'Rules & answers': 'Reglas y respuestas', 'Rules & documents': 'Reglas y documentos',
+  'My rental': 'Mi casa en renta', 'My HOA ID': 'Mi ID de la HOA', 'Service schedule': 'Calendario de servicios', 'My reports': 'Mis reportes',
+  'Sign out': 'Cerrar sesión', 'Reset demo data': 'Borrar datos de prueba', 'Reset demo': 'Borrar datos de prueba', 'Language': 'Idioma',
+  'Porchlight demo · Created by Jason Chaplinski': 'Demo de Porchlight · Creado por Jason Chaplinski', 'Created by Jason Chaplinski': 'Creado por Jason Chaplinski',
+  'Welcome': 'Bienvenida', 'Issue': 'Problema', 'Search': 'Buscar', 'See all': 'Ver todo', 'Read': 'Leer', 'Turn on': 'Activar',
+  // login & signup
+  'Who are you?': '¿Quién es usted?', 'This decides what you can see. In this demo, pick a sample account to try each role.': 'Esto decide lo que puede ver. En esta demo, elija una cuenta de ejemplo para probar cada rol.',
+  'Owner': 'Propietario', 'Co-owner': 'Copropietario', 'Renter': 'Inquilino', 'Owner who rents out': 'Propietario que renta su casa', 'Vendor': 'Proveedor',
+  'Vendor · pool': 'Proveedor · piscina', 'Vendor · landscaping': 'Proveedor · jardinería', 'Board or manager': 'Junta o administrador', 'Developer': 'Desarrollador',
+  'Continue as owner': 'Continuar como propietario', 'Continue as co-owner': 'Continuar como copropietario', 'Continue as renter': 'Continuar como inquilino',
+  'Continue as owner who rents out': 'Continuar como propietario que renta', 'New here? Request access': '¿Nuevo aquí? Pida acceso',
+  'Demo data is saved on this device.': 'Los datos de prueba se guardan en este dispositivo.', 'Back to sign in': 'Volver a iniciar sesión',
+  'I am the': 'Yo soy', 'Full name': 'Nombre completo', 'Your address in the community': 'Su dirección en la comunidad', 'Phone': 'Teléfono',
+  'Proof of ownership': 'Prueba de propiedad', 'Proof you live here': 'Prueba de que vive aquí', 'Upload a photo or PDF': 'Subir una foto o PDF',
+  'Deed, closing statement or county tax bill': 'Escritura, documento de cierre o recibo de impuestos del condado',
+  'Lease first page or a utility bill': 'Primera página del contrato o un recibo de servicios', 'Your name must be on the owner roster': 'Su nombre debe estar en la lista de propietarios',
+  'Invite code & insurance': 'Código de invitación y seguro', 'From the HOA manager': 'Del administrador de la HOA', 'Invite code': 'Código de invitación',
+  'An HOA admin checks your address against the owner roster before turning on access.': 'Un administrador de la HOA revisa su dirección con la lista de propietarios antes de darle acceso.',
+  'Renters get problem reports, schedules and rules. Your landlord confirms you live there.': 'Los inquilinos pueden reportar problemas y ver calendarios y reglas. Su arrendador confirma que vive ahí.',
+  'Send for approval': 'Enviar para aprobación', 'Request sent': 'Solicitud enviada',
+  'An admin will check your address and proof. You\'ll get a text and email when you\'re approved.': 'Un administrador revisará su dirección y prueba. Recibirá un mensaje y un correo cuando lo aprueben.',
+  // home
+  'Community pool': 'Piscina comunitaria', 'Open · 6 AM–10 PM': 'Abierta · 6 AM–10 PM', 'Closed for water balance': 'Cerrada por balance del agua',
+  'No service logged yet.': 'Todavía no hay servicio registrado.', 'Photo + pin on map': 'Foto + punto en el mapa', 'Pool, landscape, trash': 'Piscina, jardinería, basura',
+  'Pay dues': 'Pagar cuotas', 'Paid up': 'Al día', 'Key card, courts': 'Tarjeta de acceso, canchas', 'Search the rules': 'Buscar en las reglas',
+  'Paint, landscape, more': 'Pintura, jardinería y más', 'Announcement': 'Anuncio', 'No reports yet.': 'Todavía no hay reportes.',
+  'Mark issue here': 'Marcar problema aquí', 'One tap with GPS': 'Un toque con GPS', 'I\'ve read them': 'Ya las leí',
+  'Please read the community rules': 'Por favor lea las reglas de la comunidad', 'Your landlord registered you. Read the key rules to finish setting up.': 'Su arrendador lo registró. Lea las reglas principales para terminar.',
+  // report: who handles this
+  'Mark an issue at my location': 'Marcar un problema donde estoy', 'One tap with GPS. Stand at the problem.': 'Un toque con GPS. Párese junto al problema.',
+  'What\'s the problem?': '¿Cuál es el problema?', 'Porchlight sends you to whoever can actually fix it.': 'Porchlight le indica quién puede arreglarlo.',
+  'Sprinkler, leak or landscaping in a common area': 'Aspersor, fuga o jardinería en un área común', 'Pool, gate, clubhouse or court problem': 'Problema en la piscina, portón, casa club o cancha',
+  'Light out or damage in a common area': 'Luz apagada o daño en un área común', 'Car parked illegally on the street': 'Carro estacionado ilegalmente en la calle',
+  'Barking dog or noise from a neighbor': 'Perro ladrando o ruido de un vecino', 'Pothole or street sign on a public street': 'Bache o señal en una calle pública',
+  'Missed trash or recycling pickup': 'No recogieron la basura o el reciclaje', 'Streetlight out on a public street': 'Farol apagado en una calle pública',
+  'Neighbor\'s weeds, trash cans or RV': 'Maleza, botes de basura o casa rodante de un vecino', 'Car parked illegally on our private street': 'Carro mal estacionado en nuestra calle privada',
+  'Pothole or sign on our private street': 'Bache o señal en nuestra calle privada', 'Streetlight out on our private street': 'Farol apagado en nuestra calle privada',
+  'HOA': 'HOA', 'Police': 'Policía', 'Town': 'Ciudad', 'HOA · private': 'HOA · privado', 'Police handle this': 'Esto lo atiende la policía',
+  'Street parking is a police issue, not an HOA issue': 'Estacionarse en la calle es asunto de la policía, no de la HOA',
+  'Barking dogs and neighbor noise go to police': 'Los perros que ladran y el ruido de vecinos los atiende la policía',
+  'Car blocking a fire hydrant or your driveway: call the non-emergency number.': 'Carro bloqueando un hidrante o su entrada: llame al número de no emergencia.',
+  'Report it to the town and they\'ll fix it.': 'Repórtelo a la ciudad y ellos lo arreglan.', 'Town pickup schedule': 'Calendario de recolección de la ciudad',
+  'Porchlight isn\'t watched 24/7. HOA after-hours emergency:': 'Porchlight no se revisa las 24 horas. Emergencia de la HOA fuera de horario:',
+  // shared-area problem
+  'Shared-area problem': 'Problema en un área común', 'What\'s wrong?': '¿Qué pasa?', 'Irrigation leak': 'Fuga de riego', 'Landscaping': 'Jardinería',
+  'Pool / gate': 'Piscina / portón', 'Lighting': 'Iluminación', 'Damage': 'Daño', 'Parking': 'Estacionamiento', 'Other': 'Otro',
+  'Short title': 'Título corto', 'e.g. Sprinkler spraying the sidewalk': 'ej. Aspersor mojando la banqueta', 'Where is it?': '¿Dónde está?',
+  'Use my location': 'Usar mi ubicación', 'Tap the map to drop a pin': 'Toque el mapa para poner un punto', 'Tap the map, or use your location.': 'Toque el mapa o use su ubicación.',
+  'Pin dropped. Tap again to move it.': 'Punto marcado. Toque de nuevo para moverlo.', 'Pinned with GPS. Tap the map to move it.': 'Marcado con GPS. Toque el mapa para moverlo.',
+  'Already reported nearby': 'Ya lo reportaron cerca', 'Me too, add my +1': 'Yo también, sumar mi +1', 'It\'s a different problem': 'Es otro problema',
+  'Photos': 'Fotos', 'Add photo': 'Agregar foto', 'Describe it': 'Descríbalo', 'What\'s wrong, and when did you notice it?': '¿Qué pasa y cuándo lo notó?',
+  'Urgent: safety issue or water running': 'Urgente: peligro o agua corriendo', 'Neighbors see it as': 'Los vecinos lo ven como',
+  'A neighbor': 'Un vecino', 'The manager always sees who reported it.': 'El administrador siempre ve quién lo reportó.', 'Post to the community map': 'Publicar en el mapa de la comunidad',
+  // private tip
+  'Private tip': 'Aviso privado', 'Only the manager sees this': 'Solo el administrador ve esto', 'Which home?': '¿Qué casa?', 'e.g. 4733 E Agave Way': 'ej. 4733 E Agave Way',
+  'What did you notice?': '¿Qué notó?', 'Weeds / yard': 'Maleza / jardín', 'Trash cans out': 'Botes de basura afuera', 'Parking / RV': 'Estacionamiento / casa rodante',
+  'House exterior': 'Exterior de la casa', 'Anything else?': '¿Algo más?', 'What you saw and when': 'Qué vio y cuándo', '+ Photo from the street': '+ Foto desde la calle',
+  'How your privacy works': 'Cómo se protege su privacidad', '✓ The homeowner is never shown your name or that a neighbor sent a tip.': '✓ Al dueño nunca se le muestra su nombre ni que un vecino envió el aviso.',
+  '✓ The manager checks it in person first. If a notice goes out, the manager is the person who observed it, not you.': '✓ El administrador lo revisa en persona primero. Si se manda un aviso, el administrador es quien lo observó, no usted.',
+  '✓ Tips never appear on the community map.': '✓ Los avisos nunca aparecen en el mapa de la comunidad.',
+  'The manager can see who sent each tip, which stops neighbor feuds and repeat tips about the same home.': 'El administrador puede ver quién envió cada aviso. Eso evita pleitos entre vecinos y avisos repetidos sobre la misma casa.',
+  'Send privately to the manager': 'Enviar en privado al administrador',
+  // quick pin
+  'Quick report': 'Reporte rápido', 'GPS off': 'GPS apagado', 'No GPS fix': 'Sin señal GPS', 'Finding you…': 'Buscándole…', 'Pinned': 'Marcado', 'Ready': 'Listo',
+  'No service · GPS still works': 'Sin servicio · el GPS sí funciona', 'Mark issue at my location': 'Marcar problema donde estoy',
+  'Stand at the problem and tap the button.': 'Párese junto al problema y toque el botón.', 'Not there anymore? Drop the pin by hand.': '¿Ya no está ahí? Ponga el punto a mano.',
+  'Try GPS again': 'Intentar GPS de nuevo', 'Pinned where you\'re standing': 'Marcado donde usted está', 'Note (optional)': 'Nota (opcional)',
+  'e.g. Water running onto the path': 'ej. Agua corriendo en el camino', '+ Photo': '+ Foto', 'Re-pin': 'Volver a marcar', 'Send report': 'Enviar reporte',
+  'Save to send later': 'Guardar para enviar después', 'Location is turned off for Porchlight.': 'La ubicación está apagada para Porchlight.',
+  'No service. It will save on your phone and send when you\'re back in service.': 'Sin servicio. Se guardará en su teléfono y se enviará cuando vuelva la señal.',
+  'You\'re outside the community map. Your exact GPS spot still saves.': 'Está fuera del mapa de la comunidad. Su punto GPS exacto sí se guarda.',
+  'Saved on your phone': 'Guardado en su teléfono', 'OK': 'OK',
+  'No service right now. Your report, pin and photos are saved and will send by themselves when you\'re back in service.': 'Ahora no hay servicio. Su reporte, punto y fotos están guardados y se enviarán solos cuando vuelva la señal.',
+  // issues & timeline
+  'Issues fixed this year': 'Problemas arreglados este año', 'Private tips about homes never appear on this map.': 'Los avisos privados sobre casas nunca aparecen en este mapa.',
+  'Nothing open right now.': 'Nada abierto por ahora.', 'Nothing fixed in the last 30 days.': 'Nada arreglado en los últimos 30 días.',
+  'Timeline': 'Historial', 'Reported': 'Reportado', 'Seen by the manager': 'Visto por el administrador', 'Assigned': 'Asignado', 'Vendor on site': 'Proveedor en el lugar',
+  'Fixed': 'Arreglado', 'Not yet': 'Todavía no', 'Updates': 'Novedades', 'Only the manager and vendors post updates.': 'Solo el administrador y los proveedores publican novedades.',
+  'Follow': 'Seguir', 'Following ✓': 'Siguiendo ✓', 'Me too +1': 'Yo también +1', 'You +1\'d this': 'Ya sumó su +1', 'This issue isn\'t available.': 'Este problema no está disponible.',
+  'New': 'Nuevo', 'In progress': 'En curso', 'Done': 'Listo', 'Waiting on part': 'Esperando una pieza', 'Waiting for the manager': 'Esperando al administrador',
+  'You haven\'t reported anything yet.': 'Todavía no ha reportado nada.',
+  'GPS check-in': 'llegada por GPS', 'after photo added': 'con foto de después',
+  // this week
+  'Trash & recycling pickup': 'Recolección de basura y reciclaje', 'Trash pickup': 'Recolección de basura', 'Recycling pickup': 'Recolección de reciclaje',
+  'Out by 5 AM': 'Afuera antes de las 5 AM', 'Put cans away within 24 hours after pickup': 'Guarde los botes dentro de 24 horas después de la recolección',
+  'Set by your HOA': 'Lo fija su HOA', 'Pool cleaning': 'Limpieza de la piscina', 'Morning': 'Mañana', 'Leaf blowers in use.': 'Se usan sopladoras de hojas.',
+  'Missed pickup, broken can or bulk pickup? The town handles it.': '¿No recogieron, bote roto o basura voluminosa? Lo atiende la ciudad.',
+  'Holidays never change Gilbert pickup days. Cans out by 5 AM.': 'Los días festivos nunca cambian la recolección en Gilbert. Botes afuera antes de las 5 AM.',
+  'Pickup only shifts around Thanksgiving, Christmas and New Year\'s Day. Cans out by 5 AM.': 'La recolección solo cambia en Acción de Gracias, Navidad y Año Nuevo. Botes afuera antes de las 5 AM.',
+  'Get a heads-up the night before landscaping.': 'Reciba un aviso la noche antes de la jardinería.', 'Reminders turned on': 'Recordatorios activados',
+  // rules & answers
+  'Ask a question or search the rules': 'Haga una pregunta o busque en las reglas', 'Street parking': 'Estacionarse en la calle', 'Trash cans': 'Botes de basura',
+  'Pets': 'Mascotas', 'Barking dog': 'Perro que ladra', 'Noise': 'Ruido', 'Best match ·': 'Mejor resultado ·', 'Before you call': 'Antes de llamar',
+  'Write down dates, times and how long it lasted. A short phone video helps.': 'Anote fechas, horas y cuánto duró. Un video corto con el teléfono ayuda.',
+  'Still the HOA\'s job:': 'Sigue siendo trabajo de la HOA:', 'parking in driveways, on lawns and RVs on the lot. See the parking rules below.': 'estacionarse en la entrada, en el césped y casas rodantes en el lote. Vea las reglas de estacionamiento abajo.',
+  'Loose or aggressive dogs': 'Perros sueltos o agresivos', 'Maricopa County Animal Care & Control handles loose and stray animals.': 'Maricopa County Animal Care & Control atiende animales sueltos y callejeros.',
+  'No matching rule. Try other words, or ask the manager.': 'No hay una regla que coincida. Pruebe otras palabras o pregunte al administrador.',
+  'Answers come from your HOA\'s documents and town links your manager set up. Meeting minutes and recordings are under Meetings.': 'Las respuestas vienen de los documentos de su HOA y de los enlaces de la ciudad que puso su administrador. Las actas y grabaciones están en Reuniones.',
+  'Your HOA': 'Su HOA', 'Your HOA\'s street parking rules apply': 'Aplican las reglas de estacionamiento en la calle de su HOA',
+  'All rules': 'Todas las reglas',
+  // pay
+  'Dues are handled by': 'Las cuotas las maneja', 'Check your balance, pay, set up autopay and see statements on their secure site.': 'Vea su saldo, pague, active el pago automático y vea estados de cuenta en su sitio seguro.',
+  'You sign in on their site. Porchlight never sees your card or bank details.': 'Usted inicia sesión en su sitio. Porchlight nunca ve los datos de su tarjeta o banco.',
+  'Water usage and charges are on your statement there.': 'El consumo y cargos de agua están en su estado de cuenta ahí.', 'Portal link not set yet': 'El enlace del portal aún no está listo',
+  'Your HOA manager adds the management company\'s payment link in Settings. Once it\'s there, this button opens their site.': 'El administrador de su HOA agrega el enlace de pago de la compañía administradora. Cuando esté, este botón abre su sitio.',
+  'Balance due': 'Saldo pendiente', 'Water usage': 'Consumo de agua', 'gallons / month': 'galones / mes', 'Autopay': 'Pago automático', 'Bank account (ACH) · no card fee': 'Cuenta bancaria (ACH) · sin cargo por tarjeta',
+  'Ask for a payment plan': 'Pedir un plan de pagos', 'Demo only: no real money moves.': 'Solo demo: no se mueve dinero real.', 'You\'re paid up': 'Está al día',
+  'Late notice: payment past due': 'Aviso: pago atrasado', 'No charges.': 'No hay cargos.',
+  // amenities & guests
+  'Digital key card': 'Tarjeta de acceso digital', 'Hold your phone near the reader at the gate or door.': 'Acerque su teléfono al lector del portón o la puerta.',
+  'Lost it? Turn off': '¿La perdió? Desactivar', 'Turn key back on': 'Volver a activar', 'Book a tennis court': 'Reservar una cancha de tenis', 'Court 1': 'Cancha 1', 'Court 2': 'Cancha 2',
+  'Guest passes': 'Pases de invitado', 'Bring guests to the pool, gym or courts': 'Traiga invitados a la piscina, gimnasio o canchas', 'New guest pass': 'Nuevo pase de invitado',
+  'Guest name': 'Nombre del invitado', 'Guest\'s full name': 'Nombre completo del invitado', 'Date': 'Fecha', 'People': 'Personas', 'Can use': 'Puede usar',
+  'Pool': 'Piscina', 'Gym': 'Gimnasio', 'Tennis': 'Tenis', 'Front gate': 'Portón de entrada', 'Clubhouse': 'Casa club', 'Text the pass to my guest': 'Enviar el pase a mi invitado',
+  'Active passes': 'Pases activos', 'No active passes.': 'No hay pases activos.', 'Cancel': 'Cancelar', 'Fewer': 'Menos', 'More people': 'Más',
+  'Pool ✓': 'Piscina ✓', 'Gym ✓': 'Gimnasio ✓', 'Tennis ✓': 'Tenis ✓', 'Clubhouse ✓': 'Casa club ✓',
+  'Mon': 'lun', 'Tue': 'mar', 'Wed': 'mié', 'Thu': 'jue', 'Fri': 'vie', 'Sat': 'sáb', 'Sun': 'dom',
+  // approval requests
+  'New request': 'Nueva solicitud', 'No requests yet.': 'Todavía no hay solicitudes.', 'Committee reviewing': 'En revisión del comité', 'Approved': 'Aprobado',
+  'Approved with conditions': 'Aprobado con condiciones', 'More info needed': 'Se necesita más información', 'Denied': 'Negado',
+  'What are you changing?': '¿Qué va a cambiar?', 'Exterior paint': 'Pintura exterior', 'Fence / wall': 'Cerca / muro', 'Solar': 'Paneles solares', 'Patio / pergola': 'Patio / pérgola',
+  'Pick an approved color scheme': 'Elija una combinación de colores aprobada', 'House preview': 'Vista de la casa', 'Describe the change': 'Describa el cambio',
+  'What, where and materials': 'Qué, dónde y materiales', 'Contractor': 'Contratista', 'Company name': 'Nombre de la compañía', 'Planned start': 'Fecha de inicio',
+  'I won\'t start work until the committee approves this request.': 'No empezaré el trabajo hasta que el comité apruebe esta solicitud.', 'Submit for review': 'Enviar para revisión',
+  // my HOA ID
+  'Full access': 'Acceso completo', 'Basic access': 'Acceso básico', 'Report problems': 'Reportar problemas', 'Leaks, lighting, landscaping': 'Fugas, iluminación, jardinería',
+  'Service schedule & alerts': 'Calendario de servicios y alertas', 'Pool, landscape, trash days': 'Días de piscina, jardinería y basura', 'Read and search': 'Leer y buscar',
+  'Attend, speak, vote': 'Asistir, hablar, votar', 'Open session; speak in open forum': 'Sesión abierta; hablar en el foro abierto', 'Pool, gym & key card': 'Piscina, gimnasio y tarjeta',
+  'Amenity access': 'Acceso a amenidades', 'Guest passes & court booking': 'Pases de invitado y reservas', 'Bring guests, reserve courts': 'Traer invitados, reservar canchas',
+  'Vote & run for the board': 'Votar y ser candidato a la junta', 'Owners only': 'Solo propietarios', 'Dues, billing & approval requests': 'Cuotas, pagos y solicitudes',
+  'Own this home? Get full access': '¿Es dueño de esta casa? Obtenga acceso completo', 'Upload proof of ownership': 'Subir prueba de propiedad',
+  'Upload a deed, closing statement or county tax bill. An admin checks it against the owner roster.': 'Suba una escritura, documento de cierre o recibo de impuestos del condado. Un administrador lo revisa con la lista de propietarios.',
+  'Show this ID at the meeting door, or when you raise your hand to speak.': 'Muestre este ID en la puerta de la reunión o cuando levante la mano para hablar.',
+  'Member code': 'Código de miembro', 'Request owner access': 'Pedir acceso de propietario', 'Choose file': 'Elegir archivo',
+  // rental
+  'Renting out your home? Register your tenants so they get the rules, parking info and alerts directly. The HOA never asks for your lease, rental application or credit report.': '¿Renta su casa? Registre a sus inquilinos para que reciban las reglas, la información de estacionamiento y las alertas. La HOA nunca pide su contrato, solicitud de renta ni reporte de crédito.',
+  'Adults living there': 'Adultos que viven ahí', '+ Add adult': '+ Agregar adulto', 'Lease starts': 'Inicio del contrato', 'Lease ends': 'Fin del contrato',
+  'Tenant vehicles': 'Vehículos de los inquilinos', '+ Add vehicle': '+ Agregar vehículo', 'Color, make, model': 'Color, marca, modelo', 'Plate': 'Placa',
+  'Helps the HOA match cars to homes for parking.': 'Ayuda a la HOA a saber qué carro es de qué casa.',
+  'Invite my tenants to the app. They get the rules, parking map and alerts.': 'Invitar a mis inquilinos a la app. Reciben las reglas, el mapa de estacionamiento y las alertas.',
+  'I\'ve given my tenants a copy of the CC&Rs and rules.': 'Les di a mis inquilinos una copia de las CC&Rs y las reglas.', 'Send to HOA & invite tenants': 'Enviar a la HOA e invitar a los inquilinos',
+  'Send to HOA (update)': 'Enviar a la HOA (actualizar)', 'You stay responsible for your tenants following the rules.': 'Usted sigue siendo responsable de que sus inquilinos cumplan las reglas.',
+  'is set up in the app': 'ya tiene la app', 'Rules ✓': 'Reglas ✓', 'Pending': 'Pendiente',
+  // renter welcome
+  'Your landlord invited you': 'Su arrendador lo invitó', 'Here are the rules neighbors ask about most. Read them now and avoid a violation notice later.': 'Estas son las reglas que más preguntan los vecinos. Léalas ahora y evite un aviso de infracción después.',
+  'Quiet hours': 'Horas de silencio', 'Changes to the home': 'Cambios a la casa', 'Your landlord must request approval for any changes.': 'Su arrendador debe pedir aprobación para cualquier cambio.',
+  'Have an idea for parking or the parks?': '¿Tiene una idea sobre estacionamiento o los parques?', 'Send it to your landlord. Owners can bring it to the board.': 'Mándela a su arrendador. Los propietarios pueden llevarla a la junta.',
+  'I\'ve read the community rules': 'Ya leí las reglas de la comunidad', 'Community rules welcome': 'Bienvenida con las reglas', 'Not read yet': 'Todavía no las lee',
+  // meetings
+  'Next meeting': 'Próxima reunión', 'Board meeting': 'Reunión de la junta', 'Annual meeting': 'Reunión anual', 'Join on Zoom': 'Unirse por Zoom', 'Add to calendar': 'Agregar al calendario',
+  'Ask to speak': 'Pedir la palabra', 'Request to speak': 'Pedir la palabra', 'Agenda': 'Agenda', 'Open forum': 'Foro abierto', 'Past meetings': 'Reuniones pasadas',
+  'Owner access': 'Acceso de propietario', 'Minutes · Recording': 'Actas · Grabación', 'Minutes · Election results': 'Actas · Resultados de la elección',
+  'The meeting hasn\'t started yet.': 'La reunión todavía no empieza.', 'Approve 2027 budget': 'Aprobar el presupuesto 2027', 'Pool resurfacing bids': 'Cotizaciones para renovar la piscina',
+  'Landscape contract renewal': 'Renovación del contrato de jardinería',
+  'Renters can watch open sessions and speak during open forum. Renters don\'t vote, sit on the board, or join executive sessions.': 'Los inquilinos pueden ver las sesiones abiertas y hablar en el foro abierto. No votan, no forman parte de la junta ni entran a sesiones ejecutivas.',
+  'Executive session afterward (board only): legal advice, violation appeals, delinquent accounts. Not streamed or recorded.': 'Después hay sesión ejecutiva (solo la junta): asesoría legal, apelaciones de infracciones, cuentas atrasadas. No se transmite ni se graba.',
+  // inbox & toasts
+  'No notifications.': 'No hay notificaciones.', 'Posted. You\'ll get updates as it\'s fixed.': 'Publicado. Recibirá novedades mientras lo arreglan.',
+  'Sent privately to the manager': 'Enviado en privado al administrador', 'Add a short title': 'Agregue un título corto',
+  'Tap the map or use your location to show where it is': 'Toque el mapa o use su ubicación para mostrar dónde está', 'Added your +1. You\'ll get updates on it.': 'Se sumó su +1. Recibirá novedades.',
+  'Finding your location…': 'Buscando su ubicación…', 'Location is off. Turn it on for this site in your phone settings.': 'La ubicación está apagada. Actívela para este sitio en la configuración de su teléfono.',
+  'Couldn\'t get a GPS fix. Try again outside.': 'No se pudo obtener señal GPS. Intente afuera.', 'This device has no GPS': 'Este dispositivo no tiene GPS',
+  'You look outside the community map. The pin keeps your exact GPS spot.': 'Parece estar fuera del mapa de la comunidad. El punto guarda su ubicación GPS exacta.',
+  'Add the home\'s address': 'Agregue la dirección de la casa', 'You\'ll get updates': 'Recibirá novedades', 'Stopped following': 'Dejó de seguir',
+  'Thanks, saved with today\'s date': 'Gracias, guardado con la fecha de hoy', 'Saved with today\'s date': 'Guardado con la fecha de hoy', 'Booking canceled': 'Reserva cancelada',
+  'Limit is 2 slots per day': 'El límite es de 2 horarios por día', 'Key turned off for your household': 'Tarjeta desactivada para su casa', 'Key is back on': 'La tarjeta está activa de nuevo',
+  'Pass created (demo: no text sent)': 'Pase creado (demo: no se envió mensaje)', 'Add the guest\'s name': 'Agregue el nombre del invitado', 'Pick at least one area': 'Elija al menos un área',
+  'Submitted for review': 'Enviado para revisión', 'Check the box to confirm you\'ll wait for approval': 'Marque la casilla para confirmar que esperará la aprobación',
+  'Sent. An admin will review it.': 'Enviado. Un administrador lo revisará.', 'Request sent to the board': 'Solicitud enviada a la junta', 'Payment received. Thank you!': '¡Pago recibido, gracias!',
+  'Fill in your name and address': 'Escriba su nombre y dirección', 'Saved': 'Guardado', 'Saved. Tenants invited (demo).': 'Guardado. Inquilinos invitados (demo).',
+  'Add at least one adult': 'Agregue al menos un adulto', 'Demo data reset': 'Datos de prueba borrados',
+  'Gilbert police non-emergency line': 'Línea de policía de Gilbert (no emergencia)', 'Scottsdale police non-emergency line': 'Línea de policía de Scottsdale (no emergencia)',
+  'Bulk trash:': 'Basura voluminosa:', 'In the street against the curb, 5 ft from cans and cars, no bigger than 10 × 5 × 5 ft.': 'En la calle junto a la banqueta, a 5 pies de botes y carros, no más de 10 × 5 × 5 pies.',
+  'Bulk trash: you can put it out today': 'Basura voluminosa: puede sacarla hoy', 'Out by 5 AM Monday. Pickup any day this week.': 'Afuera antes de las 5 AM del lunes. Recolección cualquier día de la semana.',
+  'Bulk trash collection week starts': 'Empieza la semana de basura voluminosa', 'By 5 AM': 'Antes de las 5 AM', 'Pickup can happen any day this week.': 'La recolección puede ser cualquier día de esta semana.',
+  'Sprinkler or leak in a common area': 'Aspersor o fuga en un área común'
+});
+ES_RX.push(
+  [/^It's bulk trash week \(Zone (\w)\):$/, 'Es semana de basura voluminosa (Zona $1):'], [/^pickup can happen any day through (.+)\.$/, 'la recolección puede ser cualquier día hasta el $1.'],
+  [/^Next bulk trash \(Zone (\w)\):$/, 'Próxima basura voluminosa (Zona $1):'],
+  [/^put items out no sooner than (.+) and by 5 AM (.+)\. Pickup can happen any day that week\.$/, 'saque las cosas no antes del $1 y antes de las 5 AM del $2. La recolección puede ser cualquier día de esa semana.'],
+  [/^Gilbert's (\d+) bulk dates aren't loaded in Porchlight yet\. Check the town's bulk trash page\.$/, 'Las fechas de basura voluminosa de Gilbert de $1 aún no están en Porchlight. Revise la página de la ciudad.'],
+  [/^Zone (\w)$/, 'Zona $1'],
+  [/^Hi, (.+)$/, 'Hola, $1'], [/^Signed in as (.+)$/, 'Sesión iniciada como $1'],
+  [/^(\d+) min ago$/, 'hace $1 min'], [/^(\d+) hr ago$/, 'hace $1 h'], [/^(\d+) days ago$/, 'hace $1 días'],
+  [/^Open \((\d+)\)$/, 'Abiertos ($1)'], [/^Fixed this month \((\d+)\)$/, 'Arreglados este mes ($1)'], [/^(\d+) open on the map$/, '$1 abiertos en el mapa'],
+  [/^(\d+) matches in your HOA's rules$/, '$1 resultados en las reglas de su HOA'], [/^1 match in your HOA's rules$/, '1 resultado en las reglas de su HOA'],
+  [/^Today · (.+)$/, 'Hoy · $1'], [/^GPS accuracy ±(\d+) m$/, 'Precisión GPS ±$1 m'], [/^GPS · accurate to about (\d+) m$/, 'GPS · precisión de unos $1 m'],
+  [/^Reported (.+) · by a neighbor(.*)$/, 'Reportado $1 · por un vecino$2'], [/^Reported (.+) · by (.+)$/, 'Reportado $1 · por $2'],
+  [/^Reported by (.+) · (\d+) neighbors \+1'd · (\d+) following$/, 'Reportado por $1 · $2 vecinos sumaron +1 · $3 siguiendo'],
+  [/^Public on the map · (.+) · reported (.+)$/, 'Público en el mapa · $1 · reportado $2'], [/^Private tip · (.+) · reported (.+)$/, 'Aviso privado · $1 · reportado $2'],
+  [/^Private tip · only you and the manager see this$/, 'Aviso privado · solo usted y el administrador lo ven'],
+  [/^Assigned to (.+) · (.+)$/, 'Asignado a $1 · $2'], [/^Assigned to (.+)$/, 'Asignado a $1'], [/^Waiting for manager · (.+)$/, 'Esperando al administrador · $1'],
+  [/^Fixed in (.+)$/, 'Arreglado en $1'], [/^\+(\d+) neighbors?$/, '+$1 vecinos'],
+  [/^Call police non-emergency (.+)$/, 'Llamar a la policía (no emergencia) $1'], [/^Report it in (.+)$/, 'Reportar en $1'], [/^Report a missed pickup in (.+)$/, 'Reportar en $1 que no recogieron'],
+  [/^Look up the (.+) town code$/, 'Ver el código municipal de $1'], [/^Call (\(.+)$/, 'Llamar al $1'], [/^Check balance & pay at (.+)$/, 'Ver saldo y pagar en $1'], [/^At (.+)$/, 'En $1'],
+  [/^(.+) handles this$/, 'Esto lo atiende $1'], [/^Trash and recycling are run by the (.+), not the HOA\.$/, 'La basura y el reciclaje los maneja $1, no la HOA.'],
+  [/^Trash and recycling pickup is run by the (.+), not the HOA\.$/, 'La recolección de basura y reciclaje la maneja $1, no la HOA.'],
+  [/^Potholes and street signs on public streets are run by the (.+), not the HOA\.$/, 'Los baches y señales en calles públicas los maneja $1, no la HOA.'],
+  [/^Streetlights on public streets are run by the (.+), not the HOA\.$/, 'Los faroles en calles públicas los maneja $1, no la HOA.'],
+  [/^Your streets belong to the (.+), so the town's parking rules apply\. The HOA can't ticket or tow on public streets\.$/, 'Sus calles son de $1, así que aplican las reglas de estacionamiento de la ciudad. La HOA no puede multar ni remolcar en calles públicas.'],
+  [/^(.+) handles barking dogs through the police department\. The HOA can't cite a neighbor's dog\.$/, '$1 atiende los perros que ladran por medio de la policía. La HOA no puede multar por el perro de un vecino.'],
+  [/^Landscaping: (.+)$/, 'Jardinería: $1'], [/^(\d+) reports? saved on your phone\. (They send|It sends|Sends) by itself when you're back in service\.$/, '$1 guardado(s) en su teléfono. Se envía solo cuando vuelva la señal.'],
+  [/^(\d+) reports? saved on your phone\. (They|It) sends? by (itself|themselves) when you're back in service\.$/, '$1 guardado(s) en su teléfono. Se envía solo cuando vuelva la señal.'],
+  [/^(\d+) reports? waiting$/, '$1 esperando'], [/^(\d+) saved reports? sent$/, '$1 reporte(s) guardado(s) enviado(s)'],
+  [/^Pinned by GPS where the resident stood$/, 'Marcado por GPS donde estaba el residente'],
+  [/^Cleaned (.+) by (.+)\. Chlorine and pH in range\.$/, 'Limpiada $1 por $2. Cloro y pH en rango.'], [/^Done (\d.+)$/, 'Listo $1'],
+  [/^(ARC-\d+) · submitted (.+)$/, '$1 · enviada $2'], [/^(\d+) of (\d+) committee members have voted\.$/, '$1 de $2 miembros del comité han votado.'],
+  [/^1-hour slots · up to 2 per day per household · you have (\d+) on this day\. Tap your slot again to cancel\.$/, 'Horarios de 1 hora · hasta 2 por día por casa · tiene $1 este día. Toque su horario de nuevo para cancelar.'],
+  [/^Guests must be with a resident\. Limit: (\d+) per household\.$/, 'Los invitados deben estar con un residente. Límite: $1 por casa.'],
+  [/^Read on (.+?)( ✓)?$/, 'Leídas el $1$2'], [/^Read the rules on (.+)$/, 'Leyó las reglas el $1'], [/^Updated (.+)$/, 'Actualizado $1'],
+  [/^The (.+) changed (.+)\. Please read and confirm\.$/, 'Cambiaron las $1 el $2. Por favor léalas y confirme.'],
+  [/^Pay (\$[\d,.]+)$/, 'Pagar $1'], [/^(\$[\d,.]+) due$/, '$1 pendiente'],
+  [/^Board meeting · (.+)\. Come back here when it's live to raise your hand\.$/, 'Reunión de la junta · $1. Regrese aquí cuando esté en vivo para levantar la mano.'],
+  [/^Your name shows as "Lot (\d+) – (Owner|Renter|Co-owner)"\. To speak, raise your hand in this app\.$/, 'Su nombre aparece como "Lote $1 – $2". Para hablar, levante la mano en esta app.'],
+  [/^Board meeting on (.+) at (.+) in the clubhouse and on Zoom\. Agenda is under Meetings\.$/, 'Reunión de la junta el $1 a las $2 en la casa club y por Zoom. La agenda está en Reuniones.'],
+  [/^Notifications, (\d+) new$/, 'Notificaciones, $1 nuevas'], [/^(.+) \(first name\)$/, '$1 (nombre)'], [/^Join (.+)$/, 'Unirse a $1'], [/^Welcome to (.+)$/, 'Bienvenido a $1'],
+  [/^Lot (\d+) · Household$/, 'Lote $1 · Casa'], [/^(.*)\bLot (\d+)(.*)$/, '$1Lote $2$3'],
+  [/^Continue as (.+)$/, 'Continuar como $1'], [/^Court (\d) booked: (.+)$/, 'Cancha $1 reservada: $2'], [/^Late notice: (.+) past due$/, 'Aviso: $1 atrasado'],
+  [/^(\d+) hours?$/, '$1 h']
+);
+const CITY_ES = [['the Town of Gilbert', 'el Pueblo de Gilbert'], ['the City of Scottsdale', 'la Ciudad de Scottsdale'], ['Town of Gilbert', 'el Pueblo de Gilbert'], ['City of Scottsdale', 'la Ciudad de Scottsdale']];
+const _T = T;
+T = function (s) { const r = _T(s); if (r === s || !i18nOn()) return r; let o = String(r); CITY_ES.forEach(([a, b]) => { o = o.split(a).join(b); }); return o; };
+
 /* ===== Porchlight: start-up ===== */
 (function boot() {
   load();
@@ -1617,6 +2605,7 @@ act('ciask', (el) => { const c = UI.ciCount || (UI.ciCount = { o: 0, r: 0, w: 0 
     try { sessionStorage.setItem('porchlight.splash', '1'); } catch (e) {}
   }
   render();
+  setTimeout(flushOutbox, 800);
 })();
 
 </script>
